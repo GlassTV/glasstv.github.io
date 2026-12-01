@@ -695,10 +695,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">For Windows 10 and 11 · version 0.44.1</span>
+    <span class="eyebrow">For Windows 10 and 11 · version 0.45.0 · free</span>
     <h1>Live TV that feels like <em>glass</em>.</h1>
     <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it below. Everything in it is made up: the channels, the programmes and the teams.</p>
     <div class="hero-actions">
+      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.45.0/GlassTV-Setup-0.45.0.exe">Download for Windows</a>
       <a class="btn" href="#start">How to install it</a>
       <span class="hint-line">Click into the screen below to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
     </div>
@@ -969,8 +970,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
         <p class="lead">You need Windows 10 (version 2004 or later) or Windows 11, 64-bit, and an IPTV subscription that gives you an Xtream Codes login. GlassTV comes with no channels.</p>
       </div>
       <ol class="steps">
-        <li><div><h3>Get the installer</h3><p>Ask the person who shared GlassTV for <b>GlassTV-Setup-0.44.1.exe</b> (about 140 MB). It's one file with everything inside: nothing else to install first, no administrator rights.</p></div></li>
-        <li><div><h3>Get past Windows SmartScreen</h3><p>The installer isn't signed with a paid certificate, so Windows warns about it the first time. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy from someone you trust.</p>
+        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.45.0/GlassTV-Setup-0.45.0.exe"><b>GlassTV-Setup-0.45.0.exe</b></a> (about 140 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.45.0/GlassTV-Setup-0.45.0.exe">Download GlassTV 0.45.0</a></div></li>
+        <li><div><h3>Get past Windows SmartScreen</h3><p>The installer isn't signed with a paid certificate, so Windows warns about it the first time. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy from GlassTV's GitHub page or someone you trust.</p>
           <div class="smartscreen" aria-label="What the Windows warning looks like">
             <div class="ss-top"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span>More info</span></div>
             <div class="ss-bottom"><i class="hl">Run anyway</i><i>Don't run</i></div>
@@ -1034,7 +1035,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 </main>
 
 <footer class="wrap">
-  <span>GlassTV 0.44.1 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
+  <span>GlassTV 0.45.0 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
   <span>GlassTV uses <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB (<a href="https://www.themoviedb.org/api-terms-of-use" target="_blank" rel="noopener noreferrer">API terms</a>, <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noopener noreferrer">logos and attribution</a>). Sports schedules and scores come from ESPN's public feeds; GlassTV isn't affiliated with ESPN. Playback by <a href="https://www.videolan.org/vlc/libvlc.html" target="_blank" rel="noopener noreferrer">VLC's LibVLC</a>, under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener noreferrer">LGPL 2.1</a> or later.</span>
   <span>GlassTV uses <a href="https://trakt.tv/" target="_blank" rel="noopener noreferrer">Trakt</a> but is not endorsed or certified by Trakt. <a href="https://glasstv.github.io/privacy.html" target="_blank" rel="noopener noreferrer">Privacy: what GlassTV keeps and sends</a>. <a href="https://glasstv.github.io/ethics.html" target="_blank" rel="noopener noreferrer">Ethics: why it's free, and not for piracy</a>.</span>
 </footer>
@@ -2741,8 +2742,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['What do I need to run it?', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit. The program takes about 350 MB; the saved channel lists and guide can add a few hundred MB with a big provider. Nothing else needs installing: GlassTV carries its own .NET and Windows App SDK.', 'requirements system windows 10 11 space disk dotnet .net run need'],
     ['Windows says "Windows protected your PC". Is it safe?', 'The installer isn\'t signed with a paid code-signing certificate, so Microsoft Defender SmartScreen warns about any app it hasn\'t seen much. Choose More info, then Run anyway. Only do that for a copy from someone you trust. Microsoft explains [what SmartScreen is](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).', 'smartscreen warning protected safe virus signed defender run anyway blocked'],
     ['Do I need administrator rights?', 'No. Setup installs GlassTV for your Windows account only, in your own user folder, without asking for an administrator password.', 'admin administrator rights uac password install permission'],
-    ['How do I install it?', 'Open GlassTV-Setup-0.44.1.exe, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
-    ['How do I update?', 'Run the newer Setup. It replaces the program and keeps your providers, settings, favourites, recordings and passwords.', 'update upgrade new version newer'],
+    ['How do I install it?', 'Download GlassTV-Setup-0.45.0.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
+    ['How do I update?', 'Download the newest Setup from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases) and run it. It replaces the program and keeps your providers, settings, favourites, recordings and passwords.', 'update upgrade new version newer'],
     ['How do I uninstall?', 'Windows Settings → Apps → Installed apps → GlassTV → Uninstall. Your recordings are kept, and it asks whether to delete GlassTV\'s data (settings, providers list, saved guide) as well.', 'uninstall remove delete'],
     ['Where is my password kept?', 'In Windows Credential Locker, the same place Windows keeps other app passwords. It\'s never written to a file, and GlassTV\'s log hides it.', 'password secure security credential stored saved privacy'],
     ['Does GlassTV collect anything about me?', 'There\'s no GlassTV account and nothing about you is sent anywhere. GlassTV talks to your provider, and to TMDB, OpenSubtitles, Trakt and ESPN\'s scoreboards only if you use those features. Philips Hue lights are reached through the bridge on your home network; only finding the bridge asks Philips\' discovery page. With Trakt connected, the films and episodes you watch go to your Trakt account; turn off Scrobble in Settings → Integrations to stop that. The watch history behind Recent, Most watched and Most used, and a diary of what you watch kept by the year for a year-in-review, stay on your PC; turn them off or clear them in Settings → Display → Live TV. Discord sees what you watch only if you turn it on, through the Discord app on your PC, and never your providers\' names.', 'privacy data tracking collect telemetry account history watch log'],
@@ -2900,7 +2901,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
    version that added it ("since", when it's known). Each release adds or updates entries here; the counts, the New
    tags (the two newest versions) and New lately are worked out from them. */
 (function () {
-  const VERSION = "0.44.1";
+  const VERSION = "0.45.0";
   const AREAS = [
     { id: "watch", name: "Watching", line: "Live TV that behaves like a good TV box: pause it, rewind it, and watch several channels at once.", pic: '<span></span><span></span><span></span>' },
     { id: "guide", name: "Guide and channels", line: "Hundreds of categories and thousands of channels, brought down to the ones you actually watch.", pic: '<div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div>' },
@@ -2962,7 +2963,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["yours", "Philips Hue lights", "Hue lights around the TV take the colours of their part of the picture (the picture itself, so menus never colour the room), or dim while you watch and come back up on pause, and flash a team's colours when they score. Afterwards they go back exactly as they were.", "Settings → Lights · Quick settings (M)", "0.43"],
     ["yours", "Colours and type", "Eight accents or any colour, six glass themes, and fonts including Century Gothic.", "Settings → Display", "0.21"],
     ["yours", "Private by design", "No GlassTV account. Passwords and keys stay in Windows Credential Locker, and your watch history never leaves the PC."],
-    ["yours", "Backups", "Save your providers, settings and favourites to a file, and bring them back on another PC.", "Settings → About"]
+    ["yours", "Backups", "Save your providers, settings and favourites to a file, and bring them back on another PC.", "Settings → About"],
+    ["yours", "GlassTV on the web", "glasstv.github.io has this guide, every version's installer, and the privacy and ethics pages: what GlassTV keeps and sends, and why it's free. Trakt now connects through GlassTV's own public Trakt app, so anyone can connect.", "Settings → About", "0.45"]
   ].map(([area, title, text, how = "", since = ""]) => ({ area, title, text, how, since }));
 
   // Show me (0.39.6): each feature, shown in the working copy at the top of the page (window.GTVShow, data-demo).
