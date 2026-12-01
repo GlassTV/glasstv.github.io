@@ -78,7 +78,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
 
   <main>
     <h1>Privacy</h1>
-    <p class="updated">Last updated 30 November 2026 · GlassTV 0.44 for Windows</p>
+    <p class="updated">Last updated 1 December 2026 · GlassTV 0.46 for Windows</p>
 
     <section class="short" aria-labelledby="short">
       <h2 id="short">The short version</h2>
@@ -97,7 +97,9 @@ footer p { color: var(--ink3); margin: 4px 0; }
     <ul class="plain">
       <li><b>Your providers</b>: names, server addresses and usernames, in GlassTV's folder (%LOCALAPPDATA%\GlassTV). <b>Passwords</b> go only into Windows Credential Locker, never into a file.</li>
       <li><b>Your sign-ins</b> to Trakt, Philips Hue and OpenSubtitles, and your TMDB key: Windows Credential Locker.</li>
-      <li><b>What you've set up</b>: settings, favourites, reminders, playlists, recordings, downloads and backups.</li>
+      <li><b>What you've set up</b>: settings, favourites, reminders, playlists, recordings, downloads and backups. A backup leaves out passwords and sign-ins: they stay in Windows Credential Locker.</li>
+      <li><b>The family PIN</b>, if you set one: only a fingerprint of it (a salted SHA-256 hash), never the digits, in GlassTV's settings.</li>
+      <li><b>What's playing</b>, shown in Windows' own media controls (beside the volume, and on the lock screen) so the media keys work. That's Windows on your PC; Settings → Controls turns it off.</li>
       <li><b>What you've watched</b>: where you stopped in each film and episode; the channels behind Recent and Most watched; and a diary by year for a year-in-review. You can turn these off or clear them in Settings → Display → Live TV.</li>
       <li><b>A daily log</b> for fixing problems, with your providers' servers, usernames, passwords and keys masked. It's never sent anywhere; delete the logs folder whenever you like.</li>
     </ul>
@@ -117,6 +119,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
           <tr><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">YouTube</a></td><td>When you play a trailer</td><td>The trailer plays in YouTube's own player, under YouTube's terms.</td></tr>
           <tr><td>Philips Hue</td><td>When the lights are on</td><td>Colours go to the Hue bridge on your home network, not the internet. Only finding the bridge asks <a href="https://www.philips-hue.com/en-us/support/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Philips' discovery page</a>.</td></tr>
           <tr><td><a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a></td><td>Only if you turn it on</td><td>What you're watching, shown on your Discord profile, through the Discord app on your PC. Never your providers' names.</td></tr>
+          <tr><td><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a></td><td>Once a day, unless you turn it off (Settings → About)</td><td>A request for the newest version of GlassTV, with no account and nothing about you; GitHub sees your internet address, as any website does. Download fetches the installer from there too.</td></tr>
           <tr><td>Your phone, Stream Deck</td><td>When you pair them</td><td>The phone remote and the Stream Deck plugin talk to GlassTV on your own network or PC only. A paired phone keeps its key; GlassTV keeps only a fingerprint of it.</td></tr>
         </tbody>
       </table>
@@ -135,7 +138,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
     <p>This guide is hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>, which records visitors' internet addresses for security (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>). Its type comes from Google Fonts, so Google sees your internet address too (<a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">Google Fonts and privacy</a>). The page itself sets no cookies and runs no analytics; the guide remembers your last tab or two in your own browser only.</p>
 
     <h2>Children</h2>
-    <p>GlassTV isn't made for children under 13, and collects nothing from anyone.</p>
+    <p>GlassTV collects nothing from anyone, children included. A parent can set a family PIN and turn on kids mode (Settings → Family), which keeps GlassTV to kids' categories; nothing about it leaves the PC.</p>
 
     <h2>Changes and questions</h2>
     <p>When a GlassTV release changes what's sent anywhere, this page changes with it, and the date at the top says when. Questions: ask the person who shared GlassTV with you, or open an issue on <a href="https://github.com/GlassTV/glasstv.github.io/issues" target="_blank" rel="noopener noreferrer">this site's GitHub page</a> (issues are public, so leave out anything private).</p>
