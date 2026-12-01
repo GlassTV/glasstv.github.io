@@ -39,10 +39,14 @@ body {
 a { color: var(--amber); }
 :focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px; }
 .wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header { padding-block: 28px 8px; }
 .back { display: inline-flex; align-items: center; gap: 10px; color: var(--ink2); text-decoration: none; font-size: 0.95rem; }
 .back img { width: 28px; height: 28px; }
+header { padding-block: 28px 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .back:hover { color: var(--ink); }
+nav { display: flex; gap: 18px; font-size: 0.92rem; }
+nav a { color: var(--ink3); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--amber); }
 h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.6rem); margin-top: 28px; }
 h2 { font-size: 1.2rem; margin-top: 44px; margin-bottom: 12px; }
@@ -67,7 +71,10 @@ footer p { color: var(--ink3); margin: 4px 0; }
 </head>
 <body>
 <div class="wrap">
-  <header><a class="back" href="./"><img src="glasstv-64.png" alt="">GlassTV guide</a></header>
+  <header>
+    <a class="back" href="./"><img src="glasstv-64.png" alt="">GlassTV guide</a>
+    <nav aria-label="GlassTV pages"><a href="./">Guide</a><a href="privacy.html" aria-current="page">Privacy</a><a href="ethics.html">Ethics</a></nav>
+  </header>
 
   <main>
     <h1>Privacy</h1>
@@ -84,7 +91,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
     </section>
 
     <h2>Who makes GlassTV</h2>
-    <p>GlassTV is a free personal project, shared with friends and family. It plays the channels, films and series of an IPTV provider you already use; it includes no channels of its own. There's no company behind it and nothing is sold.</p>
+    <p>GlassTV is a free personal project, shared with friends and family. It plays the channels, films and series of an IPTV provider you already use; it includes no channels of its own. There's no company behind it and nothing is sold. Why it's free, and what it isn't for, is on the <a href="ethics.html">ethics page</a>.</p>
 
     <h2>What stays on your PC</h2>
     <ul class="plain">
@@ -131,12 +138,12 @@ footer p { color: var(--ink3); margin: 4px 0; }
     <p>GlassTV isn't made for children under 13, and collects nothing from anyone.</p>
 
     <h2>Changes and questions</h2>
-    <p>When a GlassTV release changes what's sent anywhere, this page changes with it, and the date at the top says when. Questions: ask the person who shared GlassTV with you, or open an issue on <a href="https://github.com/glasstv/glasstv.github.io/issues" target="_blank" rel="noopener noreferrer">this site's GitHub page</a> (issues are public, so leave out anything private).</p>
+    <p>When a GlassTV release changes what's sent anywhere, this page changes with it, and the date at the top says when. Questions: ask the person who shared GlassTV with you, or open an issue on <a href="https://github.com/GlassTV/GlassTV.github.io/issues" target="_blank" rel="noopener noreferrer">this site's GitHub page</a> (issues are public, so leave out anything private).</p>
   </main>
 
   <footer>
     <p>GlassTV uses Trakt but is not endorsed or certified by Trakt. GlassTV uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
-    <p><a href="./">Back to the GlassTV guide</a></p>
+    <p><a href="./">The GlassTV guide</a> · <a href="ethics.html">Ethics</a></p>
   </footer>
 </div>
 </body>

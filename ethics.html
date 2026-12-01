@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlassTV Ethics</title>
+<meta name="description" content="Why GlassTV is free and always will be, what it's made with, where any money would go, and what it isn't for.">
+<link rel="icon" type="image/png" href="glasstv-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* GlassTV's midnight glass, as in the guide and the privacy page: one committed dark look. */
+:root {
+  color-scheme: dark;
+  --bg: #070a17;
+  --panel: rgba(255, 255, 255, 0.055);
+  --edge: rgba(255, 255, 255, 0.12);
+  --ink: #f2f5fc;
+  --ink2: #bdc7de;
+  --ink3: #8791ad;
+  --amber: #ffc24f;
+  --live: #ff4d63;
+  --green: #4fd89a;
+  --display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(107, 75, 255, 0.24), transparent 60%),
+    radial-gradient(50rem 36rem at 95% 10%, rgba(47, 134, 255, 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at 40% 110%, rgba(255, 194, 79, 0.08), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 16px/1.6 var(--body);
+}
+a { color: var(--amber); }
+:focus-visible { outline: 2.5px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { padding-block: 28px 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.back { display: inline-flex; align-items: center; gap: 10px; color: var(--ink2); text-decoration: none; font-size: 0.95rem; }
+.back img { width: 28px; height: 28px; }
+.back:hover { color: var(--ink); }
+nav { display: flex; gap: 18px; font-size: 0.92rem; }
+nav a { color: var(--ink3); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--amber); }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.6rem); margin-top: 28px; }
+h2 { font-size: 1.2rem; margin-top: 44px; margin-bottom: 12px; }
+.updated { color: var(--ink3); margin: 8px 0 0; font-size: 0.92rem; }
+p, li { color: var(--ink2); max-width: 68ch; }
+p b, li b { color: var(--ink); }
+.short { margin-top: 26px; padding: 18px 22px; border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); }
+.short h2 { margin: 0 0 8px; font-size: 1rem; color: var(--amber); text-transform: uppercase; letter-spacing: 0.08em; }
+.short ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.road { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; max-width: 68ch; }
+.road li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); max-width: none; }
+.road .what { color: var(--ink); font-weight: 700; min-width: 0; }
+.road .what small { display: block; font-weight: 400; color: var(--ink3); font-size: 0.88rem; }
+.road .state { font-family: var(--display); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); white-space: nowrap; }
+.road .state.now { color: var(--green); }
+.road .state.next { color: var(--amber); }
+.signoff { margin-top: 52px; padding: 26px 24px; border-radius: 18px; border: 1px solid var(--edge); background: linear-gradient(135deg, rgba(107, 75, 255, 0.16), rgba(47, 134, 255, 0.10)); }
+.signoff p.big { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 1rem + 1.6vw, 2rem); color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+.signoff p.by { margin: 10px 0 0; color: var(--ink3); }
+footer { margin-top: 56px; padding-block: 24px 44px; border-top: 1px solid var(--edge); color: var(--ink3); font-size: 0.88rem; }
+footer p { color: var(--ink3); margin: 4px 0; }
+@media (max-width: 420px) { .road li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="./"><img src="glasstv-64.png" alt="">GlassTV guide</a>
+    <nav aria-label="GlassTV pages"><a href="./">Guide</a><a href="privacy.html">Privacy</a><a href="ethics.html" aria-current="page">Ethics</a></nav>
+  </header>
+
+  <main>
+    <h1>Ethics</h1>
+    <p class="updated">Why GlassTV is free, and what it isn't for · 30 November 2026</p>
+
+    <section class="short" aria-labelledby="short">
+      <h2 id="short">The short version</h2>
+      <ul>
+        <li>GlassTV is <b>free, and always will be</b>. It isn't for sale, and the apps planned for other devices won't charge either.</li>
+        <li>It was <b>made with AI</b>. Its cost to the environment is the price already paid.</li>
+        <li>If money ever comes into it, <b>most of it goes to worthy causes</b>, in the open.</li>
+        <li>GlassTV includes no channels, and <b>doesn't endorse piracy</b>.</li>
+      </ul>
+    </section>
+
+    <h2>Never for sale</h2>
+    <p>I never want to sell this app, as it was vibe coded: I described what it should do, and AI wrote it. Real developers, who spend their time creating solutions and put their blood, sweat and tears into their apps, are the real heroes.</p>
+
+    <h2>Free of charge, and why</h2>
+    <p>This app is free of charge. The reason: I work as GlassTV's App Executive Producer, of sorts. Since it was made with AI, and I'm aware of the impact data centres have on the environment, I feel we've already paid for it.</p>
+    <p>If you feel the need to donate to me for future projects, we can talk about it, but I'll probably turn that down for now.</p>
+
+    <h2>What's planned</h2>
+    <p>I have designs on an Android app, an Android TV app and an iOS app, as well as support for HDHomeRun tuners and Stalker portals. I don't have all the devices and services to develop and test all of it, but I'll still make a reasonable attempt. I don't want to charge for any of these apps.</p>
+    <ul class="road" aria-label="Where things stand">
+      <li><span class="what">Windows<small>Windows 10 and 11</small></span><span class="state now">Here now</span></li>
+      <li><span class="what">Android phones and tablets<small>The full app, and a remote for GlassTV on your PC</small></span><span class="state next">Being built</span></li>
+      <li><span class="what">Android TV<small>Fire TV and Nvidia Shield</small></span><span class="state">After the phone app</span></li>
+      <li><span class="what">iPhone and iPad</span><span class="state">Later</span></li>
+      <li><span class="what">HDHomeRun tuners and Stalker portals<small>When there's a way to test them</small></span><span class="state">Planned</span></li>
+    </ul>
+
+    <h2>If money ever comes into it</h2>
+    <p>I may have to revisit this in the future for some of the integrations, as more people use GlassTV. If that happens, I'd rather donate the majority of the money to worthy causes, and keep that part completely transparent: what came in, what it paid for, and where the rest went, published on this page.</p>
+
+    <h2>Not for piracy</h2>
+    <p>I didn't create GlassTV to make money, nor do I endorse piracy. GlassTV includes no channels, films or series, and no links to any: it plays what your own provider gives you. Use it with services and content you're entitled to watch.</p>
+
+    <section class="signoff" aria-label="Sign-off">
+      <p class="big">Be good, do better.</p>
+      <p class="by">GlassTV's App Executive Producer</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="./">The GlassTV guide</a> · <a href="privacy.html">Privacy</a></p>
+    <p>GlassTV uses Trakt but is not endorsed or certified by Trakt. GlassTV uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+  </footer>
+</div>
+</body>
+</html>
