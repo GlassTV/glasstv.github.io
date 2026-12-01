@@ -2017,19 +2017,23 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     const [sel, title, text] = TOUR[i];
     const t = $(sel, app);
     if (!t) { tourStep(i + 1); return; }
-    const a = app.getBoundingClientRect(), r = t.getBoundingClientRect();
     const hole = document.createElement('div');
     hole.className = 'tour-hole';
-    Object.assign(hole.style, { left: r.left - a.left - 6 + 'px', top: r.top - a.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' });
     const card = document.createElement('div');
     card.className = 'tour-card';
     card.setAttribute('role', 'dialog');
     card.innerHTML = `<span class="step">${i + 1} of ${TOUR.length}</span><h4>${esc(title)}</h4><p>${esc(text)}</p><div class="row"><button class="chip" type="button" data-t="end">Close</button><span style="display:flex;gap:6px"><button class="chip" type="button" data-t="back" ${i === 0 ? 'disabled' : ''}>Back</button><button class="chip acc" type="button" data-t="next">${i === TOUR.length - 1 ? 'Done' : 'Next'}</button></span></div>`;
     app.append(hole, card);
-    const below = r.bottom - a.top + 14;
-    const top = below + card.offsetHeight < a.height ? below : Math.max(12, r.top - a.top - card.offsetHeight - 14);
-    card.style.top = top + 'px';
-    card.style.left = Math.max(12, Math.min(r.left - a.left, a.width - card.offsetWidth - 12)) + 'px';
+    const place = () => {
+      const a = app.getBoundingClientRect(), r = t.getBoundingClientRect();
+      Object.assign(hole.style, { left: r.left - a.left - 6 + 'px', top: r.top - a.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' });
+      const below = r.bottom - a.top + 14;
+      const top = below + card.offsetHeight < a.height ? below : Math.max(12, r.top - a.top - card.offsetHeight - 14);
+      card.style.top = top + 'px';
+      card.style.left = Math.max(12, Math.min(r.left - a.left, a.width - card.offsetWidth - 12)) + 'px';
+    };
+    place();
+    const unsettle = settle(t, () => { if (hole.isConnected) place(); }); // as a level tour's stop does (callout)
     $('[data-t="next"]', card).onclick = () => tourStep(i + 1);
     $('[data-t="back"]', card).onclick = () => tourStep(i - 1);
     $('[data-t="end"]', card).onclick = endTour;
@@ -2044,7 +2048,16 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     };
     app.addEventListener('pointerdown', off, true);
     app.addEventListener('keydown', off, true);
-    tourHoleOff = () => { app.removeEventListener('pointerdown', off, true); app.removeEventListener('keydown', off, true); tourHoleOff = null; };
+    tourHoleOff = () => { unsettle(); app.removeEventListener('pointerdown', off, true); app.removeEventListener('keydown', off, true); tourHoleOff = null; };
+  }
+  // A spotlight is placed again while what it points at settles: whenever it changes size (a picture, a key or a font
+  // drawn after the stop opened), and a few times in its first second and a half, for a move without a resize. The
+  // returned function stops it.
+  function settle(t, place) {
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => place()) : null;
+    ro?.observe(t);
+    const timers = [60, 200, 450, 900, 1500].map(ms => setTimeout(place, ms));
+    return () => { ro?.disconnect(); timers.forEach(clearTimeout); };
   }
   // Bring a spotlight and its card into view together, below the page's bar; when both don't fit (a phone), the card.
   function intoView(hole, card, behavior) {
@@ -2096,16 +2109,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
       if (tr.top < pr.top || tr.bottom > pr.bottom) p.scrollTop += tr.top - pr.top - Math.max(0, (pr.height - tr.height) / 2);
       if (tr.left < pr.left || tr.right > pr.right) p.scrollLeft += tr.left - pr.left - 12;
     }
-    const a = app.getBoundingClientRect();
-    const r = (seen ? t : app).getBoundingClientRect();
-    // The spotlight, kept inside the copy.
-    const L = Math.max(3, r.left - a.left - 6), T = Math.max(3, r.top - a.top - 6);
-    const R = Math.min(a.width - 3, r.right - a.left + 6), B = Math.min(a.height - 3, r.bottom - a.top + 6);
-    const big = (B - T) > a.height * 0.6 && (R - L) > a.width * 0.6;
     const hole = document.createElement('div');
     hole.className = 'tour-hole sm';
-    Object.assign(hole.style, { left: L + 'px', top: T + 'px', width: R - L + 'px', height: B - T + 'px' });
-    if (big) hole.style.boxShadow = 'none';
     hole.target = seen ? t : null;
     const card = document.createElement('div');
     card.className = 'tour-card sm' + (note ? ' lv' : '');
@@ -2113,17 +2118,30 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     card.innerHTML = note ? levelCard(note)
       : `<span class="step">Show me</span><h4>${esc(title)}</h4><p>${esc(text)}</p><div class="row"><button class="chip" type="button" data-c="reset">↺ Reset the demo</button><button class="chip acc" type="button" data-c="ok">Got it</button></div>`;
     app.append(...(seen ? [hole, card] : [card]));
-    // The note goes beside the spotlight (below, above, right, left), or else in the corner of the copy that covers the
-    // spotlight least; over a full-screen one, top right.
-    const cw = card.offsetWidth, chh = card.offsetHeight;
-    const fit = ([x, y]) => [Math.max(12, Math.min(x, a.width - cw - 12)), Math.max(8, Math.min(y, a.height - chh - 8))];
-    const spots = seen && !big ? [[L, B + 10], [L, T - chh - 10], [R + 10, T], [L - cw - 10, T]] : [];
-    if (side === 'right' && spots.length) spots.unshift(spots.splice(2, 1)[0]);
-    spots.push([a.width - cw - 14, 14], [14, 14], [a.width - cw - 14, a.height - chh - 14], [14, a.height - chh - 14]);
-    const cover = ([x, y]) => seen ? Math.max(0, Math.min(x + cw, R) - Math.max(x, L)) * Math.max(0, Math.min(y + chh, B) - Math.max(y, T)) : 0;
-    const [cx, cy] = spots.map(fit).reduce((best, s) => cover(s) < cover(best) ? s : best);
-    card.style.left = cx + 'px';
-    card.style.top = cy + 'px';
+    const place = () => {
+      const a = app.getBoundingClientRect();
+      const r = (seen ? t : app).getBoundingClientRect();
+      // The spotlight, kept inside the copy.
+      const L = Math.max(3, r.left - a.left - 6), T = Math.max(3, r.top - a.top - 6);
+      const R = Math.min(a.width - 3, r.right - a.left + 6), B = Math.min(a.height - 3, r.bottom - a.top + 6);
+      const big = (B - T) > a.height * 0.6 && (R - L) > a.width * 0.6;
+      Object.assign(hole.style, { left: L + 'px', top: T + 'px', width: R - L + 'px', height: B - T + 'px', boxShadow: big ? 'none' : '' });
+      // The note goes beside the spotlight (below, above, right, left), or else in the corner of the copy that covers the
+      // spotlight least; over a full-screen one, top right.
+      const cw = card.offsetWidth, chh = card.offsetHeight;
+      const fit = ([x, y]) => [Math.max(12, Math.min(x, a.width - cw - 12)), Math.max(8, Math.min(y, a.height - chh - 8))];
+      const spots = seen && !big ? [[L, B + 10], [L, T - chh - 10], [R + 10, T], [L - cw - 10, T]] : [];
+      if (side === 'right' && spots.length) spots.unshift(spots.splice(2, 1)[0]);
+      spots.push([a.width - cw - 14, 14], [14, 14], [a.width - cw - 14, a.height - chh - 14], [14, a.height - chh - 14]);
+      const cover = ([x, y]) => seen ? Math.max(0, Math.min(x + cw, R) - Math.max(x, L)) * Math.max(0, Math.min(y + chh, B) - Math.max(y, T)) : 0;
+      const [cx, cy] = spots.map(fit).reduce((best, s) => cover(s) < cover(best) ? s : best);
+      card.style.left = cx + 'px';
+      card.style.top = cy + 'px';
+    };
+    place();
+    // Placed again while what it points at settles (your screenshot, 2026-12-01: the Stream Deck keys drew after the stop
+    // did, so the spotlight missed their second row until Back and Next). Once the spotlight's gone, the note stays put.
+    const unsettle = seen ? settle(t, () => { if (hole.isConnected) place(); }) : () => {};
     if (note) levelKeys(note, card);
     else {
       $('[data-c="ok"]', card).onclick = endCallout;
@@ -2138,7 +2156,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     app.addEventListener('pointerdown', drop, true);
     app.addEventListener('keydown', drop, true);
     addEventListener('resize', resized);
-    calloutOff = () => { app.removeEventListener('pointerdown', drop, true); app.removeEventListener('keydown', drop, true); removeEventListener('resize', resized); };
+    calloutOff = () => { unsettle(); app.removeEventListener('pointerdown', drop, true); app.removeEventListener('keydown', drop, true); removeEventListener('resize', resized); };
     intoView(seen ? hole : card, card, 'smooth');
   }
 
