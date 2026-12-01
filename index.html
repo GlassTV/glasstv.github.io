@@ -650,10 +650,14 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 640px) {
-  .topbar .wrap { flex-wrap: nowrap; gap: 12px; }
-  .nav { flex-wrap: nowrap; overflow-x: auto; min-width: 0; scrollbar-width: none; }
-  .nav a { white-space: nowrap; padding: 6px 9px; }
+  /* Every link in sight on a phone, Privacy and Ethics included (2026-12-01: a sideways strip hid them past the edge):
+     they wrap under the name, and the bar scrolls away with the page rather than covering it. */
+  .topbar { position: static; }
+  .topbar .wrap { flex-wrap: wrap; gap: 4px 12px; }
+  .nav { flex-wrap: wrap; margin-left: 0; width: 100%; gap: 2px 2px; }
+  .nav a { white-space: nowrap; padding: 5px 9px; }
   .brand { flex: none; }
+  #try, section[id] { scroll-margin-top: 12px; }
 }
 @media (max-width: 860px) {
   .live-top { grid-template-columns: minmax(0, 1fr); }
@@ -2064,7 +2068,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   }
   // Bring a spotlight and its card into view together, below the page's bar; when both don't fit (a phone), the card.
   function intoView(hole, card, behavior) {
-    const bar = $('.topbar').offsetHeight + 8;
+    const top = $('.topbar'), bar = (getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0) + 8; // on a phone the bar scrolls away
     const hr = hole.getBoundingClientRect(), cr = card.getBoundingClientRect();
     const upper = Math.min(hr.top, cr.top), lower = Math.max(hr.bottom, cr.bottom);
     let dy = 0;
