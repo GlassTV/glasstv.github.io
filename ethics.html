@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GlassTV Ethics</title>
-<meta name="description" content="Why GlassTV is free and always will be, what it's made with, where any money would go, and what it isn't for.">
+<meta name="description" content="Why GlassTV is free and always will be, what it's made with, where any money would go, what it isn't for, and every version since the first day.">
 <link rel="icon" type="image/png" href="glasstv-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,6 +71,37 @@ p b, li b { color: var(--ink); }
 footer { margin-top: 56px; padding-block: 24px 44px; border-top: 1px solid var(--edge); color: var(--ink3); font-size: 0.88rem; }
 footer p { color: var(--ink3); margin: 4px 0; }
 @media (max-width: 420px) { .road li { grid-template-columns: minmax(0, 1fr); } }
+/* Every version, from the first day (2 December 2026): a day down the left, its versions on a line beside it. */
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace; }
+.hash { overflow-wrap: anywhere; color: var(--ink); }
+.check { margin-top: 16px; padding: 14px 18px; border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); }
+.check p { margin: 0; }
+.check p + p { margin-top: 6px; }
+.tally { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 18px 0 0; padding: 0; list-style: none; }
+.tally li { display: grid; gap: 0; color: var(--ink3); font-size: 0.86rem; }
+.tally b { font-family: var(--display); font-size: 1.35rem; font-weight: 600; color: var(--amber); }
+.history { margin-top: 26px; display: grid; gap: 26px; }
+.day { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 8px 22px; align-items: start; }
+.day h3 { margin: 3px 0 0; font-family: var(--display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink2); line-height: 1.4; }
+.day h3 small { display: block; color: var(--ink3); letter-spacing: 0.04em; text-transform: none; font-family: var(--body); font-weight: 400; font-size: 0.82rem; }
+.day ol { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--edge); display: grid; gap: 12px; min-width: 0; }
+.ver { position: relative; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 2px 12px; align-items: baseline; max-width: none; }
+.ver::before { content: ""; position: absolute; left: -27px; top: 0.5em; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--amber); }
+.ver.big::before { background: var(--amber); }
+.ver.small::before { width: 8px; height: 8px; left: -25px; border-color: var(--ink3); }
+.ver.pre::before { border-color: rgba(107, 75, 255, 0.9); }
+.ver .v { font-family: var(--display); font-weight: 600; font-size: 0.9rem; color: var(--ink); white-space: nowrap; }
+.ver.small .v { font-size: 0.8rem; color: var(--ink2); }
+.ver.pre .v { font-size: 0.72rem; color: var(--ink2); white-space: normal; line-height: 1.3; }
+.ver .what { min-width: 0; color: var(--ink2); }
+.ver.small .what { font-size: 0.94rem; }
+.ver .meta { display: block; margin-top: 2px; color: var(--ink3); font-size: 0.82rem; }
+.ver .meta a { color: var(--ink2); }
+.ver .meta .gh { color: var(--green); }
+@media (max-width: 560px) {
+  .day { grid-template-columns: minmax(0, 1fr); }
+  .ver { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -82,7 +113,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
 
   <main>
     <h1>Ethics</h1>
-    <p class="updated">Why GlassTV is free, and what it isn't for · 30 November 2026</p>
+    <p class="updated">Why GlassTV is free, what it isn't for, and every version · 2 December 2026</p>
 
     <section class="short" aria-labelledby="short">
       <h2 id="short">The short version</h2>
@@ -91,6 +122,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
         <li>It was <b>made with AI</b>. Its cost to the environment is the price already paid.</li>
         <li>If money ever comes into it, <b>most of it goes to worthy causes</b>, in the open.</li>
         <li>GlassTV includes no channels, and <b>doesn't endorse piracy</b>.</li>
+        <li>Its <b>whole history is <a href="#versions">below</a></b>: every version since the first day, 15 November 2026, with the commit it came from.</li>
       </ul>
     </section>
 
@@ -116,6 +148,162 @@ footer p { color: var(--ink3); margin: 4px 0; }
 
     <h2>Not for piracy</h2>
     <p>I didn't create GlassTV to make money, nor do I endorse piracy. GlassTV includes no channels, films or series, and no links to any: it plays what your own provider gives you. Use it with services and content you're entitled to watch.</p>
+
+    <h2 id="versions">Every version, from the first day</h2>
+    <p>GlassTV's code isn't public, at least not yet. But it has been kept in Git, a record of every change and when it was made, from the very first day, and every version below comes from that record: the day it was made, the commit it came from, and what came with it. Releases have been on GitHub since 0.45.0; before that, each version was built and tried privately, which is why the downloads start there and the history doesn't.</p>
+    <ul class="tally" aria-label="The record so far">
+      <li><b>69</b>versions</li>
+      <li><b>219</b>commits, up to 0.48.0</li>
+      <li><b>15 Nov 2026</b>the first one</li>
+      <li><b>9</b>releases on GitHub</li>
+    </ul>
+    <div class="check">
+      <p><b>Check a copy you have.</b> Every installer on GitHub is built from one commit, and says which: right-click GlassTV.exe (in %LOCALAPPDATA%\Programs\GlassTV), then Properties → Details. Product version shows its version and the commit, as <span class="mono hash">0.48.0+dbc86abc655bbd30af7d5eba2672a641cbf96dd0</span>: the first seven characters after the + are the code beside that version here. Each release on GitHub also lists its installer's SHA-256.</p>
+      <p>The guide's features list marks each feature with the version it came in.</p>
+    </div>
+
+    <div class="history">
+      <section class="day" aria-labelledby="d1202">
+        <h3 id="d1202">2 December<small>2026</small></h3>
+        <ol>
+          <li class="ver big"><span class="v">0.48.0</span><span class="what">Even volume and Night sound, and sound sync; an ad break button; channels your way, and lists of your own; your Trakt watchlist on live TV; Recently added; the VPN guard; Identify as.<span class="meta"><span class="mono">dbc86ab</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.48.0">On GitHub</a></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1201">
+        <h3 id="d1201">1 December<small>2026</small></h3>
+        <ol>
+          <li class="ver small"><span class="v">0.47.3</span><span class="what">Steadier scores on a shaky connection, and a log that names the network and why a connection failed.<span class="meta"><span class="mono">6d6356d</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.47.3">On GitHub</a></span></span></li>
+          <li class="ver small"><span class="v">0.47.2</span><span class="what">A game's start told once, even when the scores drop out for a while.<span class="meta"><span class="mono">03b9c15</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.47.2">On GitHub</a></span></span></li>
+          <li class="ver small"><span class="v">0.47.1</span><span class="what">A timeline to tap, click or drag, and skip steps of your choosing.<span class="meta"><span class="mono">b369aed</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.47.1">On GitHub</a></span></span></li>
+          <li class="ver big"><span class="v">0.47.0</span><span class="what">Accessibility: Narrator, high contrast, Windows' text size and animation settings. Playback speed, and your recording of a game.<span class="meta"><span class="mono">b8dd029</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.47.0">On GitHub</a></span></span></li>
+          <li class="ver big"><span class="v">0.46.0</span><span class="what">Tells you about new versions; media keys; a family PIN and kids mode; keeping only a series' newest recordings.<span class="meta"><span class="mono">38c4eaa</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.46.0">On GitHub</a></span></span></li>
+          <li class="ver small"><span class="v">0.45.2</span><span class="what">GlassTV's own Discord app: turning Discord on is all anyone does.<span class="meta"><span class="mono">b893542</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.45.2">On GitHub</a></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1130">
+        <h3 id="d1130">30 November<small>2026</small></h3>
+        <ol>
+          <li class="ver small"><span class="v">0.45.1</span><span class="what">A provider's list no longer fails with "database is locked"; more of the code shared with the Android app.<span class="meta"><span class="mono">b7fc701</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.45.1">On GitHub</a></span></span></li>
+          <li class="ver big"><span class="v">0.45.0</span><span class="what">GlassTV's own public Trakt app, and the first installer on GitHub.<span class="meta"><span class="mono">1844ab5</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.45.0">On GitHub</a></span></span></li>
+          <li class="ver small"><span class="v">0.44.1</span><span class="what">Catch-up carries on with the channel when its stream ends.<span class="meta"><span class="mono">2c9cf9d</span></span></span></li>
+          <li class="ver big"><span class="v">0.44.0</span><span class="what">GlassTV's own Stream Deck plugin.<span class="meta"><span class="mono">2b19103</span></span></span></li>
+          <li class="ver big"><span class="v">0.43.0</span><span class="what">Philips Hue lights follow the picture, dim while you watch, and flash a team's colours when they score.<span class="meta"><span class="mono">8aa4587</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1129">
+        <h3 id="d1129">29 November<small>2026</small></h3>
+        <ol>
+          <li class="ver small"><span class="v">0.42.3</span><span class="what">A frozen film picked up again, and three fixes from testing.<span class="meta"><span class="mono">3cb6a2c</span></span></span></li>
+          <li class="ver small"><span class="v">0.42.2</span><span class="what">The credits notice for as long as you choose, without spoilers.<span class="meta"><span class="mono">8f354b9</span></span></span></li>
+          <li class="ver small"><span class="v">0.42.1</span><span class="what">A film's credits found as they start.<span class="meta"><span class="mono">64fdf17</span></span></span></li>
+          <li class="ver big"><span class="v">0.42.0</span><span class="what">Trailers (red band too), a scene during or after the credits, Up next, and trailers for what to watch next.<span class="meta"><span class="mono">a3e6821</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1128">
+        <h3 id="d1128">28 November<small>2026</small></h3>
+        <ol>
+          <li class="ver big"><span class="v">0.41.0</span><span class="what">Channels that follow a renumbering, steadier streams, smooth motion, Multiview follows the action, Stream Deck and OBS, and Discord.<span class="meta"><span class="mono">89497f1</span></span></span></li>
+          <li class="ver small"><span class="v">0.40.2</span><span class="what">Multiview's bar of buttons, what's on in every picture, and two big with the rest small.<span class="meta"><span class="mono">5f44200</span></span></span></li>
+          <li class="ver small"><span class="v">0.40.1</span><span class="what">Multiview from a controller and every menu.<span class="meta"><span class="mono">861762d</span></span></span></li>
+          <li class="ver big"><span class="v">0.40.0</span><span class="what">Multiview's channels chosen in the guide, from any provider, with one picture's sound.<span class="meta"><span class="mono">9a40ece</span></span></span></li>
+          <li class="ver small"><span class="v">0.39.6</span><span class="what">The phone remote on Samsung's Z Fold 7, Fold 8 and Fold 8 Ultra; the guide's Show me demos.<span class="meta"><span class="mono">1976ae4</span></span></span></li>
+          <li class="ver small"><span class="v">0.39.5</span><span class="what">The phone remote on the iPhone Duo, and a book layout for opened foldables.<span class="meta"><span class="mono">c2a1843</span></span></span></li>
+          <li class="ver small"><span class="v">0.39.4</span><span class="what">The phone remote on foldables.<span class="meta"><span class="mono">afacf35</span></span></span></li>
+          <li class="ver small"><span class="v">0.39.3</span><span class="what">The phone remote upright and sideways, and on iPads either way.<span class="meta"><span class="mono">3165431</span></span></span></li>
+          <li class="ver small"><span class="v">0.39.2</span><span class="what">A channel tapped on the phone goes full screen.<span class="meta"><span class="mono">aef4371</span></span></span></li>
+          <li class="ver small"><span class="v">0.39.1</span><span class="what">One GlassTV at a time; Trakt's Connect opens its page; all of your Trakt history.<span class="meta"><span class="mono">39e1e80</span></span></span></li>
+          <li class="ver big"><span class="v">0.39.0</span><span class="what">Trakt, with GlassTV's own Trakt app and a code to sign in.<span class="meta"><span class="mono">bbd9ed2</span></span></span></li>
+          <li class="ver big"><span class="v">0.38.0</span><span class="what">Your phone as the remote.<span class="meta"><span class="mono">e953cef</span></span></span></li>
+          <li class="ver big"><span class="v">0.37.0</span><span class="what">The score on the picture, and a banner for close games.<span class="meta"><span class="mono">f84c5cd</span></span></span></li>
+          <li class="ver small"><span class="v">0.36.4</span><span class="what">Subtitles from OpenSubtitles named in the subtitle list.<span class="meta"><span class="mono">d81d1c0</span></span></span></li>
+          <li class="ver small"><span class="v">0.36.3</span><span class="what">OpenSubtitles' sign-in asked for when its downloads need it.<span class="meta"><span class="mono">566b362</span></span></span></li>
+          <li class="ver small"><span class="v">0.36.2</span><span class="what">OpenSubtitles' key really checked, and a refused key explained.<span class="meta"><span class="mono">09c37b6</span></span></span></li>
+          <li class="ver small"><span class="v">0.36.1</span><span class="what">Settings → Providers keeps its list readable.<span class="meta"><span class="mono">efde2bf</span></span></span></li>
+          <li class="ver big"><span class="v">0.36.0</span><span class="what">Subtitles from OpenSubtitles for films, episodes and recordings.<span class="meta"><span class="mono">3ebd312</span></span></span></li>
+          <li class="ver big"><span class="v">0.35.0</span><span class="what">One channel list across providers: if one won't play, the same channel plays from another.<span class="meta"><span class="mono">7727d6b</span></span></span></li>
+          <li class="ver big"><span class="v">0.34.0</span><span class="what">Multiview: two to four live channels at once, each from any provider.<span class="meta"><span class="mono">850bc60</span></span></span></li>
+          <li class="ver big"><span class="v">0.33.0</span><span class="what">M3U playlists, and guide (XMLTV) links for any provider.<span class="meta"><span class="mono">e6f2bf9</span></span></span></li>
+          <li class="ver big"><span class="v">0.32.0</span><span class="what">Set and forget: every game of a team recorded or reminded; close-game and final-score notices.<span class="meta"><span class="mono">dd514bd</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1127">
+        <h3 id="d1127">27 November<small>2026</small></h3>
+        <ol>
+          <li class="ver big"><span class="v">0.31.0</span><span class="what">Standings under every team's name; finished games step through their stats, with a box score, catch-up and highlights.<span class="meta"><span class="mono">95df862</span></span></span></li>
+          <li class="ver big"><span class="v">0.30.0</span><span class="what">Sports by team, with standings; fight cards with their results.<span class="meta"><span class="mono">5d19557</span></span></span></li>
+          <li class="ver big"><span class="v">0.29.0</span><span class="what">Sports on now: every game and event on right now, one row each.<span class="meta"><span class="mono">06e387f</span></span></span></li>
+          <li class="ver big"><span class="v">0.28.0</span><span class="what">A watch history kept on the PC, with Recent, Most watched and Most used in Live TV.<span class="meta"><span class="mono">614a614</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1124">
+        <h3 id="d1124">24 November<small>2026</small></h3>
+        <ol>
+          <li class="ver small"><span class="v">0.27.2</span><span class="what">The guide's rows without overlapping programmes.<span class="meta"><span class="mono">8bd44a1</span></span></span></li>
+          <li class="ver small"><span class="v">0.27.1</span><span class="what">A game coming up offers Remind me and Record instead of tuning.<span class="meta"><span class="mono">be865f6</span></span></span></li>
+          <li class="ver big"><span class="v">0.27.0</span><span class="what">No text cut off with "…" anywhere: it scrolls or wraps, and menus fit the window.<span class="meta"><span class="mono">26612d0</span></span></span></li>
+          <li class="ver small"><span class="v">0.26.1</span><span class="what">Sports cards change in place, without jumping.<span class="meta"><span class="mono">0ae042b</span></span></span></li>
+          <li class="ver big"><span class="v">0.26.0</span><span class="what">Sports as cards with league logos, women's leagues, and promotions and series; the glass follows any theme.<span class="meta"><span class="mono">af85f94</span></span></span></li>
+          <li class="ver big"><span class="v">0.25.0</span><span class="what">Sports keeps its place as scores refresh; TMDB's credit in About.<span class="meta"><span class="mono">5dc982c</span></span></span></li>
+          <li class="ver big"><span class="v">0.24.0</span><span class="what">GlassTV Setup: one file, no administrator rights; a Sports page in Settings.<span class="meta"><span class="mono">c6dd097</span></span></span></li>
+          <li class="ver big"><span class="v">0.23.0</span><span class="what">Sports: follow your teams, with live, today, coming up and results, and the channels showing them.<span class="meta"><span class="mono">0caeb16</span></span></span></li>
+          <li class="ver big"><span class="v">0.22.0</span><span class="what">Live TV's categories in groups: pin, hide, fold away and filter.<span class="meta"><span class="mono">9898685</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1123">
+        <h3 id="d1123">23 November<small>2026</small></h3>
+        <ol>
+          <li class="ver small"><span class="v">0.21.3</span><span class="what">The now card sized for reading from across the room.<span class="meta"><span class="mono">145cb7f</span></span></span></li>
+          <li class="ver small"><span class="v">0.21.2</span><span class="what">Long channel names scroll in the guide.<span class="meta"><span class="mono">d9b8f54</span></span></span></li>
+          <li class="ver small"><span class="v">0.21.1</span><span class="what">The now card's text steps a line at a time; × closes menus and panels.<span class="meta"><span class="mono">2c6daa6</span></span></span></li>
+          <li class="ver big"><span class="v">0.21.0</span><span class="what">TMDB on live TV (posters, ratings, episodes, cast), and colours: an accent and a glass.<span class="meta"><span class="mono">c0849b9</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1121">
+        <h3 id="d1121">21 November<small>2026</small></h3>
+        <ol>
+          <li class="ver small"><span class="v">0.20.1</span><span class="what">Questrial and Didact Gothic built in as fonts.<span class="meta"><span class="mono">32d9bca</span></span></span></li>
+          <li class="ver big"><span class="v">0.20.0</span><span class="what">The mini player over other apps, updating lists on demand, and a choice of fonts.<span class="meta"><span class="mono">739074d</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1119">
+        <h3 id="d1119">19 November<small>2026</small></h3>
+        <ol>
+          <li class="ver pre"><span class="v">Android trial</span><span class="what">A first Android app on the shared code, tried on a foldable phone.<span class="meta"><span class="mono">525b7bc</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1117">
+        <h3 id="d1117">17 November<small>2026</small></h3>
+        <ol>
+          <li class="ver big"><span class="v">0.19.0</span><span class="what">Reconnecting by itself, and downloads to watch offline.<span class="meta"><span class="mono">598b06d</span></span></span></li>
+          <li class="ver big"><span class="v">0.18.0</span><span class="what">Pause and rewind live TV, from a 30-minute buffer.<span class="meta"><span class="mono">bcf1c7d</span></span></span></li>
+          <li class="ver big"><span class="v">0.17.0</span><span class="what">Lists merged across providers: search, Continue watching and favourites.<span class="meta"><span class="mono">6f2c6d9</span></span></span></li>
+          <li class="ver big"><span class="v">0.16.0</span><span class="what">Choosing between versions of a title, More like this, and switching providers.<span class="meta"><span class="mono">9b0c6cf</span></span></span></li>
+          <li class="ver big"><span class="v">0.15.0</span><span class="what">Category search, G for the guide, and a sleep timer.<span class="meta"><span class="mono">d07660e</span></span></span></li>
+          <li class="ver big"><span class="v">0.14.0</span><span class="what">Full search results, faster channel search, and a safer uninstall.<span class="meta"><span class="mono">5ae592d</span></span></span></li>
+          <li class="ver big"><span class="v">0.13.0</span><span class="what">A volume slider, and volume on the controller and keys.<span class="meta"><span class="mono">a026b5d</span></span></span></li>
+          <li class="ver big"><span class="v">0.12.0</span><span class="what">Info and Record from a controller; the end time under the clock.<span class="meta"><span class="mono">30a8cc7</span></span></span></li>
+          <li class="ver big"><span class="v">0.11.0</span><span class="what">Programme info, and key hints you can click.<span class="meta"><span class="mono">9a91477</span></span></span></li>
+          <li class="ver big"><span class="v">0.10.0</span><span class="what">The picture in the TV window, a themed title bar, and channel logos.<span class="meta"><span class="mono">999f0ee</span></span></span></li>
+          <li class="ver big"><span class="v">0.9.0</span><span class="what">Favourites, the app's icon, and the approved look.<span class="meta"><span class="mono">9aa494a</span></span></span></li>
+          <li class="ver big"><span class="v">0.8.0</span><span class="what">An install for your own Windows account, a release build, and settings backups.<span class="meta"><span class="mono">cb235d3</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1116">
+        <h3 id="d1116">16 November<small>2026, built in phases</small></h3>
+        <ol>
+          <li class="ver pre"><span class="v">Phases 6 and 7</span><span class="what">Recording, carried on by a recorder in the background; Trakt, put aside until 0.39.<span class="meta"><span class="mono">d1c5299</span></span></span></li>
+          <li class="ver pre"><span class="v">Phases 3 to 5</span><span class="what">Movies and Shows with TMDB's details, search across everything (people too), picture-in-picture.<span class="meta"><span class="mono">755de4c</span></span></span></li>
+          <li class="ver pre"><span class="v">Phases 1c and 2</span><span class="what">The provider's lists kept on the PC, the TV guide with its search, reminders, and catch-up.<span class="meta"><span class="mono">45716dd</span></span></span></li>
+        </ol>
+      </section>
+      <section class="day" aria-labelledby="d1115">
+        <h3 id="d1115">15 November<small>2026, the first day</small></h3>
+        <ol>
+          <li class="ver pre"><span class="v">Phase 1</span><span class="what">The app's foundation: a live channel playing, then interface sizes for each screen, controls you can change, and sound choices.<span class="meta"><span class="mono">fb7cc21</span></span></span></li>
+          <li class="ver pre"><span class="v">The first commit</span><span class="what">The plan, the approved mockup, and a test app that played a provider's channels.<span class="meta"><span class="mono">fc3b8f2</span></span></span></li>
+        </ol>
+      </section>
+    </div>
 
     <section class="signoff" aria-label="Sign-off">
       <p class="big">Be good, do better.</p>
