@@ -85,7 +85,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
       <ul>
         <li>There's <b>no GlassTV account and no GlassTV server</b>. Nothing about you is sent to whoever makes GlassTV.</li>
         <li>Your settings, favourites, history and recordings <b>stay on your PC</b>. Passwords and sign-ins stay in Windows Credential Locker.</li>
-        <li>GlassTV talks to <b>your provider</b>, and to TMDB, Trakt, OpenSubtitles, ESPN's scoreboards and YouTube <b>only when you use the feature that needs them</b>.</li>
+        <li>GlassTV talks to <b>your provider</b> (or your HDHomeRun tuner, at home), and to TMDB, Trakt, OpenSubtitles, ESPN's scoreboards, YouTube and SiliconDust's guide <b>only when you use the feature that needs them</b>.</li>
         <li>No ads, no analytics, no tracking, no crash reports.</li>
       </ul>
     </section>
@@ -95,7 +95,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
 
     <h2>What stays on your PC</h2>
     <ul class="plain">
-      <li><b>Your providers</b>: names, server addresses and usernames, in GlassTV's folder (%LOCALAPPDATA%\GlassTV). <b>Passwords</b> go only into Windows Credential Locker, never into a file.</li>
+      <li><b>Your providers</b>: names, server addresses and usernames, in GlassTV's folder (%LOCALAPPDATA%\GlassTV). <b>Passwords</b> go only into Windows Credential Locker, never into a file. An HDHomeRun tuner is kept as its address on your network and its device id; it has no password.</li>
       <li><b>Your sign-ins</b> to Trakt, Philips Hue and OpenSubtitles, and your TMDB key: Windows Credential Locker.</li>
       <li><b>What you've set up</b>: settings, favourites, reminders, playlists, recordings, downloads, channels you've renamed or given another guide, lists of your own, and backups. A backup leaves out passwords and sign-ins: they stay in Windows Credential Locker.</li>
       <li><b>The family PIN</b>, if you set one: only a fingerprint of it (a salted SHA-256 hash), never the digits, in GlassTV's settings.</li>
@@ -112,6 +112,8 @@ footer p { color: var(--ink3); margin: 4px 0; }
         <thead><tr><th>Who</th><th>When</th><th>What they get</th></tr></thead>
         <tbody>
           <tr><td>Your provider</td><td>Always: it's what GlassTV plays</td><td>Your username and password, and the channels, films and episodes you open. GlassTV names itself to them as GlassTV and its version, unless you choose another name for that provider (Settings → Providers → Identify as). With the VPN guard on Block, nothing at all goes to your providers while no VPN on this PC is connected. Their privacy policy is theirs.</td></tr>
+          <tr><td>Your HDHomeRun tuner</td><td>When you add one as a provider</td><td>Requests for its channel list, which tuners are free, and the channels you watch or record, on your home network, not the internet. Finding it sends a broadcast on your home network only. The VPN guard leaves it alone: it's in your home.</td></tr>
+          <tr><td><a href="https://www.silicondust.com/privacy-information.html" target="_blank" rel="noopener noreferrer">SiliconDust</a> (HDHomeRun's maker)</td><td>With an HDHomeRun tuner added, about once a day</td><td>The tuner's guide key (it comes from the tuner, and changes every few hours), to fetch its guide, and requests for its channels' logos. No account: SiliconDust sees your internet address, as any website does.</td></tr>
           <tr><td><a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer">TMDB</a></td><td>With a TMDB key added</td><td>The titles and years GlassTV looks up for posters, cast and details, and requests for those pictures.</td></tr>
           <tr><td><a href="https://trakt.tv/privacy" target="_blank" rel="noopener noreferrer">Trakt</a></td><td>Only when you connect your Trakt account</td><td>What you watch and how far, your history and watchlist changes. More below.</td></tr>
           <tr><td><a href="https://www.opensubtitles.com/en/privacy" target="_blank" rel="noopener noreferrer">OpenSubtitles</a></td><td>With an OpenSubtitles key added, when you search for subtitles</td><td>The title you're watching and the language you want; your OpenSubtitles sign-in when you download one.</td></tr>
