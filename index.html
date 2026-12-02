@@ -74,8 +74,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: rgba(7, 10, 23, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--edge); }
 .topbar .wrap { display: flex; align-items: center; gap: 18px; min-height: 58px; flex-wrap: wrap; padding-block: 8px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
-.brand-mark { width: 30px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, var(--violet), var(--blue)); position: relative; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); }
-.brand-mark::after { content: ""; position: absolute; left: 11px; top: 6px; border-left: 9px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+/* GlassTV's own icon (docs\brand\glasstv-icon.svg, as tools\Make-AppIcon.ps1 draws it for Windows), the same as the
+   privacy and ethics pages show; the phone remote below takes it from here. */
+.brand-mark { width: 30px; height: 30px; flex: none; display: block; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .nav a { color: var(--ink2); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 0.92rem; }
 .nav a:hover { background: var(--panel); color: var(--ink); }
@@ -710,7 +711,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#try"><span class="brand-mark" aria-hidden="true"></span>GlassTV</a>
+    <a class="brand" href="#try"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="gtv-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E284A"/><stop offset="1" stop-color="#050812"/></linearGradient><linearGradient id="gtv-screen" x1="36" y1="50" x2="220" y2="182" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A63FF"/><stop offset="1" stop-color="#2F86FF"/></linearGradient><linearGradient id="gtv-glare" x1="36" y1="50" x2="126" y2="182" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><clipPath id="gtv-clip"><rect x="36" y="50" width="184" height="132" rx="26"/></clipPath></defs><rect x="4" y="4" width="248" height="248" rx="56" fill="url(#gtv-tile)" stroke="#FFFFFF" stroke-opacity="0.235" stroke-width="2.5"/><rect x="36" y="50" width="184" height="132" rx="26" fill="url(#gtv-screen)"/><polygon points="36,50 156,50 76,182 36,182" fill="url(#gtv-glare)" clip-path="url(#gtv-clip)"/><rect x="36" y="50" width="184" height="132" rx="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.47" stroke-width="3"/><rect x="100" y="194" width="56" height="12" rx="6" fill="#BDC7DE" fill-opacity="0.86"/><polygon points="103.6,78 172,116 103.6,154" fill="#FFC24F" stroke="#FFC24F" stroke-width="10" stroke-linejoin="round"/></svg>GlassTV</a>
     <nav class="nav" aria-label="Sections and pages">
       <a href="#try">Try it</a>
       <a href="#features">Features</a>
@@ -2597,7 +2598,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   // them made up, as the rest of this copy is. Nothing leaves the page.
   const PH_DEVS = { phone: { w: 390, h: 844, mob: true, name: 'Phone' }, land: { w: 844, h: 390, mob: true, name: 'Sideways' },
     ipad: { w: 1180, h: 820, mob: false, name: 'iPad' }, fold: { w: 890, h: 626, mob: true, name: 'Foldable' } };
-  const PH_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4bff"/><stop offset="1" stop-color="#2f86ff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M26 20v24l19-12z" fill="#fff"/></svg>');
+  const PH_ICON = 'data:image/svg+xml,' + encodeURIComponent($('.brand-mark').outerHTML); // GlassTV's own icon, from the header
   const PH_SOUND = ['Normal', 'Even volume', 'Night'];
   let phDev = 'phone', phPaired = true, phCode = '', phSrcText = null, phScale = 1, phSpotSel = '', phSpotT = 0, phSpotDone = false;
   let phSound = 0, phVolWas = 80, phMenuEl = null, phMenuN = 0, phMenuEls = [], phMenuAt = -1, phStale = false;
