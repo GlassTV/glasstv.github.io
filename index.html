@@ -428,6 +428,7 @@ kbd { font-family: var(--data); font-size: 0.85em; font-weight: 700; border: 1px
 .multi.narrow .madd, .multi.narrow .mbadge { bottom: 8px; }
 .pip { position: absolute; right: 14px; top: 44px; z-index: 22; width: 30%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 2px solid var(--edge-hi); cursor: pointer; background: linear-gradient(135deg, hsl(var(--h) 60% 30%), hsl(calc(var(--h) + 50) 70% 14%)); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .pip b { position: absolute; left: 8px; bottom: 6px; font-family: var(--display); font-size: 0.75em; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+.pip .brk { position: absolute; right: 6px; top: 6px; padding: 2px 7px; border-radius: 7px; background: rgba(2,4,16,0.78); font-family: var(--data); font-weight: 700; font-size: 0.7em; color: var(--amber); }
 .cbanner { position: absolute; right: 14px; top: 160px; z-index: 22; width: min(300px, 60%); padding: 12px 14px; display: grid; gap: 6px; }
 .cbanner b { font-family: var(--display); font-size: 1.05em; }
 .cbanner .row { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -702,11 +703,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">For Windows 10 and 11 · version 0.47.3 · free</span>
+    <span class="eyebrow">For Windows 10 and 11 · version 0.48.0 · free</span>
     <h1>Live TV that feels like <em>glass</em>.</h1>
     <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it below. Everything in it is made up: the channels, the programmes and the teams.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.47.3/GlassTV-Setup-0.47.3.exe">Download for Windows</a>
+      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.48.0/GlassTV-Setup-0.48.0.exe">Download for Windows</a>
       <a class="btn" href="#start">How to install it</a>
       <span class="hint-line">Click into the screen below to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
     </div>
@@ -846,6 +847,17 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
                 <p class="hint-line">GlassTV learns each stream's usual rhythm, so a stream that only sends in bursts isn't taken for one that's stuck. A channel that moved starts on the steadier provider for six hours. And when a provider renumbers its channels, your favourites, recordings and reminders follow them.</p>
                 <div class="row"><button class="chip" type="button" data-say="Summit Sports 1 kept buffering on Demo provider · playing it from Second provider">See it switch</button><button class="chip" type="button" data-say="Demo provider renumbered 3 of your channels · favourites, recordings and reminders follow them">See a renumbering</button></div>
               </div>
+              <!-- 0.48.0: the VPN guard, and what GlassTV calls itself to a provider, and guide times. -->
+              <div id="vpnDemo">
+                <span class="eyebrow">VPN guard</span>
+                <div class="row"><button class="chip" type="button" data-say="VPN guard: off">Off</button><button class="chip" type="button" data-say="VPN guard: warn me · ProtonVPN is connected (a VPN)">Warn me</button><button class="chip acc" type="button" data-say="VPN guard: block · no VPN, no contact with your providers until it's back">Block</button></div>
+                <p class="hint-line">Warn me says once that no VPN on this PC is connected. Block contacts no provider at all without one: nothing plays, records or downloads, and lists and the guide wait. A channel the VPN dropping stopped plays again by itself if it's back within 10 minutes.</p>
+              </div>
+              <div id="uaDemo">
+                <span class="eyebrow">Identify as · guide times</span>
+                <div class="row"><button class="chip acc" type="button" data-say="Demo provider: GlassTV asks as GlassTV">GlassTV</button><button class="chip" type="button" data-say="Demo provider: GlassTV now asks as VLC · the next channel or list uses it">VLC</button><button class="chip" type="button" data-say="In GlassTV: type the name your provider asks for, then Use this name">A name you type</button><button class="chip" type="button" data-say="Demo provider's guide moved later by 1 h · reading it again">Guide an hour later</button></div>
+                <p class="hint-line">For a provider that turns away players it doesn't know (an error 403 on every channel): GlassTV can ask as VLC, or with a name you type. And a guide off by whole hours moves back into place, catch-up and recordings with it.</p>
+              </div>
             </div>
             <div class="spage" data-spage="sports" hidden>
               <h3>Sports</h3>
@@ -977,7 +989,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
         <p class="lead">You need Windows 10 (version 2004 or later) or Windows 11, 64-bit, and an IPTV subscription that gives you an Xtream Codes login. GlassTV comes with no channels.</p>
       </div>
       <ol class="steps">
-        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.47.3/GlassTV-Setup-0.47.3.exe"><b>GlassTV-Setup-0.47.3.exe</b></a> (about 140 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.47.3/GlassTV-Setup-0.47.3.exe">Download GlassTV 0.47.3</a></div></li>
+        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.48.0/GlassTV-Setup-0.48.0.exe"><b>GlassTV-Setup-0.48.0.exe</b></a> (about 140 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.48.0/GlassTV-Setup-0.48.0.exe">Download GlassTV 0.48.0</a></div></li>
         <li><div><h3>Get past Windows SmartScreen</h3><p>The installer isn't signed with a paid certificate, so Windows warns about it the first time. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy from GlassTV's GitHub page or someone you trust.</p>
           <div class="smartscreen" aria-label="What the Windows warning looks like">
             <div class="ss-top"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span>More info</span></div>
@@ -1042,7 +1054,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 </main>
 
 <footer class="wrap">
-  <span>GlassTV 0.47.3 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
+  <span>GlassTV 0.48.0 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
   <span>GlassTV uses <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB (<a href="https://www.themoviedb.org/api-terms-of-use" target="_blank" rel="noopener noreferrer">API terms</a>, <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noopener noreferrer">logos and attribution</a>). Sports schedules and scores come from ESPN's public feeds; GlassTV isn't affiliated with ESPN. Playback by <a href="https://www.videolan.org/vlc/libvlc.html" target="_blank" rel="noopener noreferrer">VLC's LibVLC</a>, under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener noreferrer">LGPL 2.1</a> or later.</span>
   <span>GlassTV uses <a href="https://trakt.tv/" target="_blank" rel="noopener noreferrer">Trakt</a> but is not endorsed or certified by Trakt. <a href="https://glasstv.github.io/privacy.html" target="_blank" rel="noopener noreferrer">Privacy: what GlassTV keeps and sends</a>. <a href="https://glasstv.github.io/ethics.html" target="_blank" rel="noopener noreferrer">Ethics: why it's free, and not for piracy</a>.</span>
 </footer>
@@ -1708,7 +1720,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     const box = kind === 'movies' ? $('#movieShelf') : $('#showShelf');
     const chips = ['Continue watching', '★ Favourites', kind === 'movies' ? 'New releases' : 'Drama', kind === 'movies' ? 'Action & Adventure' : 'Comedy', kind === 'movies' ? 'Family' : 'Documentary'];
     if (S.trakt) chips.splice(2, 0, 'Trakt watchlist'); // 0.39.6: connected in Settings → Integrations
-    const list = chip === 'Continue watching' ? TITLES[kind].filter(t => t[3] > 0) : TITLES[kind];
+    chips.splice(S.trakt ? 3 : 2, 0, '🆕 Recently added'); // 0.48.0: the provider's newest
+    const list = chip === 'Continue watching' ? TITLES[kind].filter(t => t[3] > 0) : chip === '🆕 Recently added' ? [...TITLES[kind]].reverse() : TITLES[kind];
     if (detail !== undefined) {
       const t = TITLES[kind][detail];
       box.innerHTML = `<button class="chip" type="button" data-back>‹ Back</button><div class="details"><div class="poster" style="--ph:${detail * 40 + 200}">${esc(t[0])}</div><div style="display:grid;gap:10px;min-width:0"><h3>${esc(t[0])}</h3><span class="eyebrow">${t[1]} · TMDB ★ ${t[2]}${kind === 'shows' ? ' · 3 seasons' : ' · 1 h 52 min'}</span><p style="color:var(--ink2)">A made-up ${kind === 'movies' ? 'film' : 'series'} for this guide. In GlassTV this page shows the plot, cast with photos, ${kind === 'shows' ? 'seasons and episodes, ' : ''}and where you stopped.</p><div class="now-actions" style="justify-content:flex-start"><button class="chip acc" type="button" data-play>${t[3] ? 'Resume' : 'Play'}</button><button class="chip" type="button" data-dl>Download</button><button class="chip" type="button" data-fav>☆ Favourite</button></div>${videoRow(kind, detail)}</div></div>`;
@@ -2608,7 +2621,50 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     privacy: () => { showSec('settings'); setPage('about'); callout('.spage[data-spage="about"] > .hint-line', 'Private by design', 'No account, passwords in Windows Credential Locker, and a watch history that stays on the PC.'); },
     backup: () => { showSec('settings'); setPage('about'); callout('.spage[data-spage="about"] > .row', 'Backups', 'One file with your providers, settings and favourites; bring it back on another PC.'); },
     tv: () => { ensurePlaying(1); watch(true); callout('#osd', 'On a TV or projector', 'Full screen, with the info bar over the picture. In GlassTV the 10-foot size makes everything bigger, for reading from across the room.'); },
-    install: () => { showSec('settings'); setPage('providers'); callout('#provForm', 'Add your provider', 'The server address, username and password your IPTV provider gave you, then Sign in and save.'); }
+    install: () => { showSec('settings'); setPage('providers'); callout('#provForm', 'Add your provider', 'The server address, username and password your IPTV provider gave you, then Sign in and save.'); },
+    // 0.48.0
+    sound: () => {
+      ensurePlaying(1); watch(true);
+      menu(null, 'Sound', `For everything you watch · sync kept for ${chName(1)}`, [
+        ['Normal', 'The sound as the channel sends it', () => toast('Sound: normal')],
+        ['✓ Even volume', 'Loud adverts and channels brought down, quiet voices lifted', () => toast('Sound: even volume')],
+        ['Night', 'Bangs and music right down, voices up, the deep bass trimmed', () => toast('Sound: night · bangs down, voices up')],
+        ['Sound sync: Later', 'Voices before the lips move: the sound 50 ms later, kept for this channel', () => toast(`Sound 50 ms later · kept for ${chName(1)}`)]
+      ]);
+      callout($('.menu', app), 'Even volume, night and sound sync', 'Even volume keeps adverts and channels at about the same loudness; Night is for when others are asleep. Sound sync fixes lips and voices out of step, and each channel keeps its own. In GlassTV: Audio and subtitles (X), Quick settings, N, and the phone\'s Sound.');
+    },
+    adbreak: () => {
+      ensurePlaying(5); watch(true); tune(2); watch(true);
+      const c = CH.find(x => x.id === 5);
+      $('#pip').style.setProperty('--h', c.h); $('#pip').innerHTML = `<b>${esc(c.name)}</b><span class="brk">Back in 2:30</span>`; $('#pip').dataset.ch = 5; $('#pip').hidden = false;
+      let left = 150;
+      const tick = setInterval(() => { const b = $('#pip .brk'); if (!b || $('#pip').hidden) { clearInterval(tick); return; } left = Math.max(0, left - 1); b.textContent = `Back in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; }, 1000);
+      toast(`Ad break: ${chName(2)} for 2:30, with ${c.name} in the corner`);
+      callout('#pip', 'Ad break', 'One press in a break (B, Quick settings or the phone): the channel you watched before plays with the sound, and the game waits in the corner, counting down. When the time\'s up, or on a second press or a click on the corner, the game comes back. Or choose Mute and the game just goes quiet.');
+    },
+    channels: () => {
+      showSec('live'); openCat('usa-ent');
+      menu(null, `Edit ${chName(1)}`, 'Demo provider · your changes stay when its list is read again', [
+        [`Name: ${chName(1)}`, 'As the provider sends it · type a new one', () => toast('In GlassTV: type the new name in the box, then Save')],
+        ['Number: 101', 'As the provider sends it', () => toast('Number: 7 · the guide and the phone show it')],
+        ['Logo…', 'The guide\'s logo, one from a web address, or the provider\'s', () => toast('Logo: the guide\'s')],
+        ['Guide…', 'Picked from the provider\'s guide by name, for a channel with none or the wrong one', () => toast(`${chName(1)}: its guide is now Harbour One East · programmes show at once`)],
+        ['☰  Add to a list…', 'Sunday Slate · a list of your own, with channels from any provider', () => toast(`${chName(1)} is in Sunday Slate`)]
+      ]);
+      callout($('.menu', app), 'Channels your way', 'X on a channel: rename it, renumber it, give it a logo, or pick its guide by name. Lists of your own hold channels from any of your providers, at the top of Live TV; one from another provider plays from it.');
+    },
+    watchlistlive: () => {
+      showSec('settings'); setPage('integrations');
+      notify('Reminder set from your Trakt watchlist', `Harbour Lights, Thursday 8:00 PM on ${chName(1)}`, 1);
+      callout('#traktDemo', 'Your watchlist on live TV', 'Shows and films on your Trakt watchlist get reminders when the guide has them: new episodes and films, or every day it\'s on, between 7 AM and midnight. One you cancel isn\'t set again. A watchlist film or show that arrives at one of your providers is told too.');
+    },
+    recent: () => {
+      showSec('shows'); renderShelf('shows', '🆕 Recently added');
+      toast('New episode of Saltmarsh: S3 E7 · on Demo provider');
+      callout('#showShelf .shelf-chips', 'Recently added and new episodes', '🆕 Recently added has the provider\'s newest films and shows. A new episode of a show you follow (your favourites, your Trakt watchlist, what you\'ve watched lately) is told within a day of arriving.');
+    },
+    vpn: () => { showSec('settings'); setPage('providers'); callout('#vpnDemo', 'VPN guard', 'Warn me, or Block: then GlassTV contacts none of your providers until a VPN on this PC is up, and a channel the drop stopped plays again by itself when it\'s back.'); },
+    identify: () => { showSec('settings'); setPage('providers'); callout('#uaDemo', 'Identify as', 'Per provider: GlassTV, VLC, or a name you type, sent with everything GlassTV asks it for. Guide times move a provider\'s guide by whole hours when it\'s off.'); }
   };
   // Every Show me starts from the same place, whatever the last one or the visitor left: Live TV's guide at the present
   // time, out of full screen and the mini player, no menus, no phone, nothing over the picture.
@@ -2779,7 +2835,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['What do I need to run it?', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit. The program takes about 350 MB; the saved channel lists and guide can add a few hundred MB with a big provider. Nothing else needs installing: GlassTV carries its own .NET and Windows App SDK.', 'requirements system windows 10 11 space disk dotnet .net run need'],
     ['Windows says "Windows protected your PC". Is it safe?', 'The installer isn\'t signed with a paid code-signing certificate, so Microsoft Defender SmartScreen warns about any app it hasn\'t seen much. Choose More info, then Run anyway. Only do that for a copy from someone you trust. Microsoft explains [what SmartScreen is](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).', 'smartscreen warning protected safe virus signed defender run anyway blocked'],
     ['Do I need administrator rights?', 'No. Setup installs GlassTV for your Windows account only, in your own user folder, without asking for an administrator password.', 'admin administrator rights uac password install permission'],
-    ['How do I install it?', 'Download GlassTV-Setup-0.47.3.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
+    ['How do I install it?', 'Download GlassTV-Setup-0.48.0.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
     ['How do I update?', 'GlassTV tells you when a new version is out: a message once, then it\'s on top of Quick settings (M), and Settings → About has Download and what\'s new. It never interrupts what you\'re watching: it asks as you close GlassTV instead (once a day at most), and when you restart it for new colours or fonts. Download saves the new Setup through your browser; open it and click Install. It replaces the program and keeps your providers, settings, favourites, recordings and passwords. Every version is also on [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases).', 'update upgrade new version newer notice download'],
     ['How do I uninstall?', 'Windows Settings → Apps → Installed apps → GlassTV → Uninstall. Your recordings are kept, and it asks whether to delete GlassTV\'s data (settings, providers list, saved guide) as well.', 'uninstall remove delete'],
     ['Where is my password kept?', 'In Windows Credential Locker, the same place Windows keeps other app passwords. It\'s never written to a file, and GlassTV\'s log hides it.', 'password secure security credential stored saved privacy'],
@@ -2944,7 +3000,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
    version that added it ("since", when it's known). Each release adds or updates entries here; the counts, the New
    tags (the two newest versions) and New lately are worked out from them. */
 (function () {
-  const VERSION = "0.47.3";
+  const VERSION = "0.48.0";
   const AREAS = [
     { id: "watch", name: "Watching", line: "Live TV that behaves like a good TV box: pause it, rewind it, and watch several channels at once.", pic: '<span></span><span></span><span></span>' },
     { id: "guide", name: "Guide and channels", line: "Hundreds of categories and thousands of channels, brought down to the ones you actually watch.", pic: '<div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div>' },
@@ -2969,6 +3025,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["sports", "Multiview follows the action", "With games in Multiview, a score, a red zone or runners in scoring position moves the sound, and the big picture, to that game, often before the play airs. It waits after you move the sound yourself.", "Multiview's bar → Follow the action", "0.41"],
     ["watch", "Reconnects by itself", "When the connection drops, GlassTV tries again on its own and carries on where it was. A film or episode that freezes while it still looks like it's playing is picked up again after 20 seconds (since 0.42.3).", "", "0.19"],
     ["watch", "Sound and subtitles", "Audio and subtitle tracks, surround sent to Windows, your choice of speakers, and a sleep timer.", "X while watching · Settings → Audio and playback"],
+    ["watch", "Even volume, night and sound sync", "Even volume brings loud adverts and channels down and lifts quiet voices; Night brings bangs and music right down, lifts voices and trims the deep bass that carries through walls. Sound sync moves the sound earlier or later in 50 ms steps when lips and voices are out of step, and each channel keeps its own.", "X while watching · Quick settings · N · the phone's Sound", "0.48"],
+    ["watch", "Ad break", "One press in a game's break: the channel you watched before plays with the sound and the game waits in the corner, counting down; or the game just goes quiet. When the time's up, or on a second press or a click on the corner, the game is back.", "B · Quick settings · the phone's Ad break", "0.48"],
     ["guide", "A real TV guide", "Channels down the side, time across, days ahead, with the picture playing above. It's saved on the PC, so it opens at once.", "Live TV"],
     ["guide", "Categories, tamed", "Hundreds of categories grouped by country and kind. Pin the ones you use, hide the rest, fold whole groups away, or type to filter.", "X on a category", "0.22"],
     ["guide", "Recent, Most watched, Most used", "Lists made from a watch history that stays on your PC, and can be turned off or cleared any time.", "Top of Live TV's categories", "0.28"],
@@ -2976,6 +3034,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["guide", "Search everything", "Channels, what's on, catch-up, films, series and actors, across every provider, from the keyboard or the controller.", "Ctrl+F · Y on a controller"],
     ["guide", "Film and series details on live TV", "Films and series on live channels get TMDB's posters, ratings, cast and episode names.", "With a free TMDB key", "0.21"],
     ["guide", "Your own playlists and guides", "Add M3U playlists, and guide links for the channels your provider leaves blank.", "Settings → Providers", "0.33"],
+    ["guide", "Channels your way", "Rename a channel, renumber it, give it a logo, or pick its guide from the provider's by name when it has none or the wrong one; your changes stay when the provider's list is read again. Lists of your own hold channels from any of your providers, at the top of Live TV.", "X on a channel → Edit this channel · Add to a list", "0.48"],
+    ["guide", "Your watchlist on live TV", "Shows and films on your Trakt watchlist get reminders by themselves when the guide has them: new episodes and films, or every day it's on, between 7 AM and midnight, on channels from the countries you watch (not 24/7 loops). One you cancel isn't set again.", "Settings → Integrations", "0.48"],
     ["sports", "Follow your teams", "Each team gets its own section: where it stands, its division's table, its next games and last result, with every team's place under its name.", "Settings → Sports", "0.30"],
     ["sports", "Game cards that tell the story", "A finished game steps through its top scorers, team stats and score by period. Its box score has the whole game on catch-up and the highlights.", "Live TV → 🏟 Sports", "0.31"],
     ["sports", "Fights and races too", "UFC, boxing, wrestling, F1 and NASCAR: events with the channels showing them, and fight cards that step through their results.", "Settings → Sports", "0.30"],
@@ -2985,6 +3045,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["sports", "The score on the picture", "Watching a game, the score, the clock and where play stands sit in the corner. It hides while you're behind live, so pausing spoils nothing.", "Any game in the NFL, NBA, NHL, MLB, college or top soccer", "0.37"],
     ["vod", "A library, not a list", "Films and series as a poster wall, with seasons, episodes, cast and details.", "Movies · Shows"],
     ["vod", "Continue watching", "Picks up where you stopped, on any provider and any copy of the title, and plays the next episode by itself."],
+    ["vod", "Recently added and new episodes", "Movies and Shows have 🆕 Recently added, the provider's newest. A new episode of a show you follow (your favourites, your Trakt watchlist, what you've watched lately) is told within a day of arriving, and so is a watchlist film or show arriving at one of your providers.", "Movies · Shows · Settings → Integrations", "0.48"],
     ["vod", "Trailers", "A film's or show's page plays its trailer, the red band one when there is one, and every teaser, clip and featurette, full screen in YouTube's player with GlassTV's own controls: pause, skip, the other videos, captions. YouTube keeps some age-restricted ones to its own site; GlassTV says so and offers Open on YouTube.", "A page's ▶ Trailer · programme info on Live TV", "0.42"],
     ["vod", "A scene after the credits", "A film's page says when there's a scene during or after the credits. While it plays, GlassTV sees the credits start (a chapter called End Credits, or the picture turning to text on black) and puts up a notice for as long as you choose; pressing Back during them asks whether you'd rather stay, again every time or after a few minutes. No spoilers says only that it's worth staying.", "A film's page · Settings → Audio and playback", "0.42"],
     ["vod", "Up next", "In an episode's last 30 seconds the next one comes up over the credits: play it now, or watch the credits and get 10 seconds at the end to stop. A downloaded episode plays from the PC; one that needs a connection there isn't says so instead.", "By itself · Settings → Audio and playback", "0.42"],
@@ -3010,6 +3071,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["yours", "Philips Hue lights", "Hue lights around the TV take the colours of their part of the picture (the picture itself, so menus never colour the room), or dim while you watch and come back up on pause, and flash a team's colours when they score. Afterwards they go back exactly as they were.", "Settings → Lights · Quick settings (M)", "0.43"],
     ["yours", "Colours and type", "Eight accents or any colour, six glass themes, and fonts including Century Gothic.", "Settings → Display", "0.21"],
     ["yours", "Private by design", "No GlassTV account. Passwords and keys stay in Windows Credential Locker, and your watch history never leaves the PC."],
+    ["yours", "VPN guard", "Warn me when no VPN on this PC is connected, or Block: then GlassTV contacts none of your providers until it's back, and a channel the drop stopped plays again by itself.", "Settings → Providers", "0.48"],
+    ["yours", "Identify as", "For a provider that turns away players it doesn't know: GlassTV can ask as VLC, or with a name you type, per provider. A guide off by whole hours moves back into place.", "Settings → Providers", "0.48"],
     ["yours", "Backups", "Save your providers, settings and favourites to a file, and bring them back on another PC. Passwords stay out: there, each provider asks for its password once and keeps its favourites.", "Settings → About"],
     ["yours", "Family PIN and kids mode", "A four-digit PIN for adult categories, channels and search, and kids mode: only kids' categories in Live TV, Movies and Shows, the rest put away (on the phone remote too), and the PIN to leave it.", "Settings → Family", "0.46"],
     ["yours", "Media keys", "Play / pause, next and previous on a keyboard or headset work even with another window in front, and Windows' media controls show what's on with its picture.", "Settings → Controls", "0.46"],
@@ -3030,7 +3093,10 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     "The TV's menus, on the phone": "remote-menus", "A guide in your hand": "remote-guide", "Fits every screen": "remote-screens", "Desk or 10-foot": "size",
     "Any controller, any key": "controls", "Stream Deck and OBS": "apps", "Discord": "discord", "Philips Hue lights": "lights", "Steadier streams": "steadier", "Smooth motion": "smooth",
     "Channels that follow a renumbering": "renumber", "Multiview follows the action": "follow", "Colours and type": "colours", "Private by design": "privacy", "Backups": "backup",
-    "Trailers": "trailers", "A scene after the credits": "stinger", "Up next": "upnext", "Trailers for what to watch next": "reel"
+    "Trailers": "trailers", "A scene after the credits": "stinger", "Up next": "upnext", "Trailers for what to watch next": "reel",
+    // 0.48.0
+    "Even volume, night and sound sync": "sound", "Ad break": "adbreak", "Channels your way": "channels", "Your watchlist on live TV": "watchlistlive",
+    "Recently added and new episodes": "recent", "VPN guard": "vpn", "Identify as": "identify"
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const verKey = v => v ? v.split(".").map(n => n.padStart(4, "0")).join(".") : "";
