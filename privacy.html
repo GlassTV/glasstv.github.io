@@ -78,7 +78,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
 
   <main>
     <h1>Privacy</h1>
-    <p class="updated">Last updated 3 December 2026 · GlassTV 0.50.0 for Windows</p>
+    <p class="updated">Last updated 10 December 2026 · GlassTV 0.50.6 for Windows</p>
 
     <section class="short" aria-labelledby="short">
       <h2 id="short">The short version</h2>
@@ -114,10 +114,10 @@ footer p { color: var(--ink3); margin: 4px 0; }
           <tr><td>Your provider</td><td>Always: it's what GlassTV plays</td><td>Your username and password, and the channels, films and episodes you open. GlassTV names itself to them as GlassTV and its version, unless you choose another name for that provider (Settings → Providers → Identify as). With the VPN guard on Block, nothing at all goes to your providers while no VPN on this PC is connected. Their privacy policy is theirs.</td></tr>
           <tr><td>Your HDHomeRun tuner</td><td>When you add one as a provider</td><td>Requests for its channel list, which tuners are free, and the channels you watch or record, on your home network, not the internet. Finding it sends a broadcast on your home network only. The VPN guard leaves it alone: it's in your home.</td></tr>
           <tr><td><a href="https://www.silicondust.com/privacy-information.html" target="_blank" rel="noopener noreferrer">SiliconDust</a> (HDHomeRun's maker)</td><td>With an HDHomeRun tuner added, about once a day</td><td>The tuner's guide key (it comes from the tuner, and changes every few hours), to fetch its guide, and requests for its channels' logos. No account: SiliconDust sees your internet address, as any website does.</td></tr>
-          <tr><td><a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer">TMDB</a></td><td>With a TMDB key added</td><td>The titles and years GlassTV looks up for posters, cast and details, and requests for those pictures.</td></tr>
-          <tr><td><a href="https://trakt.tv/privacy" target="_blank" rel="noopener noreferrer">Trakt</a></td><td>Only when you connect your Trakt account</td><td>What you watch and how far, your history and watchlist changes. More below.</td></tr>
+          <tr><td><a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer">TMDB</a></td><td>With a TMDB key added</td><td>The titles and years GlassTV looks up for posters, cast, details, age ratings and collections (and the films on live TV now), and requests for those pictures.</td></tr>
+          <tr><td><a href="https://trakt.tv/privacy" target="_blank" rel="noopener noreferrer">Trakt</a></td><td>Only when you connect your Trakt account</td><td>What you watch and how far, your history and watchlist changes, and a film's rating when you give one. More below.</td></tr>
           <tr><td><a href="https://www.opensubtitles.com/en/privacy" target="_blank" rel="noopener noreferrer">OpenSubtitles</a></td><td>With an OpenSubtitles key added, when you search for subtitles</td><td>The title you're watching and the language you want; your OpenSubtitles sign-in when you download one.</td></tr>
-          <tr><td><a href="https://privacy.thewaltdisneycompany.com/en/" target="_blank" rel="noopener noreferrer">ESPN</a></td><td>When the Sports page or score alerts are on</td><td>Requests for public schedules and scores, with no account: ESPN sees your internet address, as any website does.</td></tr>
+          <tr><td><a href="https://privacy.thewaltdisneycompany.com/en/" target="_blank" rel="noopener noreferrer">ESPN</a></td><td>When the Sports page, score alerts, game-day colours or a reminder for a game are on</td><td>Requests for public schedules and scores, with no account: ESPN sees your internet address, as any website does.</td></tr>
           <tr><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">YouTube</a></td><td>When you play a trailer</td><td>The trailer plays in YouTube's own player, under YouTube's terms.</td></tr>
           <tr><td>Philips Hue</td><td>When the lights are on</td><td>Colours go to the Hue bridge on your home network, not the internet. Only finding the bridge asks <a href="https://www.philips-hue.com/en-us/support/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Philips' discovery page</a>.</td></tr>
           <tr><td><a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a></td><td>Only if you turn it on</td><td>What you're watching, shown on your Discord profile, through the Discord app on your PC. Never your providers' names.</td></tr>
@@ -132,7 +132,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
     <p>Connecting Trakt is optional. Connect in Settings → Integrations shows a code you approve on Trakt's website; GlassTV never sees your Trakt password. Once connected, GlassTV:</p>
     <ul class="plain">
       <li><b>reads</b> your Trakt username, your watched films and episodes, where you stopped, and your watchlist, to show Continue watching, Next up and your watchlist in GlassTV, and to set reminders when your watchlist's shows and films are on live TV (worked out on your PC);</li>
-      <li><b>writes</b> what you watch while you watch it (Trakt calls this scrobbling), films and episodes you mark watched or unwatched, and titles you add to or take off your watchlist.</li>
+      <li><b>writes</b> what you watch while you watch it (Trakt calls this scrobbling), films and episodes you mark watched or unwatched, titles you add to or take off your watchlist, and a rating (out of 10) when you rate a film as it ends; a private session sends none of it.</li>
     </ul>
     <p>The sign-in is kept only in Windows Credential Locker on your PC; a copy of your Trakt progress is kept in GlassTV's folder so pages open quickly. Nothing from your Trakt account goes anywhere but Trakt and your PC. Turn off Scrobble in Settings → Integrations to stop sending what you watch. <b>Disconnect</b> there signs GlassTV out of Trakt and cancels its access; you can also remove GlassTV at <a href="https://trakt.tv/oauth/authorized_applications" target="_blank" rel="noopener noreferrer">trakt.tv → Settings → Connected apps</a>.</p>
     <p class="endorse">GlassTV uses Trakt but is not endorsed or certified by Trakt.</p>
