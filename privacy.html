@@ -78,7 +78,7 @@ footer p { color: var(--ink3); margin: 4px 0; }
 
   <main>
     <h1>Privacy</h1>
-    <p class="updated">Last updated 10 December 2026 · GlassTV 0.50.6 for Windows</p>
+    <p class="updated">Last updated 11 December 2026 · GlassTV 0.52.0 for Windows</p>
 
     <section class="short" aria-labelledby="short">
       <h2 id="short">The short version</h2>
@@ -97,10 +97,11 @@ footer p { color: var(--ink3); margin: 4px 0; }
     <ul class="plain">
       <li><b>Your providers</b>: names, server addresses and usernames, in GlassTV's folder (%LOCALAPPDATA%\GlassTV). <b>Passwords</b> go only into Windows Credential Locker, never into a file. An HDHomeRun tuner is kept as its address on your network and its device id; it has no password.</li>
       <li><b>Your sign-ins</b> to Trakt, Philips Hue and OpenSubtitles, and your TMDB key: Windows Credential Locker.</li>
-      <li><b>What you've set up</b>: settings, favourites, reminders, playlists, recordings, downloads, channels you've renamed or given another guide, lists of your own, and backups. A backup leaves out passwords and sign-ins: they stay in Windows Credential Locker.</li>
+      <li><b>What you've set up</b>: settings, favourites, your queue (with the name of the phone that added each one), reminders, playlists, recordings, downloads, channels you've renamed or given another guide, lists of your own, and backups. A backup leaves out passwords and sign-ins: they stay in Windows Credential Locker.</li>
       <li><b>The family PIN</b>, if you set one: only a fingerprint of it (a salted SHA-256 hash), never the digits, in GlassTV's settings.</li>
       <li><b>What's playing</b>, shown in Windows' own media controls (beside the volume, and on the lock screen) so the media keys work. That's Windows on your PC; Settings → Controls turns it off.</li>
       <li><b>What you've watched</b>: where you stopped in each film and episode; the channels behind Recent and Most watched; the episodes each show you follow had at your providers, to tell you of new ones; and a diary by year for a year-in-review. You can turn these off or clear them in Settings → Display → Live TV.</li>
+      <li><b>The openings of the shows you watch</b>, for Skip intro: a small fingerprint of the picture (64 bits, two a second over an episode's first few minutes, for up to four episodes of each show), and where each show's intro starts and ends. The pictures themselves aren't kept, and none of it is sent anywhere. A private session keeps none; Settings → Audio and playback → Forget the intros learned clears them.</li>
       <li><b>A daily log</b> for fixing problems, with your providers' servers, usernames, passwords and keys masked. It names your network connections as Windows does (a VPN, Wi-Fi), not their addresses. It's never sent anywhere; delete the logs folder whenever you like.</li>
     </ul>
     <p>Uninstalling GlassTV asks whether to delete this folder and the saved passwords too. Keep them and a reinstall finds your setup as you left it.</p>
