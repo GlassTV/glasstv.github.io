@@ -248,6 +248,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .shelf { padding: 14px; display: grid; gap: 14px; }
 .shelf-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .shelf-chips .chip[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
+.shelf-chips .sort-chip { margin-left: auto; }
 .posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
 .pcard { font: inherit; text-align: left; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; display: grid; gap: 6px; }
 .pcard .poster { width: 100%; font-size: 13px; }
@@ -678,11 +679,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">For Windows 10 and 11 · version 0.51.0 · free</span>
+    <span class="eyebrow">For Windows 10 and 11 · version 0.51.1 · free</span>
     <h1>Live TV that feels like <em>glass</em>.</h1>
     <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it below. Everything in it is made up: the channels, the programmes and the teams.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.51.0/GlassTV-Setup-0.51.0.exe">Download for Windows</a>
+      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.51.1/GlassTV-Setup-0.51.1.exe">Download for Windows</a>
       <a class="btn" href="#start">How to install it</a>
       <span class="hint-line">Click into the screen below to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
     </div>
@@ -942,7 +943,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
               <!-- 0.46.0: GlassTV asks GitHub once a day whether a newer version is out. -->
               <div id="updDemo">
                 <span class="eyebrow">Updates</span>
-                <p class="hint-line" id="updState">GlassTV 0.51.0 is the newest · checked today. Once a day GlassTV asks GitHub; when a newer version is out it says so once, never over what you're watching.</p>
+                <p class="hint-line" id="updState">GlassTV 0.51.1 is the newest · checked today. Once a day GlassTV asks GitHub; when a newer version is out it says so once, never over what you're watching.</p>
                 <div class="row"><button class="chip" type="button" id="updCheck">Check now</button><button class="chip" type="button" id="updSample">What a new version looks like</button></div>
                 <div class="updcard" id="updCard" hidden>
                   <span class="eyebrow">An example · a newer version is out</span>
@@ -1012,7 +1013,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
         <p class="lead">You need Windows 10 (version 2004 or later) or Windows 11, 64-bit, and an IPTV subscription that gives you an Xtream Codes login. GlassTV comes with no channels.</p>
       </div>
       <ol class="steps">
-        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.51.0/GlassTV-Setup-0.51.0.exe"><b>GlassTV-Setup-0.51.0.exe</b></a> (about 141 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.51.0/GlassTV-Setup-0.51.0.exe">Download GlassTV 0.51.0</a></div></li>
+        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.51.1/GlassTV-Setup-0.51.1.exe"><b>GlassTV-Setup-0.51.1.exe</b></a> (about 141 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.51.1/GlassTV-Setup-0.51.1.exe">Download GlassTV 0.51.1</a></div></li>
         <li><div><h3>Get past Windows SmartScreen</h3><p>The installer isn't signed with a paid certificate, so Windows warns about it the first time. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy from GlassTV's GitHub page or someone you trust.</p>
           <div class="smartscreen" aria-label="What the Windows warning looks like">
             <div class="ss-top"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span>More info</span></div>
@@ -1077,7 +1078,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 </main>
 
 <footer class="wrap">
-  <span>GlassTV 0.51.0 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
+  <span>GlassTV 0.51.1 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
   <span>GlassTV uses <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB (<a href="https://www.themoviedb.org/api-terms-of-use" target="_blank" rel="noopener noreferrer">API terms</a>, <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noopener noreferrer">logos and attribution</a>). Sports schedules and scores come from ESPN's public feeds; GlassTV isn't affiliated with ESPN. Playback by <a href="https://www.videolan.org/vlc/libvlc.html" target="_blank" rel="noopener noreferrer">VLC's LibVLC</a>, under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener noreferrer">LGPL 2.1</a> or later.</span>
   <span>GlassTV uses <a href="https://trakt.tv/" target="_blank" rel="noopener noreferrer">Trakt</a> but is not endorsed or certified by Trakt. <a href="https://glasstv.github.io/privacy.html" target="_blank" rel="noopener noreferrer">Privacy: what GlassTV keeps and sends</a>. <a href="https://glasstv.github.io/ethics.html" target="_blank" rel="noopener noreferrer">Ethics: why it's free, and not for piracy</a>.</span>
 </footer>
@@ -1763,6 +1764,26 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     movies: [['The Long Way North', 2018, 7.3, 0.45], ['Glass Harbour', 2021, 6.8, 0], ['Paper Lanterns', 2016, 7.9, 0], ['Low Orbit', 2023, 7.0, 0.8], ['The Last Ferry', 2019, 6.5, 0], ['Saltwater Kings', 2022, 7.4, 0], ['Iron Bay', 2017, 6.9, 0], ['A Quiet Coast', 2020, 8.2, 0]],
     shows: [['Harbour Lights', 2023, 7.8, 0.3], ['Saltmarsh', 2021, 8.0, 0], ['The Neighbours Next Door', 2019, 8.1, 0.6], ['Wild Coasts', 2020, 8.4, 0], ['Moorland Vets', 2023, 7.5, 0], ['Lantern Lane', 2024, 7.2, 0], ['Office Hours', 2022, 7.4, 0], ['The Deep Shelf', 2022, 7.9, 0]]
   };
+  // Sort (0.51.1): each page keeps its own order. A to Z leaves out "The", "A" and "An" and puts 2 before 10.
+  const SORTS = [['', 'As listed', 'Sort', 'The provider\'s own order; your favourites in the order you starred them'],
+    ['az', 'A to Z', 'A to Z', 'By title, leaving out "The" and "A", with 2 before 10'], ['za', 'Z to A', 'Z to A', 'By title, backwards'],
+    ['newest', 'Release year, newest first', 'Newest', 'Titles without a year go last'], ['oldest', 'Release year, oldest first', 'Oldest', 'Titles without a year go last'],
+    ['rating', 'Rating, highest first', 'Top rated', 'The provider\'s rating; unrated titles go last'], ['added', 'Recently added', 'Recently added', 'By the date the provider added it']];
+  S.sort = { movies: '', shows: '' };
+  S.shelfChip = { movies: 'Continue watching', shows: 'Continue watching' };
+  const sortKey = n => n.replace(/^(the|a|an)\s+/i, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\d+/g, d => d.padStart(10, '0'));
+  function sortTitles(list, kind) {
+    const all = TITLES[kind];
+    const az = (a, b) => sortKey(a[0]) < sortKey(b[0]) ? -1 : sortKey(a[0]) > sortKey(b[0]) ? 1 : 0;
+    const by = { az, za: (a, b) => az(b, a), newest: (a, b) => b[1] - a[1] || az(a, b), oldest: (a, b) => a[1] - b[1] || az(a, b),
+      rating: (a, b) => b[2] - a[2] || az(a, b), added: (a, b) => all.indexOf(b) - all.indexOf(a) }[S.sort[kind]];
+    return by ? [...list].sort(by) : list;
+  }
+  function sortMenu(kind, e) {
+    const name = kind === 'movies' ? 'Movies' : 'Shows';
+    menu(e, `Sort ${name}`, 'Every category and your own lists; Shows and Movies each keep their own order.',
+      SORTS.map(s => [s[1], S.sort[kind] === s[0] ? '✓ Chosen now' : s[3], () => { S.sort[kind] = s[0]; renderShelf(kind, S.shelfChip[kind]); toast(`${name}: ${s[1]}`); }]));
+  }
   function renderShelf(kind, chip = 'Continue watching', detail) {
     const box = kind === 'movies' ? $('#movieShelf') : $('#showShelf');
     if (S.kids) { // kids mode (0.46.0): the kids' categories only, and nothing else to open
@@ -1786,8 +1807,12 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
       $('[data-fav]', box).onclick = () => toast(`★ ${t[0]} added to favourites`);
       return;
     }
-    box.innerHTML = `<div class="shelf-chips">${chips.map(c => `<button class="chip" type="button" aria-pressed="${c === chip}" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="posters">${list.map(t => { const i = TITLES[kind].indexOf(t); return `<button class="pcard" type="button" data-i="${i}"><span class="poster" style="--ph:${i * 40 + 200}">${esc(t[0])}</span><span>${esc(t[0])}</span><small>${t[1]} · ★ ${t[2]}</small>${t[3] ? `<span class="prog-bar"><i style="width:${t[3] * 100}%"></i></span>` : ''}</button>`; }).join('')}</div>`;
+    S.shelfChip[kind] = chip;
+    const order = SORTS.find(s => s[0] === S.sort[kind]);
+    const sortChip = `<button class="chip sort-chip" type="button" data-sort aria-label="Sort ${kind === 'movies' ? 'Movies' : 'Shows'}: ${order[1]}" title="Sort (O)">⇅ ${order[2]}</button>`;
+    box.innerHTML = `<div class="shelf-chips">${chips.map(c => `<button class="chip" type="button" aria-pressed="${c === chip}" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}${sortChip}</div><div class="posters">${sortTitles(list, kind).map(t => { const i = TITLES[kind].indexOf(t); return `<button class="pcard" type="button" data-i="${i}"><span class="poster" style="--ph:${i * 40 + 200}">${esc(t[0])}</span><span>${esc(t[0])}</span><small>${t[1]} · ★ ${t[2]}</small>${t[3] ? `<span class="prog-bar"><i style="width:${t[3] * 100}%"></i></span>` : ''}</button>`; }).join('')}</div>`;
     $$('[data-chip]', box).forEach(b => b.onclick = () => renderShelf(kind, b.dataset.chip));
+    $('[data-sort]', box).onclick = ev => { ev.stopPropagation(); sortMenu(kind, ev); };
     $$('.pcard', box).forEach(b => b.onclick = () => renderShelf(kind, chip, +b.dataset.i));
     fitPosters(box);
   }
@@ -2037,6 +2062,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     if (k === 'Escape') { if ($('.menu', app)) closeMenu(); else if ($('#drawer').classList.contains('open')) quick(false); else if (window.GTVPickBack?.()) { /* back to Multiview's pictures */ } else if (S.watching) watch(false); else if (S.mini) { S.mini = false; app.classList.remove('mini'); } e.preventDefault(); return; }
     if (k === 'm' || k === 'M') { quick(!$('#drawer').classList.contains('open')); e.preventDefault(); return; }
     if ((k === 'v' || k === 'V') && window.GTVMultiKey?.()) { e.preventDefault(); return; } // Multiview: add a channel
+    if ((k === 'o' || k === 'O') && (S.sec === 'movies' || S.sec === 'shows') && !S.kids) { sortMenu(S.sec, null); e.preventDefault(); return; } // Sort (0.51.1)
     if (S.sec !== 'live' || S.cat === 'sports') return;
     if (k === 'ArrowDown') moveCursor(0, 1);
     else if (k === 'ArrowUp') moveCursor(0, -1);
@@ -2054,7 +2080,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     const h = window.GTVPicking?.() ? [['Enter', 'Add to Multiview'], ['Click a name', 'Add it'], ['F', '★ Favourites'], ['← → ↑ ↓', 'Move'], ['Esc', 'Back to Multiview']]
       : S.watching && multi ? [['Click', 'Sound from that picture'], ['V', 'Add a channel'], ['Double-click', 'Watch it full screen'], ['Esc', 'Close Multiview']]
       : S.watching ? [['Esc', 'Back to the guide'], ['M', 'Quick settings']]
-      : S.sec !== 'live' ? [['Click', 'Open'], ['M', 'Quick settings'], ['Esc', 'Back']]
+      : S.sec !== 'live' ? [['Click', 'Open'], ...(S.sec === 'movies' || S.sec === 'shows' ? [['O', 'Sort']] : []), ['M', 'Quick settings'], ['Esc', 'Back']]
       : S.cat === 'sports' ? [['Click', 'Watch, or remind & record if it hasn\'t started'], ['M', 'Quick settings']]
       : [['Enter', 'Tune · again for full screen'], ['X', 'Record · remind · ★'], ['F', '★ Favourites'], ['← → ↑ ↓', 'Move'], ['M', 'Quick settings'], ['Right-click', 'Options']];
     $('#hints').innerHTML = h.map(([k, t]) => `<span><kbd>${k}</kbd>${t}</span>`).join('');
@@ -2446,7 +2472,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     toast('In GlassTV: Trakt opens in your browser with the code copied');
     setTimeout(() => { S.trakt = true; $('#trCode').hidden = true; $('#trState').textContent = 'Connected as you · synced: 412 films and 2,318 episodes watched, 13 on your watchlist. Movies and Shows now have a Trakt watchlist row.'; toast('Connected to Trakt'); }, 2200);
   };
-  const CTL = [['Watch, or choose', 'Enter', 'A'], ['Back', 'Esc', 'B'], ['Exit menu: exit, minimize, mini player', 'Shift+Esc', 'Hold B'], ['Options: record, remind, ★', 'X', 'X'], ['Programme info', 'I', 'Y'], ['Favourites', 'F', 'L3'], ['Channel down · up', 'Q · E', 'LB · RB'], ['Quick settings', 'M', 'Menu'], ['Picture-in-picture', 'P', 'View'], ['Multiview', 'V', 'Hold View'], ['Watch full screen, from the menus', 'W', 'Hold Menu'], ['Previous channel', 'Backspace', 'R3']];
+  const CTL = [['Watch, or choose', 'Enter', 'A'], ['Back', 'Esc', 'B'], ['Exit menu: exit, minimize, mini player', 'Shift+Esc', 'Hold B'], ['Options: record, remind, ★', 'X', 'X'], ['Programme info', 'I', 'Y'], ['Favourites', 'F', 'L3'], ['Channel down · up', 'Q · E', 'LB · RB'], ['Quick settings', 'M', 'Menu'], ['Picture-in-picture', 'P', 'View'], ['Multiview', 'V', 'Hold View'], ['Watch full screen, from the menus', 'W', 'Hold Menu'], ['Sort Movies or Shows', 'O', 'Menu, then A'], ['Previous channel', 'Backspace', 'R3']];
   $('#ctlList').innerHTML = CTL.map((c, i) => `<div><span>${esc(c[0])}</span><kbd>${esc(c[1])}</kbd><kbd>${esc(c[2])}</kbd><button class="chip" type="button" data-ctl="${i}">Change</button></div>`).join('');
   $$('[data-ctl]').forEach(b => b.onclick = () => toast(`Press the key or controller button for “${CTL[+b.dataset.ctl][0]}”`));
   $$('[data-say]').forEach(b => b.onclick = () => toast(b.dataset.say));
@@ -3127,7 +3153,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   smtcDraw();
 
   // Updates (0.46.0).
-  $('#updCheck').onclick = () => toast('Asked GitHub · 0.51.0 is the newest');
+  $('#updCheck').onclick = () => toast('Asked GitHub · 0.51.1 is the newest');
   $('#updSample').onclick = () => { $('#updCard').hidden = !$('#updCard').hidden; };
 
   // The timeline (0.47.0): a click on it jumps there, in the live buffer as in a film.
@@ -3504,7 +3530,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['What do I need to run it?', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit. The program takes about 350 MB; the saved channel lists and guide can add a few hundred MB with a big provider. Nothing else needs installing: GlassTV carries its own .NET and Windows App SDK.', 'requirements system windows 10 11 space disk dotnet .net run need'],
     ['Windows says "Windows protected your PC". Is it safe?', 'The installer isn\'t signed with a paid code-signing certificate, so Microsoft Defender SmartScreen warns about any app it hasn\'t seen much. Choose More info, then Run anyway. Only do that for a copy from someone you trust. Microsoft explains [what SmartScreen is](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).', 'smartscreen warning protected safe virus signed defender run anyway blocked'],
     ['Do I need administrator rights?', 'No. Setup installs GlassTV for your Windows account only, in your own user folder, without asking for an administrator password.', 'admin administrator rights uac password install permission'],
-    ['How do I install it?', 'Download GlassTV-Setup-0.51.0.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
+    ['How do I install it?', 'Download GlassTV-Setup-0.51.1.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
     ['How do I update?', 'From GlassTV itself, since 0.50.5 (getting to 0.50.5 is the last time through the Setup window). When a new version is out it says so once, then it\'s on top of Quick settings (M). Choose Update now: GlassTV downloads it, checks it against GitHub\'s fingerprint (SHA-256), installs it by itself and opens again on what you were watching, in about a minute, with no Setup window to click through. Or Update when I close GlassTV, and it installs as you leave. It never interrupts what you\'re watching: as you close GlassTV it offers it too (once a day at most). Your providers, settings, favourites, recordings and passwords stay. Settings → About still has Download the installer instead, and every version is on [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases).', 'update upgrade new version newer notice download install automatic'],
     ['The picture has black bars or looks squashed. Can I fix it?', 'Quick settings → Picture, or Z, goes round As sent, 4:3, Fill 16:9 and Zoom. GlassTV remembers the shape for that channel, so set it once.', 'aspect ratio zoom stretch squashed black bars 4:3 16:9 crop picture shape'],
     ['Can I just listen?', 'Yes. Listen only (L, or Quick settings) turns the picture off and keeps the sound, with the channel\'s logo and what\'s on. On a laptop it saves the battery. L again, or Quick settings, brings the picture back.', 'listen only audio radio picture off sound battery'],
@@ -3546,6 +3572,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['My TV or projector goes black for a moment when I go full screen. Why?', 'Fixed in 0.51.0. Windows had been giving the picture a plane of its own in the graphics card, and set the display up again each time the picture moved or changed: going full screen, opening Settings, or a 4K channel starting. With HDR on, some displays go black while that happens. GlassTV now has Windows draw the picture with the rest of the window, so nothing about the display changes. A blackout happens in the display, so GlassTV\'s log can\'t see it and it isn\'t counted as lost frames.', 'black screen blackout blank flash flicker full screen projector tv hdr 4k resync signal settings'],
     ['Can the picture play in a small window while I\'m in the menus?', 'Yes: Settings → Display → Picture in the menus. Automatic puts it in a corner window over the menus when they\'re solid (a guide opacity of 80 or more, high contrast, or Windows\' transparency effects off), and behind the glass when you can see through them; or choose either one. The corner window steps aside when the highlight goes under it and goes back to the bottom left once the highlight moves on; it keeps out of picture-in-picture\'s corner. To watch it full screen: hold Menu on a controller, press W on a keyboard, Watch full screen on the phone remote, or click or tap it. With the mouse, each list has room at its end to scroll its last items above it.', 'preview corner window small picture menus settings opaque solid behind glass'],
     ['How do I exit GlassTV with a controller?', 'Hold B for a moment, anywhere in GlassTV: the exit menu offers Exit GlassTV, Minimize to the taskbar and, while something plays, the mini player. A quick press of B is still Back. On a keyboard it\'s Shift+Esc (Ctrl+Q exits straight away), and on the phone remote you hold Back. Recordings carry on after GlassTV closes.', 'exit quit close leave shut down hold b controller gamepad keyboard phone'],
+    ['Can I sort Movies and Shows?', 'Yes: the Sort button at the end of the category row, O on a keyboard, or Quick settings (Menu, then A with a controller; on the phone, Quick settings, then OK). Choose A to Z, Z to A, release year (newest or oldest first), rating (highest first) or recently added. It sorts every category and your own lists, ★ Favourites and the Trakt watchlist too. A to Z leaves out "The" and "A", so The Last Ferry is under L, and puts 2 before 10. Titles without a year or a rating go last. Movies and Shows each keep their own order, and GlassTV remembers it.', 'sort order a to z alphabetical year release rating newest oldest recently added movies shows'],
     ['Can GlassTV spell colour and favourite the American way?', 'Yes: Settings → Display → Language → Spelling. Automatic, the first choice, follows Windows\' region, so a PC set to the United States shows color, favorite and program; British and American are the other two. It changes GlassTV\'s own words at once, the phone remote\'s too. Titles, descriptions and channel names stay as your providers send them.', 'spelling american british us uk english color colour favorite favourite program programme language'],
     ['How do I put GlassTV away without stopping it?', 'Minimize to the taskbar: Ctrl+Shift+M, the — button on the mini player, or Quick settings. It works from the full window, full screen or the mini player, and what\'s on keeps playing. The taskbar brings back what you left; on the phone remote, OK does too, and pause, volume and channels work while it\'s down there.', 'minimize minimise taskbar hide away background full screen'],
     ['There are hundreds of categories. Can I tidy them?', 'Yes. GlassTV groups them by the names your provider gives them: a provider that writes "Country | Category" gets a group for each country, and sports, 24/7 channels and countries get groups of their own; categories named plainly stay as they are, in the provider\'s order. Pin the ones you use to the top, hide the rest, fold whole groups away, or type in the filter box. Right-click or X on a category for its options. The categories you watch most show under Most used, and Recent and Most watched list your channels.', 'categories too many organise hide pin filter groups tidy'],
@@ -3683,7 +3710,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
    version that added it ("since", when it's known). Each release adds or updates entries here; the counts, the New
    tags (the two newest versions) and New lately are worked out from them. */
 (function () {
-  const VERSION = "0.51.0";
+  const VERSION = "0.51.1";
   const AREAS = [
     { id: "watch", name: "Watching", line: "Live TV that behaves like a good TV box: pause it, rewind it, and watch several channels at once." },
     { id: "guide", name: "Guide and channels", line: "Hundreds of categories and thousands of channels, brought down to the ones you actually watch." },
@@ -3743,6 +3770,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["sports", "The score on the picture", "Watching a game, the score, the clock and where play stands sit in the corner. It hides while you're behind live, so pausing spoils nothing.", "Any game in the NFL, NBA, NHL, MLB, college or top soccer", "0.37"],
     ["vod", "A library, not a list", "Films and series as a poster wall, with seasons, episodes, cast and details.", "Movies · Shows", "0.8"],
     ["vod", "Continue watching", "Picks up where you stopped, on any provider and any copy of the title, and plays the next episode by itself.", "", "0.8"],
+    ["vod", "Sort Movies and Shows", "A to Z, Z to A, release year (newest or oldest first), rating or recently added, in every category and your own lists. A to Z shelves titles as a library does: \"The\" and \"A\" left out, 2 before 10. Movies and Shows each keep their own order.", "The Sort button beside the categories · O · Quick settings", "0.51"],
     ["vod", "Recently added and new episodes", "Movies and Shows have Recently added, the provider's newest. A new episode of a show you follow (your favourites, your Trakt watchlist, what you've watched lately) is told within a day of arriving, and so is a watchlist film or show arriving at one of your providers.", "Movies · Shows · Settings → Integrations", "0.48"],
     ["vod", "Trailers", "A film's or show's page plays its trailer, the red band one when there is one, and every teaser, clip and featurette, full screen in YouTube's player with GlassTV's own controls: pause, skip, the other videos, captions. YouTube keeps some age-restricted ones to its own site; GlassTV says so and offers Open on YouTube.", "A page's ▶ Trailer · programme info on Live TV", "0.42"],
     ["vod", "A scene after the credits", "A film's page says when there's a scene during or after the credits. While it plays, GlassTV sees the credits start (a chapter called End Credits, or the picture turning to text on black) and puts up a notice for as long as you choose; pressing Back during them asks whether you'd rather stay, again every time or after a few minutes. No spoilers says only that it's worth staying.", "A film's page · Settings → Audio and playback", "0.42"],
