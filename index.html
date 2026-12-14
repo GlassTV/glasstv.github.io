@@ -682,11 +682,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">For Windows 10 and 11 · version 0.56.0 · free</span>
+    <span class="eyebrow">For Windows 10 and 11 · version 0.57.0 · free</span>
     <h1>Live TV that feels like <em>glass</em>.</h1>
     <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it below. Everything in it is made up: the channels, the programmes and the teams.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.56.0/GlassTV-Setup-0.56.0.exe">Download for Windows</a>
+      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.57.0/GlassTV-Setup-0.57.0.exe">Download for Windows</a>
       <a class="btn" href="#start">How to install it</a>
       <span class="hint-line">Click into the screen below to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
     </div>
@@ -887,9 +887,10 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
                 <div class="row" id="imFound" hidden><button class="chip" type="button" id="imImport">Import Watchlist <small>WATCHLIST.csv · today</small></button></div>
               </div>
               <div id="ratingsDemo">
-                <span class="eyebrow">OMDb ratings and RPDB posters (0.54)</span>
-                <label class="hint-line"><input type="checkbox" id="omdbOn"> IMDb, Rotten Tomatoes and Metacritic on a film's or show's page (in this demo: open one in Movies)</label>
-                <p class="hint-line">Each with your own free key: OMDb for the ratings, RatingPosterDB for posters with their ratings drawn on.</p>
+                <span class="eyebrow">MDBList and OMDb ratings, RPDB posters (0.57)</span>
+                <label class="hint-line"><input type="checkbox" id="mdbOn"> MDBList: IMDb, both of Rotten Tomatoes' scores (critics and audience) and Metacritic on a film's or show's page, and Movies and Shows sorted by them and narrowed to a genre (in this demo: Movies and Shows, then ⇅)</label>
+                <label class="hint-line"><input type="checkbox" id="omdbOn"> OMDb: IMDb, Rotten Tomatoes' critics score and Metacritic on a film's or show's page</label>
+                <p class="hint-line">Each with your own key: MDBList first, OMDb when MDBList has nothing for a title, and RatingPosterDB for posters with their ratings drawn on. Settings says what each key allows: a free one's 1,000 requests a day, or a supporter's more.</p>
               </div>
               <div id="discordDemo">
                 <span class="eyebrow">Discord</span>
@@ -962,11 +963,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
               <!-- 0.46.0: GlassTV asks GitHub once a day whether a newer version is out. -->
               <div id="updDemo">
                 <span class="eyebrow">Updates</span>
-                <p class="hint-line" id="updState">GlassTV 0.56.0 is the newest · checked today. Once a day GlassTV asks GitHub; when a newer version is out it says so once, never over what you're watching.</p>
+                <p class="hint-line" id="updState">GlassTV 0.57.0 is the newest · checked today. Once a day GlassTV asks GitHub; when a newer version is out it says so once, never over what you're watching.</p>
                 <div class="row"><button class="chip" type="button" id="updCheck">Check now</button><button class="chip" type="button" id="updSample">What a new version looks like</button></div>
                 <div class="updcard" id="updCard" hidden>
                   <span class="eyebrow">An example · a newer version is out</span>
-                  <b>GlassTV 0.56.1</b>
+                  <b>GlassTV 0.57.1</b>
                   <span class="hint-line" style="margin:0">What's new: the notes from its release, here before you download it.</span>
                   <div class="row"><button class="chip acc" type="button" data-say="In GlassTV: the installer downloads, then GlassTV closes and updates, keeping everything">Download</button><button class="chip" type="button" data-say="Skipped · GlassTV says nothing more until the version after it">Skip this version</button></div>
                 </div>
@@ -1033,7 +1034,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
         <p class="lead">You need Windows 10 (version 2004 or later) or Windows 11, 64-bit, and an IPTV subscription that gives you an Xtream Codes login. GlassTV comes with no channels.</p>
       </div>
       <ol class="steps">
-        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.56.0/GlassTV-Setup-0.56.0.exe"><b>GlassTV-Setup-0.56.0.exe</b></a> (about 141 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.56.0/GlassTV-Setup-0.56.0.exe">Download GlassTV 0.56.0</a></div></li>
+        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.57.0/GlassTV-Setup-0.57.0.exe"><b>GlassTV-Setup-0.57.0.exe</b></a> (about 141 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.57.0/GlassTV-Setup-0.57.0.exe">Download GlassTV 0.57.0</a></div></li>
         <li><div><h3>Get past Windows SmartScreen</h3><p>The installer isn't signed with a paid certificate, so Windows warns about it the first time. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy from GlassTV's GitHub page or someone you trust.</p>
           <div class="smartscreen" aria-label="What the Windows warning looks like">
             <div class="ss-top"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span>More info</span></div>
@@ -1103,7 +1104,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 </main>
 
 <footer class="wrap">
-  <span>GlassTV 0.56.0 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
+  <span>GlassTV 0.57.0 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
   <span>GlassTV uses <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB (<a href="https://www.themoviedb.org/api-terms-of-use" target="_blank" rel="noopener noreferrer">API terms</a>, <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noopener noreferrer">logos and attribution</a>). Sports schedules and scores come from ESPN's public feeds; GlassTV isn't affiliated with ESPN. Playback by <a href="https://www.videolan.org/vlc/libvlc.html" target="_blank" rel="noopener noreferrer">VLC's LibVLC</a>, under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener noreferrer">LGPL 2.1</a> or later.</span>
   <span>GlassTV uses <a href="https://trakt.tv/" target="_blank" rel="noopener noreferrer">Trakt</a> but is not endorsed or certified by Trakt. <a href="https://glasstv.github.io/privacy.html" target="_blank" rel="noopener noreferrer">Privacy: what GlassTV keeps and sends</a>. <a href="https://glasstv.github.io/ethics.html" target="_blank" rel="noopener noreferrer">Ethics: why it's free, and not for piracy</a>.</span>
 </footer>
@@ -1793,7 +1794,18 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   const SORTS = [['', 'As listed', 'Sort', 'The provider\'s own order; your favourites in the order you starred them'],
     ['az', 'A to Z', 'A to Z', 'By title, leaving out "The" and "A", with 2 before 10'], ['za', 'Z to A', 'Z to A', 'By title, backwards'],
     ['newest', 'Release year, newest first', 'Newest', 'Titles without a year go last'], ['oldest', 'Release year, oldest first', 'Oldest', 'Titles without a year go last'],
-    ['rating', 'Rating, highest first', 'Top rated', 'The provider\'s rating; unrated titles go last'], ['added', 'Recently added', 'Recently added', 'By the date the provider added it']];
+    ['rating', 'Rating, highest first', 'Top rated', 'The provider\'s rating; unrated titles go last'], ['added', 'Recently added', 'Recently added', 'By the date the provider added it'],
+    // 0.57: with an MDBList key (the switch in Settings → Integrations here).
+    ['imdb', 'IMDb rating, highest first', 'IMDb', 'From MDBList; titles without one go last', 'mdb'], ['rt', 'Rotten Tomatoes critics, highest first', 'RT critics', 'From MDBList; titles without one go last', 'mdb'],
+    ['rtaudience', 'Rotten Tomatoes audience, highest first', 'RT audience', 'From MDBList; titles without one go last', 'mdb'], ['metacritic', 'Metacritic, highest first', 'Metacritic', 'From MDBList; titles without one go last', 'mdb']];
+  // MDBList (0.57): made-up scores from the made-up ratings, the same each time, and each title's genres as MDBList gives them.
+  const SCORE = (kind, i, src) => { const r = TITLES[kind][i][2]; return { imdb: +(r - 0.3).toFixed(1), rt: Math.min(99, Math.round(r * 11)), rtaudience: Math.min(98, Math.round(r * 10 + (i % 3) * 4)), metacritic: Math.round(r * 9) }[src]; };
+  const SCORE_TEXT = { imdb: v => `IMDb ${v}`, rt: v => `RT ${v}%`, rtaudience: v => `Audience ${v}%`, metacritic: v => `Metacritic ${v}` };
+  const scoreLine = (kind, i) => `IMDb ${SCORE(kind, i, 'imdb')} · Rotten Tomatoes critics ${SCORE(kind, i, 'rt')}% · audience ${SCORE(kind, i, 'rtaudience')}% · Metacritic ${SCORE(kind, i, 'metacritic')}`;
+  const TITLE_GENRES = {
+    movies: [['Adventure', 'Drama'], ['Drama', 'Mystery'], ['Drama', 'Romance'], ['Science Fiction', 'Thriller'], ['Mystery', 'Thriller'], ['Action', 'Adventure'], ['Action', 'Crime'], ['Drama']],
+    shows: [['Crime', 'Drama'], ['Drama', 'Mystery'], ['Comedy'], ['Documentary'], ['Documentary', 'Family'], ['Comedy', 'Drama'], ['Comedy'], ['Documentary']]
+  };
   // Continue watching says what comes next (0.52.0): a show you finished an episode of names the next one, New when it
   // just came, with its place in your queue; Caught up goes last. Made-up, like the rest.
   const SHOW_NEXT = { 1: ['Next', 'S2 · E4 · The Long Tide'], 3: ['New', 'S2 · E1 · Spring Tide'], 7: ['Caught up', 'S1 · E8 was the latest'] };
@@ -1804,6 +1816,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     return `${lead} · ${ep}${at >= 0 && lead !== 'Caught up' ? ` · ${ordinal(at + 1)} in your queue` : ''}`;
   }
   S.sort = { movies: '', shows: '' };
+  // Sort and filter (0.57): a decade or a year and, with an MDBList key, a genre; each page its own, until GlassTV closes.
+  S.shelfFilter = { movies: { from: 0, to: 0, g: '' }, shows: { from: 0, to: 0, g: '' } };
   S.shelfChip = { movies: 'Continue watching', shows: 'Continue watching' };
   S.shelfDetail = { movies: undefined, shows: undefined };
   // Your queue (0.52.0): films and episodes in your order, one queue for Movies, Shows and everyone's phones. Made-up,
@@ -1869,17 +1883,61 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     menu(e, qFull(x), `${ordinal(n + 1)} of ${last + 1} in your queue${x.from ? ` · added from ${x.from}` : ''}`, rows);
   }
   const sortKey = n => n.replace(/^(the|a|an)\s+/i, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\d+/g, d => d.padStart(10, '0'));
+  const pageName = kind => kind === 'movies' ? 'Movies' : 'Shows';
+  const chipList = (kind, chip) => chip === 'Continue watching' ? TITLES[kind].filter((t, i) => t[3] > 0 || (kind === 'shows' && SHOW_NEXT[i])) : chip === 'Recently added' ? [...TITLES[kind]].reverse() : chip === 'IMDb Watchlist' ? TITLES[kind].filter((t, i) => i % 2 === 0) : TITLES[kind];
+  const countText = (kind, n) => `${n} ${kind === 'movies' ? (n === 1 ? 'title' : 'titles') : (n === 1 ? 'show' : 'shows')} here`;
+  const fYear = f => !f.from ? '' : f.from === f.to ? `${f.from}` : `the ${f.from}s`;
+  const fText = f => [f.g, fYear(f)].filter(Boolean).join(', ');
+  // A genre needs MDBList, and so do the critics' orders: without the key they're kept but not used, as in GlassTV.
+  const activeFilter = kind => S.mdb ? S.shelfFilter[kind] : { ...S.shelfFilter[kind], g: '' };
+  const activeSort = kind => { const s = SORTS.find(x => x[0] === S.sort[kind]); return s && (!s[4] || S.mdb) ? s : SORTS[0]; };
+  const passes = (kind, i) => { const f = activeFilter(kind), t = TITLES[kind][i]; return (!f.from || (t[1] >= f.from && t[1] <= f.to)) && (!f.g || TITLE_GENRES[kind][i].includes(f.g)); };
   function sortTitles(list, kind) {
-    const all = TITLES[kind];
+    const all = TITLES[kind], sk = activeSort(kind)[0];
     const az = (a, b) => sortKey(a[0]) < sortKey(b[0]) ? -1 : sortKey(a[0]) > sortKey(b[0]) ? 1 : 0;
+    const score = (a, b) => SCORE(kind, all.indexOf(b), sk) - SCORE(kind, all.indexOf(a), sk) || az(a, b);
     const by = { az, za: (a, b) => az(b, a), newest: (a, b) => b[1] - a[1] || az(a, b), oldest: (a, b) => a[1] - b[1] || az(a, b),
-      rating: (a, b) => b[2] - a[2] || az(a, b), added: (a, b) => all.indexOf(b) - all.indexOf(a) }[S.sort[kind]];
+      rating: (a, b) => b[2] - a[2] || az(a, b), added: (a, b) => all.indexOf(b) - all.indexOf(a), imdb: score, rt: score, rtaudience: score, metacritic: score }[sk];
     return by ? [...list].sort(by) : list;
   }
   function sortMenu(kind, e) {
-    const name = kind === 'movies' ? 'Movies' : 'Shows';
-    menu(e, `Sort ${name}`, 'Every category and your own lists; Shows and Movies each keep their own order.',
-      SORTS.map(s => [s[1], S.sort[kind] === s[0] ? '✓ Chosen now' : s[3], () => { S.sort[kind] = s[0]; renderShelf(kind, S.shelfChip[kind]); toast(`${name}: ${s[1]}`); }]));
+    const name = pageName(kind), f = activeFilter(kind), cur = activeSort(kind)[0];
+    S.sortAt = e; // the year and genre menus open where this one did
+    const rows = [[`Year: ${fYear(f) || 'any'}`, 'Only a decade or a year, then sorted as below', () => yearMenu(kind)]];
+    if (S.mdb) rows.push([`Genre: ${f.g || 'any'}`, 'Only one genre (from MDBList), then sorted as below', () => genreMenu(kind)]);
+    if (f.from || f.g) rows.push(['Show every title', 'Takes the year and the genre off', () => setFilter(kind, { from: 0, to: 0, g: '' })]);
+    SORTS.filter(s => !s[4] || S.mdb).forEach(s => rows.push([s[1], cur === s[0] ? '✓ Chosen now' : s[3], () => { S.sort[kind] = s[0]; renderShelf(kind, S.shelfChip[kind]); toast(`${name}: ${s[1]}`); }]));
+    if (!S.mdb) rows.push(['An MDBList key adds genres, IMDb, Rotten Tomatoes and Metacritic', 'Settings → Integrations → MDBList ratings (here, its switch)', null]);
+    menu(e, `Sort and filter ${name}`, 'Narrow every category and your own lists by year or genre, then sort what\'s left. Shows and Movies each keep their own.', rows);
+  }
+  // Year: the decades the category has, newest first, then a decade's years, each with how many titles have it.
+  function yearMenu(kind) {
+    const chip = S.shelfChip[kind], f = S.shelfFilter[kind], years = chipList(kind, chip).map(t => t[1]);
+    const n = (from, to) => years.filter(y => y >= from && y <= to).length;
+    const decades = [...new Set(years.map(y => y - y % 10))].sort((a, b) => b - a);
+    menu(S.sortAt, `${pageName(kind)} by year`, `How many in ${chip}. The choice stays as you move between categories.`,
+      [['Any year', f.from ? 'Every year' : '✓ Chosen now', () => setFilter(kind, { ...f, from: 0, to: 0 })],
+        ...decades.map(d => [`The ${d}s`, countText(kind, n(d, d + 9)) + (f.from === d && f.to === d + 9 ? ' · ✓ Chosen now' : ''), () => decadeMenu(kind, d)])]);
+  }
+  function decadeMenu(kind, d) {
+    const chip = S.shelfChip[kind], f = S.shelfFilter[kind], years = chipList(kind, chip).map(t => t[1]).filter(y => y >= d && y <= d + 9);
+    menu(S.sortAt, `${pageName(kind)} from the ${d}s`, `How many in ${chip}.`,
+      [[`All of the ${d}s`, countText(kind, years.length), () => setFilter(kind, { ...f, from: d, to: d + 9 })],
+        ...[...new Set(years)].sort((a, b) => b - a).map(y => [`${y}`, countText(kind, years.filter(x => x === y).length) + (f.from === y && f.to === y ? ' · ✓ Chosen now' : ''), () => setFilter(kind, { ...f, from: y, to: y })])]);
+  }
+  // Genre: what MDBList gives the category's titles, A to Z, with how many have each.
+  function genreMenu(kind) {
+    const chip = S.shelfChip[kind], f = S.shelfFilter[kind], counts = {};
+    chipList(kind, chip).forEach(t => TITLE_GENRES[kind][TITLES[kind].indexOf(t)].forEach(g => { counts[g] = (counts[g] || 0) + 1; }));
+    menu(S.sortAt, `${pageName(kind)} by genre`, `From MDBList; how many in ${chip}. The choice stays as you move between categories.`,
+      [['Any genre', f.g ? 'Every genre' : '✓ Chosen now', () => setFilter(kind, { ...f, g: '' })],
+        ...Object.keys(counts).sort().map(g => [g, countText(kind, counts[g]) + (f.g === g ? ' · ✓ Chosen now' : ''), () => setFilter(kind, { ...f, g })])]);
+  }
+  function setFilter(kind, f) {
+    S.shelfFilter[kind] = f;
+    renderShelf(kind, S.shelfChip[kind]);
+    const t = fText(activeFilter(kind));
+    toast(t ? `${pageName(kind)}: only ${t}` : `${pageName(kind)}: every title`);
   }
   function renderShelf(kind, chip = 'Continue watching', detail) {
     const box = kind === 'movies' ? $('#movieShelf') : $('#showShelf');
@@ -1895,7 +1953,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     chips.splice(S.trakt ? 3 : 2, 0, 'Recently added'); // 0.48.0: the provider's newest
     if (S.imdb) chips.splice(S.trakt ? 3 : 2, 0, 'IMDb Watchlist'); // 0.54: imported from IMDb's own export
     if (S.queue.length || S.freshQ || chip === 'Your queue') chips.unshift('Your queue'); // 0.52.0: first, while there's something in it (or to queue)
-    const list = chip === 'Continue watching' ? TITLES[kind].filter((t, i) => t[3] > 0 || (kind === 'shows' && SHOW_NEXT[i])) : chip === 'Recently added' ? [...TITLES[kind]].reverse() : chip === 'IMDb Watchlist' ? TITLES[kind].filter((t, i) => i % 2 === 0) : TITLES[kind];
+    const list = chipList(kind, chip);
     S.shelfDetail[kind] = detail;
     if (detail !== undefined) {
       const t = TITLES[kind][detail], qa = qAt(kind, detail);
@@ -1903,7 +1961,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
       // Mark watched (a show's since 2026-12-13): a film's toggles; a show's says how many and marks the whole show here.
       const seenKey = `${kind}:${detail}`, seen = (S.seen ||= {})[seenKey];
       const seenBtn = seen ? '✓ Watched' : kind === 'shows' && t[3] ? 'Mark watched <small>4 of 30</small>' : 'Mark watched';
-      box.innerHTML = `<button class="chip" type="button" data-back>‹ Back</button><div class="details"><div class="poster" style="--ph:${detail * 40 + 200}">${esc(t[0])}</div><div style="display:grid;gap:10px;min-width:0"><h3>${esc(t[0])}</h3><span class="eyebrow">${t[1]} · TMDB ★ ${t[2]}${S.omdb ? ` · IMDb ${(t[2] - 0.3).toFixed(1)} · Rotten Tomatoes ${Math.min(99, Math.round(t[2] * 11))}% · Metacritic ${Math.round(t[2] * 9)}` : ''}${kind === 'shows' ? ' · 3 seasons' : ' · 1 h 52 min'}</span><p style="color:var(--ink2)">A made-up ${kind === 'movies' ? 'film' : 'series'} for this guide. In GlassTV this page shows the plot, cast with photos, ${kind === 'shows' ? 'seasons and episodes, the creator, producers, network and studios' : 'the director, producers and studios'} (choose one for everything of theirs you can watch), and where you stopped.</p><div class="now-actions" style="justify-content:flex-start"><button class="chip acc" type="button" data-play>${t[3] ? 'Resume' : 'Play'}</button><button class="chip" type="button" data-queue title="Add to queue (U · Shift+U plays it next)">${qBtn}</button><button class="chip" type="button" data-seen>${seenBtn}</button><button class="chip" type="button" data-dl>Download</button><button class="chip" type="button" data-fav>☆ Favourite</button></div>${videoRow(kind, detail)}</div></div>`;
+      box.innerHTML = `<button class="chip" type="button" data-back>‹ Back</button><div class="details"><div class="poster" style="--ph:${detail * 40 + 200}">${esc(t[0])}</div><div style="display:grid;gap:10px;min-width:0"><h3>${esc(t[0])}</h3><span class="eyebrow">${t[1]} · TMDB ★ ${t[2]}${S.mdb ? ` · ${scoreLine(kind, detail)}` : S.omdb ? ` · IMDb ${(t[2] - 0.3).toFixed(1)} · Rotten Tomatoes critics ${Math.min(99, Math.round(t[2] * 11))}% · Metacritic ${Math.round(t[2] * 9)}` : ''}${kind === 'shows' ? ' · 3 seasons' : ' · 1 h 52 min'}</span><p style="color:var(--ink2)">A made-up ${kind === 'movies' ? 'film' : 'series'} for this guide. In GlassTV this page shows the plot, cast with photos, ${kind === 'shows' ? 'seasons and episodes, the creator, producers, network and studios' : 'the director, producers and studios'} (choose one for everything of theirs you can watch), and where you stopped.</p><div class="now-actions" style="justify-content:flex-start"><button class="chip acc" type="button" data-play>${t[3] ? 'Resume' : 'Play'}</button><button class="chip" type="button" data-queue title="Add to queue (U · Shift+U plays it next)">${qBtn}</button><button class="chip" type="button" data-seen>${seenBtn}</button><button class="chip" type="button" data-dl>Download</button><button class="chip" type="button" data-fav>☆ Favourite</button></div>${videoRow(kind, detail)}</div></div>`;
       wireVideoRow(box, kind, detail);
       $('[data-back]', box).onclick = () => renderShelf(kind, chip);
       $('[data-queue]', box).onclick = ev => { ev.stopPropagation(); const at = qAt(kind, detail); if (at >= 0) queueMenu(at, ev); else queueAdd(kind, detail, false); };
@@ -1919,8 +1977,9 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
       return;
     }
     S.shelfChip[kind] = chip;
-    const order = SORTS.find(s => s[0] === S.sort[kind]);
-    const sortChip = `<button class="chip sort-chip" type="button" data-sort aria-label="Sort ${kind === 'movies' ? 'Movies' : 'Shows'}: ${order[1]}" title="Sort (O)">⇅ ${order[2]}</button>`;
+    const order = activeSort(kind), af = activeFilter(kind), sk = order[0];
+    const chipText = [af.g, af.from ? (af.from === af.to ? `${af.from}` : `${af.from}s`) : '', order[2]].filter(Boolean).join(' · ');
+    const sortChip = `<button class="chip sort-chip" type="button" data-sort aria-label="Sort and filter ${pageName(kind)}: ${fText(af) ? `only ${esc(fText(af))}, ` : ''}${order[1]}" title="Sort and filter (O)">⇅ ${esc(chipText)}</button>`;
     const chipRow = `<div class="shelf-chips">${chips.map(c => `<button class="chip" type="button" aria-pressed="${c === chip}" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}${sortChip}</div>`;
     if (chip === 'Your queue') {
       // Your queue (0.52.0): in your order whatever the sort, films and episodes together, the same on Movies and Shows.
@@ -1937,7 +1996,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
       fitPosters(box);
       return;
     }
-    box.innerHTML = chipRow + `<div class="posters">${sortTitles(list, kind).map(t => { const i = TITLES[kind].indexOf(t); return `<button class="pcard" type="button" data-i="${i}"><span class="poster" style="--ph:${i * 40 + 200}">${esc(t[0])}</span><span>${esc(t[0])}</span><small>${esc(chip === 'Continue watching' && kind === 'shows' ? contLine(i) : `${t[1]} · ★ ${t[2]}`)}</small>${t[3] ? `<span class="prog-bar"><i style="width:${t[3] * 100}%"></i></span>` : ''}</button>`; }).join('')}</div>`;
+    // Sort and filter (0.57): what passes the year and genre, in the page's order; sorted by a score, each poster shows it.
+    const shown = sortTitles(list.filter(t => passes(kind, TITLES[kind].indexOf(t))), kind);
+    const small = (t, i) => chip === 'Continue watching' && kind === 'shows' ? contLine(i) : SCORE_TEXT[sk] ? `${t[1]} · ${SCORE_TEXT[sk](SCORE(kind, i, sk))}` : `${t[1]} · ★ ${t[2]}`;
+    box.innerHTML = chipRow + (shown.length ? `<div class="posters">${shown.map(t => { const i = TITLES[kind].indexOf(t); return `<button class="pcard" type="button" data-i="${i}"><span class="poster" style="--ph:${i * 40 + 200}">${esc(t[0])}</span><span>${esc(t[0])}</span><small>${esc(small(t, i))}</small>${t[3] ? `<span class="prog-bar"><i style="width:${t[3] * 100}%"></i></span>` : ''}</button>`; }).join('')}</div>`
+      : `<p class="hint-line">Nothing in ${esc(chip)} is ${esc(fText(af))}. Sort and filter (O) shows every title again.</p>`);
     $$('[data-chip]', box).forEach(b => b.onclick = () => renderShelf(kind, b.dataset.chip));
     $('[data-sort]', box).onclick = ev => { ev.stopPropagation(); sortMenu(kind, ev); };
     $$('.pcard', box).forEach(b => b.onclick = () => renderShelf(kind, chip, +b.dataset.i));
@@ -2659,6 +2722,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     toast('IMDb Watchlist is a chip in Movies and Shows');
   };
   $('#omdbOn').onchange = e => { S.omdb = e.target.checked; };
+  $('#mdbOn').onchange = e => { S.mdb = e.target.checked; qRedraw(); toast(S.mdb ? 'MDBList: genres and the critics\' orders are in Sort and filter (⇅) on Movies and Shows' : 'MDBList key removed: the genre and the critics\' orders wait until a key is back'); };
   // 0.41.0: smooth motion and Discord, in the copy's settings.
   $$('[data-deint]').forEach(b => b.onclick = () => { $$('[data-deint]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); toast(`Interlaced channels: ${b.dataset.deint.toLowerCase()} · in GlassTV the channel restarts with it`); });
   $('#dcOn').onchange = e => { $('#dcCard').hidden = !e.target.checked; toast(e.target.checked ? 'Discord shows what you watch while its app runs' : 'Discord: off'); };
@@ -3353,7 +3417,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   smtcDraw();
 
   // Updates (0.46.0).
-  $('#updCheck').onclick = () => toast('Asked GitHub · 0.56.0 is the newest');
+  $('#updCheck').onclick = () => toast('Asked GitHub · 0.57.0 is the newest');
   $('#updSample').onclick = () => { $('#updCard').hidden = !$('#updCard').hidden; };
 
   // The timeline (0.47.0): a click on it jumps there, in the live buffer as in a film.
@@ -3740,7 +3804,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['What do I need to run it?', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit. The program takes about 350 MB; the saved channel lists and guide can add a few hundred MB with a big provider. Nothing else needs installing: GlassTV carries its own .NET and Windows App SDK.', 'requirements system windows 10 11 space disk dotnet .net run need'],
     ['Windows says "Windows protected your PC". Is it safe?', 'The installer isn\'t signed with a paid code-signing certificate, so Microsoft Defender SmartScreen warns about any app it hasn\'t seen much. Choose More info, then Run anyway. Only do that for a copy from someone you trust. Microsoft explains [what SmartScreen is](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).', 'smartscreen warning protected safe virus signed defender run anyway blocked'],
     ['Do I need administrator rights?', 'No. Setup installs GlassTV for your Windows account only, in your own user folder, without asking for an administrator password.', 'admin administrator rights uac password install permission'],
-    ['How do I install it?', 'Download GlassTV-Setup-0.56.0.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
+    ['How do I install it?', 'Download GlassTV-Setup-0.57.0.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
     ['How do I update?', 'From GlassTV itself, since 0.50.5 (getting to 0.50.5 is the last time through the Setup window). When a new version is out it says so once, then it\'s on top of Quick settings (M). Choose Update now: GlassTV downloads it, checks it against GitHub\'s fingerprint (SHA-256), installs it by itself and opens again on what you were watching, in about a minute, with no Setup window to click through. Or Update when I close GlassTV, and it installs as you leave. It never interrupts what you\'re watching: as you close GlassTV it offers it too (once a day at most). Your providers, settings, favourites, recordings and passwords stay. Settings → About still has Download the installer instead, and every version is on [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases).', 'update upgrade new version newer notice download install automatic'],
     ['The picture has black bars or looks squashed. Can I fix it?', 'Quick settings → Picture, or Z, goes round As sent, 4:3, Fill 16:9 and Zoom. GlassTV remembers the shape for that channel, so set it once.', 'aspect ratio zoom stretch squashed black bars 4:3 16:9 crop picture shape'],
     ['Can I just listen?', 'Yes. Listen only (L, or Quick settings) turns the picture off and keeps the sound, with the channel\'s logo and what\'s on. On a laptop it saves the battery. L again, or Quick settings, brings the picture back.', 'listen only audio radio picture off sound battery'],
@@ -3757,7 +3821,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['What are Recent and Most watched?', 'Two lists at the top of Live TV\'s categories, from a watch history kept on your PC only: Recent is the channels you watched, the last one first; Most watched is the ones you watched longest in the last 30 days. A channel counts once it has played for 30 seconds, so flicking through doesn\'t. Most used puts the categories you watch most at the top too. Turn it off or clear it in Settings → Display → Live TV.', 'recent most watched history used channels last watched recently'],
     ['What is TMDB and do I need it?', 'The Movie Database. With a free key, GlassTV adds posters, backdrops, ratings, cast, directors, producers, studios and episode names, including for films and series on live channels. It\'s optional. [Make an account at themoviedb.org](https://www.themoviedb.org/signup), then, signed in, go to [Settings → API](https://www.themoviedb.org/settings/api) for a key, and paste it in GlassTV under Settings → Integrations. Using it means agreeing to TMDB\'s [API terms](https://www.themoviedb.org/api-terms-of-use).', 'tmdb movie database posters key api metadata ratings'],
     ['Can I bring in my IMDb watchlist?', 'Yes, from the file IMDb makes for you, since 0.54. IMDb has no free way for apps to read your account, and its conditions of use don\'t allow reading its pages, so: on imdb.com open your watchlist (or your ratings, or one of your lists) and choose Export, then download the file from IMDb\'s exports page when it\'s ready. In GlassTV, Settings → Integrations → IMDb lists: press Look in Downloads and choose it, or Choose a file. Each title is found on TMDB by its IMDb id (so it needs the TMDB key), and the list becomes a chip in Movies and Shows, such as IMDb Watchlist, showing what your provider has and how many it hasn\'t. Importing the same file again brings it up to date. With Trakt connected, Add to my Trakt watchlist sends the list there too. Nothing goes to IMDb.', 'imdb watchlist list lists ratings import export csv chip trakt'],
-    ['Can I see IMDb, Rotten Tomatoes and Metacritic ratings?', 'Yes, with a free OMDb key, since 0.54. Settings → Integrations → OMDb ratings: Open OMDb\'s key page, ask for the free key (1,000 requests a day), open the link in the email OMDb sends to switch it on, and paste the key. A film\'s or show\'s page then shows IMDb, Rotten Tomatoes and Metacritic beside TMDB\'s star. Each title is asked about at most once a week, by its IMDb id from TMDB, so it needs the TMDB key too.', 'omdb imdb rating rotten tomatoes metacritic score ratings key'],
+    ['Can I see IMDb, Rotten Tomatoes and Metacritic ratings?', 'Yes, with your own key. With MDBList\'s, since 0.57, a film\'s or show\'s page shows IMDb, both of Rotten Tomatoes\' scores (critics and audience) and Metacritic, and Movies and Shows can be sorted by them and narrowed to a genre. Sign in at [mdblist.com](https://mdblist.com/), then in GlassTV Settings → Integrations → MDBList ratings: Open MDBList\'s key page (Preferences → API), copy the key and paste it. A free key has 1,000 requests a day; Settings says what yours allows. Or with a free OMDb key, since 0.54 (Settings → Integrations → OMDb ratings; open the link in the email OMDb sends to switch it on), which has the critics\' score but not the audience\'s. With both, OMDb fills in when MDBList has nothing for a title. Each title is asked about at most once a week, by its IMDb id from TMDB, so either needs the TMDB key too.', 'omdb mdblist imdb rating rotten tomatoes critics audience popcorn tomatometer metacritic score ratings key supporter patreon'],
     ['What are rated posters?', 'Posters with their ratings drawn on, from RatingPosterDB (RPDB), since 0.54. Settings → Integrations → RPDB posters: Open RPDB\'s key page, get a key (the free one gives its default posters; its paid tiers add more), and paste it. The walls and the film and show pages then use them where RPDB has one, and the usual poster where it hasn\'t. It needs the TMDB key too, for each title\'s IMDb id.', 'rpdb ratingposterdb rated posters ratings on posters poster key'],
     ['Does Sports show standings?', 'Yes. Each team you follow has its own section, headed with where it stands ("2nd in Atlantic Division · 12-6 · W6"), with its division\'s or conference\'s table (choose it for the whole table), its next games and last result, and today\'s games of the other teams in that table. Every game card shows where both teams stand under their names ("12-6 · 2nd in Atlantic", "27 pts · 5th in Metropolitan", "No. 13 · 6-1 · Big East" for a ranked college team). Out of season it shows the final table. For UFC and PFL, a finished card steps through every fight\'s result (winner, how, which round), and choosing it lists them all; Hide scores keeps them hidden.', 'standings table rank division conference position record results fight card ufc'],
     ['What does a finished game show?', 'Its card steps through the game\'s numbers: who led each team, the team stats, the score by quarter, period or inning, and the headline. Choose it for the box score: watch your recording of it if you recorded it, or the whole game from the start on catch-up (when a channel that showed it keeps an archive, usually a day or two), ESPN\'s highlights and more clips (they play full screen, then it\'s back to your channel), the recap, each team\'s leaders, the team stats side by side and the scoring. A live game\'s card shows where play stands, the last play and each side\'s chance of winning, and its menu has From the start and the box score so far. Hide scores keeps all of it hidden until you choose to see it.', 'finished game stats box score highlights catch-up replay recap leaders final result clips'],
@@ -3788,7 +3852,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['Can the picture play in a small window while I\'m in the menus?', 'Yes: Settings → Display → Picture in the menus. Automatic puts it in a corner window over the menus when they\'re solid (a guide opacity of 80 or more, high contrast, or Windows\' transparency effects off), and behind the glass when you can see through them; or choose either one. The corner window steps aside when the highlight goes under it and goes back to the bottom left once the highlight moves on; it keeps out of picture-in-picture\'s corner. To watch it full screen: hold Menu on a controller, press W on a keyboard, Watch full screen on the phone remote, or click or tap it. With the mouse, each list has room at its end to scroll its last items above it.', 'preview corner window small picture menus settings opaque solid behind glass'],
     ['How do I exit GlassTV with a controller?', 'Hold B for a moment, anywhere in GlassTV: the exit menu offers Exit GlassTV, Minimize to the taskbar and, while something plays, the mini player. A quick press of B is still Back. On a keyboard it\'s Shift+Esc (Ctrl+Q exits straight away), and on the phone remote you hold Back. Recordings carry on after GlassTV closes.', 'exit quit close leave shut down hold b controller gamepad keyboard phone'],
     ['Can I line up what to watch next?', 'Yes: your queue. Add a film, an episode or a recording with Add to queue on its page, X on an episode (which also offers the rest of the season, a binge in one press), X on a recording, U on a keyboard (Shift+U plays it next), a right-click, or the phone\'s Queue tab and its search. Your queue is the first category on Movies and Shows: A plays from there, X moves one up or down, removes it or clears the queue. When something from your queue ends, the next one comes up with the same 10 seconds as Up next (B stops), and what you finish leaves the queue. Queue today\'s new episodes adds the new episodes of the shows you follow in one press, oldest first. Everyone\'s phones add to the one queue, so the household can line up tonight together.', 'queue up next play next line up playlist tonight order binge rest of the season new episodes'],
-    ['Can I sort Movies and Shows?', 'Yes: the Sort button at the end of the category row, O on a keyboard, or Quick settings (Menu, then A with a controller; on the phone, Quick settings, then OK). Choose A to Z, Z to A, release year (newest or oldest first), rating (highest first) or recently added. It sorts every category and your own lists, ★ Favourites and the Trakt watchlist too. A to Z leaves out "The" and "A", so The Last Ferry is under L, and puts 2 before 10. Titles without a year or a rating go last. Movies and Shows each keep their own order, and GlassTV remembers it.', 'sort order a to z alphabetical year release rating newest oldest recently added movies shows'],
+    ['Can I sort Movies and Shows?', 'Yes: the Sort button at the end of the category row, O on a keyboard, or Quick settings (Menu, then A with a controller; on the phone, Quick settings, then OK). Choose A to Z, Z to A, release year (newest or oldest first), rating (highest first) or recently added. It sorts every category and your own lists, ★ Favourites and the Trakt watchlist too. A to Z leaves out "The" and "A", so The Last Ferry is under L, and puts 2 before 10. Titles without a year or a rating go last. Movies and Shows each keep their own order, and GlassTV remembers it. With an MDBList key (since 0.57) it also sorts by IMDb, Rotten Tomatoes\' critics or audience score, or Metacritic, and each poster shows the score.', 'sort order a to z alphabetical year release rating newest oldest recently added movies shows imdb rotten tomatoes metacritic'],
+    ['Can I see only one year, or one genre?', 'Yes, since 0.57: the same menu, Sort and filter, starts with Year and, with an MDBList key, Genre. Year lists the decades the category has, each with how many titles, and a decade its years; Genre lists the genres MDBList gives the category\'s titles, with how many have each. A year and a genre go together, and what\'s left is sorted as you chose: the 2010s by rating, or Drama A to Z. It works in every category and your own lists; the choice stays as you move between categories until GlassTV closes, and Show every title takes it off. Movies and Shows each have their own. The first time, a big category takes a few seconds to learn its genres (6,000 films in about four), 200 titles to a request.', 'filter only year decade genre narrow drama comedy science fiction sort and filter movies shows'],
     ['Can GlassTV spell colour and favourite the American way?', 'Yes: Settings → Display → Language → Spelling. Automatic, the first choice, follows Windows\' region, so a PC set to the United States shows color, favorite and program; British and American are the other two. It changes GlassTV\'s own words at once, the phone remote\'s too. Titles, descriptions and channel names stay as your providers send them.', 'spelling american british us uk english color colour favorite favourite program programme language'],
     ['How do I put GlassTV away without stopping it?', 'Minimize to the taskbar: Ctrl+Shift+M, the — button on the mini player, or Quick settings. It works from the full window, full screen or the mini player, and what\'s on keeps playing. The taskbar brings back what you left; on the phone remote, OK does too, and pause, volume and channels work while it\'s down there.', 'minimize minimise taskbar hide away background full screen'],
     ['There are hundreds of categories. Can I tidy them?', 'Yes. GlassTV groups them by the names your provider gives them: a provider that writes "Country | Category" gets a group for each country, and sports, 24/7 channels and countries get groups of their own; categories named plainly stay as they are, in the provider\'s order. Pin the ones you use to the top, hide the rest, fold whole groups away, or type in the filter box. Right-click or X on a category for its options. The categories you watch most show under Most used, and Recent and Most watched list your channels.', 'categories too many organise hide pin filter groups tidy'],
@@ -3837,7 +3902,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ['watch', 'Watching', ['Can subtitles come on when I mute?', 'Can I pause and rewind live TV?', 'How do I skip, or jump to a point?', 'What happens when a catch-up programme ends?', 'Can I record?', 'Can I watch faster or slower?', 'What if a channel won\'t play?', 'What if my connection drops?', 'Can I get subtitles?', 'Can I use more than one provider?', 'Which of my providers is best?', 'Can I watch in a small window while I work?']],
     ['guide', 'Guide and channels', ['How do I see what a later programme is about?', 'There are hundreds of categories. Can I tidy them?', 'What are Recent and Most watched?', 'Can I keep adult channels out of sight?', 'Is there a kids mode?', 'Can I add another guide (EPG)?', 'What is TMDB and do I need it?']],
     ['sports', 'Sports', ['How do I follow my teams?', 'Which sports and leagues are there?', 'Can I follow UFC, boxing, wrestling or racing?', 'What is Sports on now?', 'How does Sports know which channel shows my game?', 'Can I see the score while I watch?', 'Can I watch more than one game at once?', 'Does Sports show standings?', 'What does a finished game show?', 'What is set and forget?']],
-    ['vod', 'Films and series', ['Does the next episode play by itself?', 'Can it skip intros?', 'What does Continue watching show for a show?', 'Can I mark a whole show or a season watched?', 'Can I bring in my IMDb watchlist?', 'Can I see IMDb, Rotten Tomatoes and Metacritic ratings?', 'What are rated posters?', 'Can I see everything by a director or a studio?', 'Can I watch trailers?', 'How does it know there\'s a scene after the credits?', 'Can I watch films offline?', 'Does it work with Trakt?']],
+    ['vod', 'Films and series', ['Does the next episode play by itself?', 'Can it skip intros?', 'What does Continue watching show for a show?', 'Can I mark a whole show or a season watched?', 'Can I bring in my IMDb watchlist?', 'Can I see IMDb, Rotten Tomatoes and Metacritic ratings?', 'Can I sort Movies and Shows?', 'Can I see only one year, or one genre?', 'What are rated posters?', 'Can I see everything by a director or a studio?', 'Can I watch trailers?', 'How does it know there\'s a scene after the credits?', 'Can I watch films offline?', 'Does it work with Trakt?']],
     ['setup', 'Your setup', ['Does it work with a controller?', 'Do the media keys work?', 'Does GlassTV work with Narrator, high contrast and bigger text?', 'Can I use it on a TV or projector?', 'Can the screen match a film\'s frame rate?', 'Can I use my phone as a remote?', 'Can I copy my setup to another device?', 'Can I change colours and fonts?', 'Does it work with Philips Hue lights?', 'Does it work with a Stream Deck?']]
   ];
   const FAQ_BY_Q = new Map(FAQ.map(f => [f[0], f]));
@@ -3933,7 +3998,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
    version that added it ("since", when it's known). Each release adds or updates entries here; the counts, the New
    tags (the two newest versions) and New lately are worked out from them. */
 (function () {
-  const VERSION = "0.56.0";
+  const VERSION = "0.57.0";
   const AREAS = [
     { id: "watch", name: "Watching", line: "Live TV that behaves like a good TV box: pause it, rewind it, and watch several channels at once." },
     { id: "guide", name: "Guide and channels", line: "Hundreds of categories and thousands of channels, brought down to the ones you actually watch." },
@@ -3947,10 +4012,10 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["watch", "Pause and rewind live TV", "Live channels run through a 30-minute buffer: pause, jump back, and catch up to live when you're ready.", "Space · ← →", "0.18"],
     ["watch", "Catch-up and Start over", "Where your provider keeps an archive, play anything from the past few days, or start what's on from the beginning. When the programme ends the channel carries on from the archive, and goes live once it has caught up.", "Programme info → Start over", "0.44"],
     ["watch", "Multiview", "Two to four channels at once, each from any of your providers, each labelled with what's on, until when, and its provider's connections free. The arrows move the sound, which only that picture plays.", "V, or hold View on a controller · Quick settings · Y while watching", "0.34"],
-    ["watch", "Multiview's buttons and layouts", "A bar under the pictures does everything: full screen, change a channel, add one, take one out, make it big, and the layout: all the same size, one big and three small, or two big side by side with two small (a double box). Full screen comes back to Multiview with B.", "Down below the pictures, or a click", "0.40"],
+    ["watch", "Multiview's buttons and layouts", "A bar under the pictures does everything: full screen, all options, change a channel, add one, take one out, make it big, follow the action, and the layout: all the same size, one big and three small, or two big side by side with two small (a double box). X's menu has every one of them too, so a controller never needs the mouse. Full screen comes back to Multiview with B.", "X on a picture · down below the pictures, or a click", "0.40"],
     ["watch", "Choose Multiview's channels in the guide", "V in Multiview brings back the whole guide with the pictures playing in the TV window: favourites, sports on now, every category and search. X on a channel takes it from another of your providers by its name there, and when yours has no connection free, another's copy steps in by itself.", "V in Multiview · X on a picture → Change channel", "0.40"],
     ["watch", "Picture-in-picture", "A second, silent channel in a corner while you watch, swapped in with one press or moved to another corner.", "View on a controller · P", "0.8"],
-    ["watch", "Mini player", "A small window over your other apps: drag it, resize it, make it see-through, or keep it on top.", "Ctrl+M, or minimise while something plays", "0.20"],
+    ["watch", "Mini player", "A small window over your other apps: drag it, resize it, make it see-through, or keep it on top. With a controller, X in it brings up its size, opacity, corner and Keep on top.", "Ctrl+M, or minimise while something plays · X in it", "0.20"],
     ["watch", "Picture in the menus", "With solid menus, what's playing moves to a small window in a corner instead of playing unseen behind them. It steps aside from the highlight, and Hold Menu, W, or a click or tap watches full screen. Or keep it behind the glass.", "Settings → Display → Picture in the menus", "0.51"],
     ["watch", "Listen only", "The picture off and the sound on, for a game or the news on the radio, with the channel's logo and what's on. On a laptop it saves the battery.", "Quick settings → Listen only · L", "0.50"],
     ["watch", "Channel scan", "Each of your favourite channels, or each game on now, for 8 seconds; OK stays on the one you want, Back goes back.", "Quick settings → Channel scan · S", "0.50"],
@@ -3997,7 +4062,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["vod", "Your queue", "Line up films, episodes and recordings from any provider, in your order. Up next plays the next in your queue first, with the same 10 seconds to stop it; what you finish leaves it. Queue today's new episodes of the shows you follow in one press, or the rest of a season. Everyone's phones add to the same queue.", "Your queue on Movies and Shows · a page's Add to queue · X on an episode · U · the phone's Queue tab", "0.52"],
     ["vod", "Sort Movies and Shows", "A to Z, Z to A, release year (newest or oldest first), rating or recently added, in every category and your own lists. A to Z shelves titles as a library does: \"The\" and \"A\" left out, 2 before 10. Movies and Shows each keep their own order.", "The Sort button beside the categories · O · Quick settings", "0.51"],
     ["vod", "Recently added and new episodes", "Movies and Shows have Recently added, the provider's newest. A new episode of a show you follow (your favourites, your Trakt watchlist, what you've watched lately) is told within a day of arriving, and so is a watchlist film or show arriving at one of your providers.", "Movies · Shows · Settings → Integrations", "0.48"],
-    ["vod", "Trailers", "A film's or show's page plays its trailer, the red band one when there is one, and every teaser, clip and featurette, full screen in YouTube's player with GlassTV's own controls: pause, skip, the other videos, captions. YouTube keeps some age-restricted ones to its own site; GlassTV says so and offers Open on YouTube.", "A page's ▶ Trailer · programme info on Live TV", "0.42"],
+    ["vod", "Trailers", "A film's or show's page plays its trailer, the red band one when there is one, and every teaser, clip and featurette, full screen in YouTube's player with GlassTV's own controls: pause, skip, the other videos, captions. YouTube keeps some age-restricted ones to its own site; GlassTV says so and offers Open on YouTube. X while one plays has all of it: captions, the other videos, Open on YouTube.", "A page's ▶ Trailer · programme info on Live TV · X while one plays", "0.42"],
     ["vod", "A scene after the credits", "A film's page says when there's a scene during or after the credits. While it plays, GlassTV sees the credits start (a chapter called End Credits, or the picture turning to text on black) and puts up a notice for as long as you choose; pressing Back during them asks whether you'd rather stay, again every time or after a few minutes. No spoilers says only that it's worth staying.", "A film's page · Settings → Audio and playback", "0.42"],
     ["vod", "Skip intro", "From a show's third episode, Skip intro comes up as its intro starts: A, OK or J jumps past it, and past a recap. GlassTV learns each show's intro from the picture of two episodes, on this PC with nothing sent anywhere; chapters named Intro or Recap work at once. Or skip them by itself, or leave them.", "By itself · J · Settings → Audio and playback → Intros and recaps", "0.52"],
     ["vod", "What comes next", "Continue watching says which episode is next for a show you finished one of: New when it just came, its place in your queue, a recording of it when your provider hasn't got it, or Caught up, which go last. A opens the page on that episode.", "Shows → Continue watching", "0.52"],
@@ -4041,7 +4106,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["vod", "Plex, Jellyfin and Emby", "Your own server's films and shows, played from the server. What you watch here is marked there, and what you watched there shows here. Plex signs in with a code; Jellyfin with a password or a Quick Connect code.", "Settings → Providers → Add a provider", "0.54"],
     ["vod", "Real-Debrid and TorBox", "The video files already in your account, named from their file names and found on TMDB, as films and shows; a season pack is a show. It lists only what's there and never searches for more.", "Settings → Providers → Add a provider", "0.54"],
     ["vod", "IMDb lists", "Your IMDb watchlist, ratings or one of your lists, from IMDb's own export, as a chip in Movies and Shows showing what your provider has. Optionally onto your Trakt watchlist.", "Settings → Integrations → IMDb lists", "0.54"],
-    ["vod", "IMDb, Rotten Tomatoes and Metacritic", "Their ratings beside TMDB's on a film's or show's page, with a free OMDb key.", "Settings → Integrations → OMDb ratings", "0.54"],
+    ["vod", "IMDb, Rotten Tomatoes and Metacritic", "Their ratings beside TMDB's on a film's or show's page, with a free OMDb key; since 0.57 MDBList's come first when you have its key.", "Settings → Integrations → OMDb ratings", "0.54"],
     ["vod", "Rated posters", "Posters with their ratings drawn on, from RatingPosterDB, on the walls and pages.", "Settings → Integrations → RPDB posters", "0.54"],
     ["vod", "Missing episodes", "A series on more than one provider says which copy lacks which episodes, so you pick the complete one.", "A series' page → Versions", "0.50"],
     ["guide", "Films on now", "The films on live TV right now across your channels, best rated first (with your TMDB key).", "Live TV → Films on now", "0.50"],
@@ -4072,6 +4137,9 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     ["guide", "Look for it elsewhere", "A programme that's over, on a channel without catch-up: X offers its channel live, or Look for it elsewhere, which finds it again later on other channels and in films and shows.", "X on a past programme", "0.56"],
     ["watch", "Problems in plain words", "When a provider can't be reached or turns a sign-in down, GlassTV says what happened and what to check, with the address as you typed it. A channel that won't start goes last in Sports on now and Only on for 14 days, or until it plays.", "Adding a provider · while watching", "0.56"],
     ["vod", "Where each rating comes from", "A page's first star names its source: your provider's own rating, by the provider's name, or TMDB's when the provider gives none.", "A film's or show's page", "0.56"],
+    ["vod", "Only a year, only a genre", "Sort and filter keeps only a decade or a year and, with an MDBList key, one genre, each listed with how many titles have it, then sorts what's left: the 2010s by rating, Drama A to Z. A year and a genre go together, in every category and your own lists, and Movies and Shows each have their own.", "The Sort button · O · Quick settings", "0.57"],
+    ["vod", "Rotten Tomatoes' critics and audience", "With your own MDBList key, a film's or show's page shows IMDb, both of Rotten Tomatoes' scores and Metacritic; OMDb fills in when MDBList has nothing. Settings says what each key allows: a free one's 1,000 requests a day, or a supporter's more.", "Settings → Integrations → MDBList ratings", "0.57"],
+    ["vod", "Sorted by the critics", "With an MDBList key, Movies and Shows sort by IMDb, Rotten Tomatoes' critics or audience score, or Metacritic, highest first, and each poster shows the score it's sorted by. A big category takes a few seconds the first time: 6,000 films in about four.", "The Sort button · O", "0.57"],
     ["yours", "Tells you about new versions", "Once a day GlassTV asks GitHub whether a newer version is out. When there is one it says so once, puts it on top of Quick settings, and Settings → About shows what's new with Download and Skip this version. Never over a programme you're watching: it asks as you close GlassTV instead (once a day at most), and when you restart it for new colours or fonts.", "Settings → About → Updates", "0.46"]
   ].map(([area, title, text, how = "", since = ""]) => ({ area, title, text, how, since }));
 
