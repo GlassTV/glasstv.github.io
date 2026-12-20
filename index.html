@@ -805,6 +805,80 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   .chan .cn small.fav span { display: none; } /* "↺ 2 DAYS ★ FAV" ran past the 130 px column: the star alone */
   .steps li { grid-template-columns: minmax(0, 1fr); }
 }
+/* ---- F, the app first (PLAN 230; your "As per the guide, F, works the most"). GlassTV's own type (Century Gothic, as
+   you watch it, or Questrial where it isn't installed), its standard glass (Uranium) and room (Control room). The working
+   copy and the phone remote are the first screen, and the words come after them. ---- */
+:root { --display: "Century Gothic", "Questrial", "Segoe UI", sans-serif; --amber: #c8f55a; --on-amber: #0d1220; --bg: #0d1220; }
+body { background: #0d1220; background-image: radial-gradient(60rem 40rem at 0% -10%, rgba(43,77,140,0.45), transparent 60%), radial-gradient(50rem 36rem at 100% 0%, rgba(106,47,143,0.32), transparent 60%); }
+.app { --ui: "Century Gothic", "Questrial", sans-serif; --adisp: "Century Gothic", "Questrial", sans-serif; --data: "Century Gothic", "Questrial", sans-serif; }
+.eyebrow, .now-eyebrow, .cat.head, .games .h { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important; }
+main { display: flex; flex-direction: column; }
+main > * { order: 3; }
+main > .demo-wrap { order: 1; padding-block: 18px 10px; }
+.demo-wrap.af { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 18px; align-items: start; max-width: 1560px; }
+.demo-wrap.af > .realbar, .demo-wrap.af > .app, .demo-wrap.af > .realstage { grid-column: 1; min-width: 0; }
+.demo-wrap.af > .phone { position: sticky; top: 76px; right: auto; z-index: 5; grid-column: 2; grid-row: 1 / span 2; animation: afR 0.9s cubic-bezier(.2,.8,.2,1) both; }
+@media (max-width: 1100px) { .demo-wrap.af { grid-template-columns: minmax(0, 1fr); } .demo-wrap.af > .phone { position: static; justify-items: center; grid-column: 1; grid-row: auto; } }
+main > .hero { order: 2; padding-block: 14px 24px; }
+.hero > .eyebrow:first-child { display: none; }
+.hero h1 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.4rem); max-width: none; }
+.hero h1 em { color: inherit; }
+main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline; flex-wrap: wrap; padding-top: 18px; color: var(--ink2); }
+.af-line b { font-family: var(--display); color: var(--ink); font-size: 1.05rem; }
+.af-line a { font-weight: 700; }
+.app.build .a-top { animation: afD 0.8s cubic-bezier(.2,.8,.2,1) 0.2s both; }
+.app.build .tv-slot { animation: afL 0.9s cubic-bezier(.2,.8,.2,1) 0.45s both; }
+.app.build .now { animation: afR 0.9s cubic-bezier(.2,.8,.2,1) 0.7s both; }
+.app.build .cats { animation: afL 0.9s cubic-bezier(.2,.8,.2,1) 0.95s both; }
+.app.build .guide { animation: afU 0.9s cubic-bezier(.2,.8,.2,1) 1.15s both; }
+@keyframes afD { from { opacity: 0; transform: translateY(-40%); } }
+@keyframes afL { from { opacity: 0; transform: translateX(-30%); } }
+@keyframes afR { from { opacity: 0; transform: translateX(30%); } }
+@keyframes afU { from { opacity: 0; transform: translateY(30%); } }
+@media (prefers-reduced-motion: reduce) { .app.build *, .demo-wrap.af > .phone { animation: none !important; } }
+
+/* ---- The real app (PLAN 230, direction 1; your "1 for the guide"). The copy's frame can show GlassTV itself instead:
+   0.61.0 at 1920 x 1080 on a made-up provider, a screen at a time. Then a chapter for each part, led by its screens. ---- */
+.realbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.realmode { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--edge-hi); border-radius: 999px; background: rgba(255,255,255,0.04); }
+.realmode button { font: inherit; font-weight: 700; font-size: 0.92rem; color: var(--ink2); background: transparent; border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.realmode button:hover { color: var(--ink); }
+.realmode button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); }
+.realnote { color: var(--ink3); font-size: 0.9rem; }
+.realstage { margin: 0; border: 1px solid var(--edge-hi); border-radius: 22px; overflow: hidden; background: #05070f; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.realpanes { display: flex; gap: 2px; overflow-x: auto; padding: 8px 10px; border-bottom: 1px solid var(--edge); scrollbar-width: thin; }
+.realpanes button { flex: none; font: inherit; font-size: 0.88rem; font-weight: 700; color: var(--ink3); background: none; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.realpanes button:hover { color: var(--ink); }
+.realpanes button[aria-pressed="true"] { color: var(--on-amber); background: var(--amber); }
+.realpic { position: relative; aspect-ratio: 16 / 9; background: #000; outline: none; touch-action: pan-y; }
+.realpic:focus-visible { box-shadow: inset 0 0 0 3px var(--amber); }
+.realpic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.realstep { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(13,18,32,0.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); font: 700 1.15rem/1 var(--body); cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity 0.2s; }
+.realstep.prev { left: 12px; }
+.realstep.next { right: 12px; }
+.realpic:hover .realstep, .realstep:focus-visible { opacity: 1; }
+@media (hover: none) { .realstep { opacity: 0.9; } }
+.realstage figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding: 9px 14px; color: var(--ink3); font-size: 0.86rem; }
+.realstage figcaption b { color: var(--ink); }
+#real .chap { display: grid; gap: 18px; }
+#real .chap + .chap { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--edge); }
+#real .chap h3 { font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem); line-height: 1.12; max-width: 24ch; }
+#real .shotbtn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 14px; cursor: zoom-in; color: inherit; font: inherit; }
+#real .shotbtn img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--edge); background: #000; }
+#real .shotbtn span { position: absolute; right: 10px; bottom: 10px; padding: 5px 11px; border-radius: 999px; background: rgba(13,18,32,0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); font-size: 0.8rem; font-weight: 700; opacity: 0; transition: opacity 0.2s; }
+#real .shotbtn:hover span, #real .shotbtn:focus-visible span { opacity: 1; }
+#real .pair, #real .trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#real .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#real .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+#real .cols p { color: var(--ink2); max-width: 60ch; }
+#real .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#real .facts li { border-top: 1px solid var(--edge); padding-top: 8px; color: var(--ink2); font-size: 0.95rem; }
+#real .facts b { color: var(--amber); }
+@media (max-width: 760px) {
+  #real .cols { grid-template-columns: minmax(0, 1fr); }
+  #real .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #real .trio > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 </style>
 
 <header class="topbar">
@@ -812,6 +886,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     <a class="brand" href="#try"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="gtv-tile" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E284A"/><stop offset="1" stop-color="#050812"/></linearGradient><linearGradient id="gtv-screen" x1="36" y1="50" x2="220" y2="182" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A63FF"/><stop offset="1" stop-color="#2F86FF"/></linearGradient><linearGradient id="gtv-glare" x1="36" y1="50" x2="126" y2="182" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><clipPath id="gtv-clip"><rect x="36" y="50" width="184" height="132" rx="26"/></clipPath></defs><rect x="4" y="4" width="248" height="248" rx="56" fill="url(#gtv-tile)" stroke="#FFFFFF" stroke-opacity="0.235" stroke-width="2.5"/><rect x="36" y="50" width="184" height="132" rx="26" fill="url(#gtv-screen)"/><polygon points="36,50 156,50 76,182 36,182" fill="url(#gtv-glare)" clip-path="url(#gtv-clip)"/><rect x="36" y="50" width="184" height="132" rx="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.47" stroke-width="3"/><rect x="100" y="194" width="56" height="12" rx="6" fill="#BDC7DE" fill-opacity="0.86"/><polygon points="103.6,78 172,116 103.6,154" fill="#FFC24F" stroke="#FFC24F" stroke-width="10" stroke-linejoin="round"/></svg>GlassTV</a>
     <nav class="nav" aria-label="Sections and pages">
       <a href="#try">Try it</a>
+      <a href="#real">The real app</a>
       <a href="#features">Features</a>
       <a href="#start">Get started</a>
       <a href="#integrations">Integrations</a>
@@ -824,21 +899,30 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 </header>
 
 <main>
+  <!-- F (PLAN 230): this line, then the working copy with the phone remote beside it, then the hero's words. -->
+  <div class="wrap af-line"><b>GlassTV</b><span>A TV guide and player for your IPTV provider, for Windows. This is it, working, with made-up channels and its phone remote beside it; or switch the frame to the real app.</span><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.61.0/GlassTV-Setup-0.61.0.exe">Download 0.61.0 · 141 MB</a></div>
   <div class="wrap hero">
     <span class="eyebrow">For Windows 10 and 11 · version 0.61.0 · free</span>
     <h1>Live TV that feels like <em>glass</em>.</h1>
-    <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it below. Everything in it is made up: the channels, the programmes and the teams.</p>
+    <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it above. Everything in it is made up: the channels, the programmes and the teams.</p>
     <div class="hero-actions">
       <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.61.0/GlassTV-Setup-0.61.0.exe">Download for Windows</a>
       <a class="btn" href="#start">How to install it</a>
-      <span class="hint-line">Click into the screen below to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
+      <span class="hint-line">Click into the screen above to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
     </div>
     <span class="eyebrow">Take a tour · by level, or by what you want to do</span>
     <div class="tours" id="tours" aria-label="Tours by level"></div>
-    <p class="tour-more">Each tour runs in the working copy below, a stop at a time, with something to try at each. Just want the layout? <button id="tourStart" type="button">The 60-second look around</button>.</p>
+    <p class="tour-more">Each tour runs in the working copy above, a stop at a time, with something to try at each. Just want the layout? <button id="tourStart" type="button">The 60-second look around</button>.</p>
   </div>
 
   <div class="wrap demo-wrap" id="try">
+    <div class="realbar" id="realBar">
+      <div class="realmode" role="group" aria-label="What this frame shows">
+        <button type="button" data-real="0" aria-pressed="true">Working copy</button>
+        <button type="button" data-real="1" aria-pressed="false">The real app</button>
+      </div>
+      <span class="realnote" id="realNote">Made-up channels, working: click into it, or use the phone remote.</span>
+    </div>
     <div class="app" id="app" tabindex="0" aria-label="A working copy of GlassTV with made-up channels">
       <div class="a-top">
         <div class="tabs" role="tablist" aria-label="Sections">
@@ -1195,7 +1279,101 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
         <button class="chip" type="button" id="updBtn">Update lists now</button>
       </div>
     </div>
+    <!-- The real app in the copy's frame (PLAN 230): its screens are REAL in the script; the panes are made from it. -->
+    <figure class="realstage" id="realStage" hidden>
+      <div class="realpanes" id="realPanes" role="group" aria-label="Screens of the real app"></div>
+      <div class="realpic" id="realPic" tabindex="0" aria-label="The real app. The left and right arrow keys change the screen.">
+        <img id="realImg" alt="" width="1600" height="900" sizes="(max-width: 1100px) 100vw, 1180px">
+        <button class="realstep prev" type="button" data-realstep="-1" aria-label="The screen before">←</button>
+        <button class="realstep next" type="button" data-realstep="1" aria-label="The next screen">→</button>
+      </div>
+      <figcaption><span id="realCap"></span><span>GlassTV 0.61.0 for Windows · 1920 × 1080 · a made-up provider</span></figcaption>
+    </figure>
   </div>
+
+  <!-- THE REAL APP (PLAN 230, direction 1; your "1 for the guide"): GlassTV itself, a chapter for each part, led by its
+       screens. Each opens larger in the copy's frame above (data-realgo). The pictures are in shots\ beside this page,
+       1600 and 800 wide: retaken from the showcase (C:\Dev\gtv-run\showcase) when what they show changes. -->
+  <section class="band" id="real">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The real app</span>
+        <h2>GlassTV itself, screen by screen</h2>
+        <p class="lead">The copy above is drawn to work in a browser. These are GlassTV 0.61.0 on Windows at 1920 × 1080, on a made-up provider: its channels, films, shows and people were invented for these pictures, and what's playing comes from free stock video.</p>
+      </div>
+
+      <article class="chap">
+        <span class="eyebrow">Live TV</span>
+        <h3>The picture keeps playing while you look ahead</h3>
+        <button class="shotbtn" type="button" data-realgo="guide-hero"><img src="shots/guide-hero.jpg" srcset="shots/guide-hero-800.jpg 800w, shots/guide-hero.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1208px" width="1600" height="900" loading="lazy" alt="GlassTV's Live TV guide: Harbour One playing in the corner, Harbour Lights on now with 7 days of catch-up, and the Entertainment channels below"><span>See it larger</span></button>
+        <div class="cols">
+          <p>Choose a category, then a channel. What's on carries on in the corner while you read the guide, and the panel beside it says what it is, when it ends and how far back catch-up goes. Watch full screen, or A on a controller, gives it the whole screen.</p>
+          <ul class="facts">
+            <li><b>Catch-up</b> as far back as your provider keeps it: 7 days here</li>
+            <li><b>Pause</b> live TV and carry on up to 30 minutes behind</li>
+            <li><b>Favourites, Your teams, Sports on now, Films on now, Recent and Most watched</b> above your provider's own categories</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chap">
+        <span class="eyebrow">Full screen</span>
+        <h3>One press for the bar, another for everything else</h3>
+        <button class="shotbtn" type="button" data-realgo="fullscreen-bar"><img src="shots/fullscreen-bar.jpg" srcset="shots/fullscreen-bar-800.jpg 800w, shots/fullscreen-bar.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1208px" width="1600" height="900" loading="lazy" alt="Harbour One full screen with the bar: Harbour Lights, 31 minutes left, The Lighthouse Kitchen next, and the buttons along the bottom"><span>See it larger</span></button>
+        <div class="trio">
+          <button class="shotbtn" type="button" data-realgo="info-panel"><img src="shots/info-panel-800.jpg" srcset="shots/info-panel-800.jpg 800w, shots/info-panel.jpg 1600w" sizes="(max-width: 760px) 50vw, 400px" width="1600" height="900" loading="lazy" alt="The info panel over Harbour Lights: Pause, Back to live, It's in your Shows, Start over, Catch-up on this channel and Multiview"><span>See it larger</span></button>
+          <button class="shotbtn" type="button" data-realgo="paused"><img src="shots/paused-800.jpg" srcset="shots/paused-800.jpg 800w, shots/paused.jpg 1600w" sizes="(max-width: 760px) 50vw, 400px" width="1600" height="900" loading="lazy" alt="Harbour One paused, 1 second behind live, with 31 minutes of Harbour Lights left"><span>See it larger</span></button>
+          <button class="shotbtn" type="button" data-realgo="multiview"><img src="shots/multiview-800.jpg" srcset="shots/multiview-800.jpg 800w, shots/multiview.jpg 1600w" sizes="(max-width: 760px) 100vw, 400px" width="1600" height="900" loading="lazy" alt="Multiview: Harbour Lights, Northwind Tonight, Harbour City vs. Valley Rovers and Fjord Ski Jumping at once"><span>See it larger</span></button>
+        </div>
+        <div class="cols">
+          <p>A press brings up the bar: what's on, what's next, how long is left and whether catch-up has it. A or Y opens the info panel for the rest: pause, back to live, start over from the catch-up archive, catch-up on the channel, the same show on demand when your provider has it, and Multiview, up to four channels at once, each from any of your providers.</p>
+          <ul class="facts">
+            <li><b>LT and RT</b> go a minute back or on</li>
+            <li><b>R3</b> goes back to the channel before</li>
+            <li><b>Hold View</b> for Multiview, or View alone for picture in picture</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chap">
+        <span class="eyebrow">Movies and Shows</span>
+        <h3>Every name is a way in</h3>
+        <button class="shotbtn" type="button" data-realgo="film"><img src="shots/film.jpg" srcset="shots/film-800.jpg 800w, shots/film.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1208px" width="1600" height="900" loading="lazy" alt="The Long Way North's page: Play, Mark watched, Add to queue, Download and Add to favourites, its cast, and its director, producer and studio"><span>See it larger</span></button>
+        <div class="pair">
+          <button class="shotbtn" type="button" data-realgo="person"><img src="shots/person-800.jpg" srcset="shots/person-800.jpg 800w, shots/person.jpg 1600w" sizes="(max-width: 1240px) 50vw, 600px" width="1600" height="900" loading="lazy" alt="Annika Strand's films, opened from The Long Way North: Northbound, Saltwater Kings and The Long Way North"><span>See it larger</span></button>
+          <button class="shotbtn" type="button" data-realgo="show"><img src="shots/show-800.jpg" srcset="shots/show-800.jpg 800w, shots/show.jpg 1600w" sizes="(max-width: 1240px) 50vw, 600px" width="1600" height="900" loading="lazy" alt="Harbour Lights, season 1: each episode with its length, the day it aired and its summary"><span>See it larger</span></button>
+          <button class="shotbtn" type="button" data-realgo="movies"><img src="shots/movies-800.jpg" srcset="shots/movies-800.jpg 800w, shots/movies.jpg 1600w" sizes="(max-width: 1240px) 50vw, 600px" width="1600" height="900" loading="lazy" alt="Movies, Recently added: posters newest first, each with its year, the day it was added and its rating"><span>See it larger</span></button>
+          <button class="shotbtn" type="button" data-realgo="shows"><img src="shots/shows-800.jpg" srcset="shots/shows-800.jpg 800w, shots/shows.jpg 1600w" sizes="(max-width: 1240px) 50vw, 600px" width="1600" height="900" loading="lazy" alt="Shows, Recently added: posters newest first, each with its year, the day it was updated and its rating"><span>See it larger</span></button>
+        </div>
+        <div class="cols">
+          <p>Press a director, a producer, a studio or anyone in the cast for what else they've made, here and on TMDB. More of the same genre sits under the cast, and a show's page has every season, each episode with its summary and the day it aired.</p>
+          <ul class="facts">
+            <li><b>Play, queue, download</b> or favourite from the page</li>
+            <li><b>Trailers,</b> and trailers of films like it</li>
+            <li><b>Recently added,</b> newest first: films by the day they came, shows by their newest episode</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chap">
+        <span class="eyebrow">Settings and Help</span>
+        <h3>Settings on tiles, and Help that walks you round them</h3>
+        <button class="shotbtn" type="button" data-realgo="settings-all"><img src="shots/settings-all.jpg" srcset="shots/settings-all-800.jpg 800w, shots/settings-all.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1208px" width="1600" height="900" loading="lazy" alt="Settings on tiles: Providers, Controls, Display, Glassworks, Audio and playback, Recordings, Integrations, Lights, Sports, Phone remote, Family, About and Help"><span>See it larger</span></button>
+        <div class="pair">
+          <button class="shotbtn" type="button" data-realgo="help"><img src="shots/help-800.jpg" srcset="shots/help-800.jpg 800w, shots/help.jpg 1600w" sizes="(max-width: 1240px) 50vw, 600px" width="1600" height="900" loading="lazy" alt="Help: the tour of Settings, 17 stops, the express tour, 6 questions, and the tour's buttons for each way of working it"><span>See it larger</span></button>
+          <button class="shotbtn" type="button" data-realgo="settings-look"><img src="shots/settings-look-800.jpg" srcset="shots/settings-look-800.jpg 800w, shots/settings-look.jpg 1600w" sizes="(max-width: 1240px) 50vw, 600px" width="1600" height="900" loading="lazy" alt="Glassworks: the Glassworks style, the Control room behind and Uranium glass, with the other rooms and glasses beside them"><span>See it larger</span></button>
+        </div>
+        <div class="cols">
+          <p>Settings opens on a tile for each section, each saying what's in it. Help's tour makes 17 stops through Settings, lighting up each setting and saying what it does; you can change it there and then, and the last stop lists what you changed, each with Put it back. The express tour is 6 questions, a setting each, with a preview.</p>
+          <ul class="facts">
+            <li><b>13 sections,</b> a tile each, or a list (Glassworks → Settings)</li>
+            <li><b>Glassworks:</b> 6 rooms behind the glass, 8 glasses, or your own colour</li>
+            <li><b>Wardrobe,</b> a second style</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <!-- FEATURES (0.39.3): an atlas built from FEATURES in the script at the end. Each release adds or updates entries
        there (with "since"); the counts, the New marks and New lately follow by themselves. -->
@@ -3221,7 +3399,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   function phFit() {
     const ph = $('#phone');
     if (ph.hidden) return;
-    const d = PH_DEVS[phDev], a = app.getBoundingClientRect(), narrow = innerWidth <= 760, wide = d.w > d.h;
+    // Sized to the copy, or to the real app while the frame shows that instead (the copy is hidden then: no size).
+    const d = PH_DEVS[phDev], a = (app.hidden ? $('#realStage') : app).getBoundingClientRect(), narrow = innerWidth <= 760, wide = d.w > d.h;
     const room = narrow ? a.width - 40 : a.width * (wide ? 0.64 : 0.36);
     phScale = Math.max(0.2, Math.min(room / d.w, (a.height - 74) / d.h, wide ? 0.64 : 0.74));
     const scr = $('.ph-screen', ph), f = $('iframe', ph);
@@ -3280,7 +3459,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
   // What the phone asks, answered from this copy. Errors carry a status, as GlassTV's answers do (401: not paired).
   const phErr = (status, message) => Object.assign(new Error(message), { status });
-  window.GTVRemote = (method, path, body) => new Promise((ok, no) => { try { ok(phApi(method, path, body || {})); } catch (err) { no(err); } });
+  // A press on the phone (POST; GET only reads) brings the working copy back into the frame, since that's what it works.
+  window.GTVRemote = (method, path, body) => new Promise((ok, no) => { try { if (method === 'POST' && app.hidden) realMode(false); ok(phApi(method, path, body || {})); } catch (err) { no(err); } });
   function phApi(method, path, b) {
     const u = new URL(path, 'http://glasstv.invalid'), q = u.searchParams, p = u.pathname;
     if (p === '/api/hello') return { name: 'DESKTOP', paired: phPaired };
@@ -5060,6 +5240,101 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   showSec('live');
   $('#toast').classList.remove('show');
   setInterval(() => { if (S.sec === 'live' && S.cat !== 'sports' && !S.watching) { const sel = highlighted(); renderGrid(); } }, 60000);
+
+  // ---------- F (PLAN 230): the phone remote on from the start, and the copy built pane by pane ----------
+  // The panes slide in once; the class comes off afterwards, since a pane still holding its animation would trap full
+  // screen inside it. ?watching (for a screenshot) starts on a channel full screen instead.
+  const afWatching = /watching/.test(location.hash + location.search);
+  if (!afWatching) { requestAnimationFrame(() => app.classList.add('build')); setTimeout(() => app.classList.remove('build'), 3200); }
+  addEventListener('load', () => {
+    const dw = $('#try');
+    dw.classList.add('af');
+    dw.append($('#phone'));
+    phoneOn('phone');
+    phReady(w => w.showTab('remote'));
+    if (afWatching) { tune(5, null); watch(true); $('#toast').classList.remove('show'); }
+    realFromLink();
+  });
+
+  // ---------- the real app in the copy's frame (PLAN 230, direction 1) ----------
+  // GlassTV 0.61.0 itself, at 1920 x 1080 on a made-up provider (shots\, 1600 and 800 wide), a screen at a time. The
+  // copy stays as it was underneath; the phone remote, a tour or a "show me" brings it back. #real-<screen> opens one.
+  // [file, its pane's name, its caption, what it shows]
+  const REAL = [
+    ['guide-hero', 'Guide', 'Live TV · the guide', "GlassTV's Live TV guide: Harbour One playing in the corner, Harbour Lights on now with 7 days of catch-up, and the Entertainment channels below"],
+    ['fullscreen-bar', 'Full screen', 'Live TV · full screen, with the bar', 'Harbour One full screen with the bar: Harbour Lights, 31 minutes left, The Lighthouse Kitchen next, and the buttons along the bottom'],
+    ['paused', 'Paused', 'Live TV · paused', 'Harbour One paused, 1 second behind live, with 31 minutes of Harbour Lights left'],
+    ['info-panel', 'Info', 'Live TV · the info panel', "The info panel over Harbour Lights: Pause, Back to live, It's in your Shows, Start over, Catch-up on this channel and Multiview"],
+    ['multiview', 'Multiview', 'Live TV · Multiview, four channels at once', 'Multiview: Harbour Lights, Northwind Tonight, Harbour City vs. Valley Rovers and Fjord Ski Jumping at once'],
+    ['movies', 'Movies', 'Movies · Recently added', 'Movies, Recently added: posters newest first, each with its year, the day it was added and its rating'],
+    ['film', 'A film', 'Movies · The Long Way North', "The Long Way North's page: Play, Mark watched, Add to queue, Download and Add to favourites, its cast, and its director, producer and studio"],
+    ['person', 'Its director', "Movies · Annika Strand, The Long Way North's director", "Annika Strand's films, opened from The Long Way North: Northbound, Saltwater Kings and The Long Way North"],
+    ['shows', 'Shows', 'Shows · Recently added', 'Shows, Recently added: posters newest first, each with its year, the day it was updated and its rating'],
+    ['show', 'A show', 'Shows · Harbour Lights, season 1', 'Harbour Lights, season 1: each episode with its length, the day it aired and its summary'],
+    ['settings-all', 'Settings', 'Settings · a tile for each section', 'Settings on tiles: Providers, Controls, Display, Glassworks, Audio and playback, Recordings, Integrations, Lights, Sports, Phone remote, Family, About and Help'],
+    ['settings-look', 'Glassworks', 'Settings · Glassworks', 'Glassworks: the Glassworks style, the Control room behind and Uranium glass, with the other rooms and glasses beside them'],
+    ['help', 'Help', 'Settings · Help', "Help: the tour of Settings, 17 stops, the express tour, 6 questions, and the tour's buttons for each way of working it"],
+  ];
+  const realPanes = $('#realPanes'), realImg = $('#realImg');
+  let realIx = 0;
+  realPanes.innerHTML = REAL.map(([f, name], i) => `<button type="button" data-realpane="${i}" aria-pressed="false">${name}</button>`).join('');
+  const realSrc = (f, img) => { img.srcset = `shots/${f}-800.jpg 800w, shots/${f}.jpg 1600w`; img.src = `shots/${f}.jpg`; };
+  function realShow(i, focusPane) {
+    realIx = (i + REAL.length) % REAL.length;
+    const [f, , cap, alt] = REAL[realIx];
+    realSrc(f, realImg);
+    realImg.alt = alt;
+    $('#realCap').innerHTML = `<b>${realIx + 1} of ${REAL.length}</b> · ${cap}`;
+    const bs = $$('button', realPanes);
+    bs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === realIx)));
+    const b = bs[realIx]; // into view along the row only: scrollIntoView would move the page too
+    if (b.offsetLeft < realPanes.scrollLeft || b.offsetLeft + b.offsetWidth > realPanes.scrollLeft + realPanes.clientWidth)
+      realPanes.scrollLeft = b.offsetLeft - (realPanes.clientWidth - b.offsetWidth) / 2;
+    if (focusPane) b.focus();
+    const next = new Image(); next.sizes = realImg.sizes; realSrc(REAL[(realIx + 1) % REAL.length][0], next); // the next one ready
+  }
+  // The screen that matches where the copy is: full screen, Movies, Shows or Settings; the guide otherwise.
+  const realFor = () => S.watching ? 1 : ({ movies: 5, shows: 8, settings: 10 })[S.sec] ?? 0;
+  function realMode(on, i) {
+    if (on) { realShow(i ?? (app.hidden ? realIx : realFor())); app.hidden = true; $('#realStage').hidden = false; }
+    else if (app.hidden) { $('#realStage').hidden = true; app.hidden = false; dispatchEvent(new Event('resize')); }
+    $$('[data-real]', $('#realBar')).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.real === (on ? '1' : '0'))));
+    $('#realNote').textContent = on ? 'GlassTV 0.61.0 itself: choose a screen, or use the arrows.' : 'Made-up channels, working: click into it, or use the phone remote.';
+    phFit();
+  }
+  $('#realBar').addEventListener('click', e => { const b = e.target.closest('[data-real]'); if (b) realMode(b.dataset.real === '1'); });
+  realPanes.addEventListener('click', e => { const b = e.target.closest('[data-realpane]'); if (b) realShow(+b.dataset.realpane); });
+  realPanes.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); realShow(realIx + step, true); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); realShow(e.key === 'Home' ? 0 : REAL.length - 1, true); }
+  });
+  $('#realPic').addEventListener('click', e => { const b = e.target.closest('[data-realstep]'); if (b) realShow(realIx + +b.dataset.realstep); });
+  $('#realPic').addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); realShow(realIx + step); }
+  });
+  // A swipe across the picture, on a touchscreen.
+  let realX = null;
+  $('#realPic').addEventListener('pointerdown', e => { realX = e.pointerType === 'mouse' ? null : e.clientX; });
+  $('#realPic').addEventListener('pointerup', e => { if (realX !== null && Math.abs(e.clientX - realX) > 50) realShow(realIx + (e.clientX < realX ? 1 : -1)); realX = null; });
+  // A chapter's screen opens larger in the frame.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-realgo]');
+    if (!b) return;
+    realMode(true, REAL.findIndex(r => r[0] === b.dataset.realgo));
+    $('#try').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    $('#realPic').focus({ preventScroll: true });
+  });
+  // A tour, a "show me" or a feature's Try it works the copy: it comes back first (this runs before their own clicks).
+  document.addEventListener('click', e => { if (app.hidden && e.target.closest('[data-tour], [data-tourgo], [data-showme], [data-demo], #tourStart')) realMode(false); }, true);
+  function realFromLink() {
+    const m = /^#real-([a-z-]+)$/.exec(location.hash), i = m ? REAL.findIndex(r => r[0] === m[1]) : -1;
+    if (i < 0) { if (app.hidden && /^#tour-/.test(location.hash)) realMode(false); return; }
+    realMode(true, i);
+    $('#try').scrollIntoView({ block: 'start' });
+  }
+  addEventListener('hashchange', realFromLink);
 })();
 </script>
 <script>

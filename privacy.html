@@ -8,21 +8,25 @@
 <link rel="icon" type="image/png" href="glasstv-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Questrial&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* GlassTV's midnight glass, as in the guide: one committed dark look. */
+/* GlassTV's own look, as the guide has it since F (PLAN 230): its type (Century Gothic, or Questrial where it isn't
+   installed), Uranium glass and the Control room behind. One committed dark look. */
 :root {
   color-scheme: dark;
-  --bg: #070a17;
+  --bg: #0d1220;
   --panel: rgba(255, 255, 255, 0.055);
   --edge: rgba(255, 255, 255, 0.12);
+  --edge-hi: rgba(255, 255, 255, 0.24);
   --ink: #f2f5fc;
   --ink2: #bdc7de;
   --ink3: #8791ad;
-  --amber: #ffc24f;
-  --on-amber: #141a36;
-  --display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --amber: #c8f55a;
+  --on-amber: #0d1220;
+  --live: #ff4d63;
+  --display: "Century Gothic", "Questrial", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --data: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,8 +34,8 @@ body {
   margin: 0;
   background: var(--bg);
   background-image:
-    radial-gradient(60rem 40rem at 10% -10%, rgba(107, 75, 255, 0.24), transparent 60%),
-    radial-gradient(50rem 36rem at 95% 10%, rgba(47, 134, 255, 0.16), transparent 60%);
+    radial-gradient(60rem 40rem at 0% -10%, rgba(43, 77, 140, 0.45), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgba(106, 47, 143, 0.32), transparent 60%);
   background-attachment: fixed;
   color: var(--ink);
   font: 16px/1.6 var(--body);
@@ -67,6 +71,57 @@ td:first-child { color: var(--ink); font-weight: 700; white-space: nowrap; }
 .endorse { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--amber); background: rgba(255, 194, 79, 0.07); border-radius: 0 10px 10px 0; color: var(--ink); max-width: none; }
 footer { margin-top: 56px; padding-block: 24px 44px; border-top: 1px solid var(--edge); color: var(--ink3); font-size: 0.88rem; }
 footer p { color: var(--ink3); margin: 4px 0; }
+/* Where everything goes, drawn (PLAN 230, direction 4; your "4 for privacy"): this PC in the middle, your home network
+   on the left (lettered), the internet on the right (numbered), each linked to its row in the table below. On a phone
+   the same plan stacks: home, this PC, the internet. */
+.eyebrow { display: block; margin-top: 28px; font: 700 0.78rem/1.2 var(--data); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); }
+.eyebrow + h1 { margin-top: 8px; }
+.lede { font-size: 1.1rem; color: var(--ink2); margin: 14px 0 0; }
+.plan { margin: 26px 0 0; border: 1px solid var(--edge); border-radius: 16px; background: rgba(10, 14, 34, 0.7); overflow: hidden; }
+.plan svg { display: block; width: 100%; height: auto; }
+.plan text { font-family: var(--body); fill: var(--ink); }
+.plan .m { font-family: var(--data); font-size: 11px; fill: var(--ink3); letter-spacing: 0.08em; }
+.plan .d { font-family: var(--display); }
+.plan .soft { fill: var(--ink2); }
+.plan .box { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.22); }
+.plan .home .box { stroke-dasharray: 4 4; }
+.plan .badge { fill: var(--amber); }
+.plan .badge-t { font-family: var(--data); font-weight: 700; font-size: 11px; fill: var(--on-amber); }
+.plan .home .badge { fill: none; stroke: var(--amber); stroke-width: 1.5; }
+.plan .home .badge-t { fill: var(--amber); }
+.plan a { cursor: pointer; }
+.plan a:hover .box, .plan a:focus-visible .box { stroke: var(--amber); stroke-width: 2; }
+.plan a:focus { outline: none; }
+.plan figcaption { padding: 10px 16px; border-top: 1px solid var(--edge); color: var(--ink3); font-size: 0.88rem; }
+.stack { display: none; padding: 14px; gap: 10px; }
+.stack .band { border: 1px dashed var(--edge-hi); border-radius: 12px; padding: 10px 12px 12px; display: grid; gap: 8px; }
+.stack .band.out { border-style: solid; }
+.stack .band > span { font: 700 0.72rem var(--data); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); }
+.stack .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack .chips a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border-radius: 999px; border: 1px solid var(--edge); background: var(--panel); color: var(--ink); text-decoration: none; font-size: 0.9rem; }
+.stack .chips a i { font: 700 0.72rem/1.6em var(--data); font-style: normal; width: 1.6em; text-align: center; border-radius: 50%; background: var(--amber); color: var(--on-amber); }
+.stack .band.home .chips a i { background: none; border: 1.5px solid var(--amber); color: var(--amber); line-height: calc(1.6em - 3px); }
+.stack .pc { border: 1px solid var(--edge-hi); border-radius: 12px; padding: 12px; background: rgba(255, 255, 255, 0.06); }
+.stack .pc b { font-family: var(--display); font-size: 1.15rem; display: block; }
+.stack .pc small { display: block; margin-top: 6px; color: var(--amber); font: 700 0.72rem var(--data); letter-spacing: 0.1em; text-transform: uppercase; }
+.stack .arrow { justify-self: center; color: var(--amber); font-size: 1.1rem; line-height: 1; }
+.stack .makers { border: 1px dashed var(--live); border-radius: 10px; padding: 8px 12px; color: var(--live); text-align: center; }
+.keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; margin-top: 22px; }
+.keys h2 { margin: 0 0 4px; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
+.key { list-style: none; margin: 0; padding: 0; }
+.key li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--edge); font-size: 0.95rem; max-width: none; }
+.key li::before { content: attr(data-k); width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--amber); color: var(--on-amber); font: 700 0.78rem/1.7em var(--data); text-align: center; }
+.key.home li::before { background: none; border: 1.5px solid var(--amber); color: var(--amber); line-height: calc(1.7em - 3px); }
+.key a { color: var(--ink); text-decoration: none; font-weight: 700; }
+.key a:hover { color: var(--amber); }
+.never { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--panel); max-width: none; }
+tr[id], h2[id] { scroll-margin-top: 16px; }
+tr:target td { background: rgba(200, 245, 90, 0.1); }
+@media (max-width: 640px) {
+  .plan svg { display: none; }
+  .stack { display: grid; }
+  .keys { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
 </style>
 </head>
 <body>
@@ -77,18 +132,101 @@ footer p { color: var(--ink3); margin: 4px 0; }
   </header>
 
   <main>
-    <h1>Privacy</h1>
+    <span class="eyebrow">Privacy</span>
+    <h1>Where everything goes, drawn</h1>
     <p class="updated">Last updated 19 December 2026 · GlassTV 0.61.0 for Windows</p>
+    <p class="lede">This PC in the middle, your home network on the left, the internet on the right. There's <b>no GlassTV account and no GlassTV server</b>, so whoever makes GlassTV isn't on the plan at all.</p>
 
-    <section class="short" aria-labelledby="short">
-      <h2 id="short">The short version</h2>
-      <ul>
-        <li>There's <b>no GlassTV account and no GlassTV server</b>. Nothing about you is sent to whoever makes GlassTV.</li>
-        <li>Your settings, favourites, history and recordings <b>stay on your PC</b>. Passwords and sign-ins stay in Windows Credential Locker.</li>
-        <li>GlassTV talks to <b>your provider</b> (or your HDHomeRun tuner, at home, or a Plex, Jellyfin, Emby, Real-Debrid or TorBox account you add), and to TMDB, Trakt, OpenSubtitles, MDBList, OMDb, RPDB, ESPN's scoreboards, YouTube and SiliconDust's guide <b>only when you use the feature that needs them</b>.</li>
-        <li>No ads, no analytics, no tracking, no crash reports.</li>
-      </ul>
-    </section>
+    <figure class="plan" aria-labelledby="planCap">
+      <svg viewBox="0 0 960 540" role="group" aria-label="The plan: this PC in the middle, your home network on the left, the internet on the right">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8f55a"/></marker></defs>
+        <text x="20" y="34" class="m">YOUR HOME NETWORK</text>
+        <text x="940" y="34" class="m" text-anchor="end">THE INTERNET</text>
+        <line x1="270" y1="20" x2="270" y2="528" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 6"/>
+        <line x1="690" y1="20" x2="690" y2="528" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 6"/>
+
+        <rect x="310" y="150" width="330" height="250" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="330" y="180" class="m">THIS PC</text>
+        <text x="330" y="213" class="d" style="font-size:24px">GlassTV</text>
+        <text x="330" y="241" class="soft" style="font-size:13.5px">Settings, favourites, history,</text>
+        <text x="330" y="259" class="soft" style="font-size:13.5px">recordings, the guide, a daily log</text>
+        <rect x="330" y="280" width="290" height="56" rx="8" fill="rgba(200,245,90,0.08)" stroke="rgba(200,245,90,0.5)"/>
+        <text x="344" y="302" class="m" style="fill:#c8f55a">WINDOWS CREDENTIAL LOCKER</text>
+        <text x="344" y="323" class="soft" style="font-size:13px">Passwords, sign-ins and keys</text>
+
+        <g fill="none" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 5">
+          <path d="M230 92 C 275 92, 270 200, 310 200"/><path d="M230 172 C 275 172, 270 240, 310 240"/><path d="M230 252 C 270 252, 270 275, 310 275"/><path d="M230 332 C 270 332, 270 310, 310 310"/><path d="M230 416 C 275 416, 270 350, 310 350"/>
+        </g>
+        <g class="home" style="font-size:14px">
+          <a href="#to-hdhomerun" aria-label="A: HDHomeRun tuner"><rect class="box" x="20" y="70" width="210" height="44" rx="8"/><circle class="badge" cx="40" cy="92" r="10"/><text class="badge-t" x="40" y="96" text-anchor="middle">A</text><text x="58" y="97">HDHomeRun tuner</text></a>
+          <a href="#to-hue" aria-label="B: Hue bridge"><rect class="box" x="20" y="150" width="210" height="44" rx="8"/><circle class="badge" cx="40" cy="172" r="10"/><text class="badge-t" x="40" y="176" text-anchor="middle">B</text><text x="58" y="177">Hue bridge</text></a>
+          <a href="#to-phone" aria-label="C: Your phone, Stream Deck"><rect class="box" x="20" y="230" width="210" height="44" rx="8"/><circle class="badge" cx="40" cy="252" r="10"/><text class="badge-t" x="40" y="256" text-anchor="middle">C</text><text x="58" y="257">Your phone, Stream Deck</text></a>
+          <a href="#to-another" aria-label="D: Another GlassTV of yours"><rect class="box" x="20" y="310" width="210" height="44" rx="8"/><circle class="badge" cx="40" cy="332" r="10"/><text class="badge-t" x="40" y="336" text-anchor="middle">D</text><text x="58" y="337">Another GlassTV of yours</text></a>
+          <a href="#to-mediaserver" aria-label="E: Your media server"><rect class="box" x="20" y="390" width="210" height="52" rx="8"/><circle class="badge" cx="40" cy="416" r="10"/><text class="badge-t" x="40" y="420" text-anchor="middle">E</text><text x="58" y="411">Your media server</text><text x="58" y="430" class="soft" style="font-size:12px">Plex, Jellyfin, Emby; or online</text></a>
+        </g>
+
+        <g fill="none" stroke="#c8f55a" stroke-width="1.6" marker-end="url(#ar)">
+          <path d="M640 170 C 690 170, 690 69, 726 69"/><path d="M640 191 C 690 191, 690 113, 726 113"/><path d="M640 212 C 690 212, 690 157, 726 157"/><path d="M640 233 C 690 233, 690 201, 726 201"/><path d="M640 254 C 690 254, 690 245, 726 245"/><path d="M640 275 C 690 275, 690 289, 726 289"/><path d="M640 296 C 690 296, 690 333, 726 333"/><path d="M640 317 C 690 317, 690 377, 726 377"/><path d="M640 338 C 690 338, 690 421, 726 421"/><path d="M640 359 C 690 359, 690 465, 726 465"/><path d="M640 380 C 690 380, 690 509, 726 509"/>
+        </g>
+        <g style="font-size:14px">
+          <a href="#to-provider" aria-label="1: Your provider"><rect class="box" x="730" y="52" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="69" r="10"/><text class="badge-t" x="749" y="73" text-anchor="middle">1</text><text x="768" y="74">Your provider</text></a>
+          <a href="#to-tmdb" aria-label="2: TMDB"><rect class="box" x="730" y="96" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="113" r="10"/><text class="badge-t" x="749" y="117" text-anchor="middle">2</text><text x="768" y="118">TMDB</text></a>
+          <a href="#to-trakt" aria-label="3: Trakt"><rect class="box" x="730" y="140" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="157" r="10"/><text class="badge-t" x="749" y="161" text-anchor="middle">3</text><text x="768" y="162">Trakt</text></a>
+          <a href="#to-opensubtitles" aria-label="4: OpenSubtitles"><rect class="box" x="730" y="184" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="201" r="10"/><text class="badge-t" x="749" y="205" text-anchor="middle">4</text><text x="768" y="206">OpenSubtitles</text></a>
+          <a href="#to-mdblist" aria-label="5: MDBList, OMDb, RPDB"><rect class="box" x="730" y="228" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="245" r="10"/><text class="badge-t" x="749" y="249" text-anchor="middle">5</text><text x="768" y="250">MDBList, OMDb, RPDB</text></a>
+          <a href="#to-plex" aria-label="6: Plex, Real-Debrid, TorBox"><rect class="box" x="730" y="272" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="289" r="10"/><text class="badge-t" x="749" y="293" text-anchor="middle">6</text><text x="768" y="294">Plex, Real-Debrid, TorBox</text></a>
+          <a href="#to-silicondust" aria-label="7: SiliconDust"><rect class="box" x="730" y="316" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="333" r="10"/><text class="badge-t" x="749" y="337" text-anchor="middle">7</text><text x="768" y="338">SiliconDust</text></a>
+          <a href="#to-espn" aria-label="8: ESPN, the UFC"><rect class="box" x="730" y="360" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="377" r="10"/><text class="badge-t" x="749" y="381" text-anchor="middle">8</text><text x="768" y="382">ESPN, the UFC</text></a>
+          <a href="#to-youtube" aria-label="9: YouTube"><rect class="box" x="730" y="404" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="421" r="10"/><text class="badge-t" x="749" y="425" text-anchor="middle">9</text><text x="768" y="426">YouTube</text></a>
+          <a href="#to-discord" aria-label="10: Discord"><rect class="box" x="730" y="448" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="465" r="10"/><text class="badge-t" x="749" y="469" text-anchor="middle">10</text><text x="768" y="470">Discord</text></a>
+          <a href="#to-github" aria-label="11: GitHub"><rect class="box" x="730" y="492" width="210" height="34" rx="8"/><circle class="badge" cx="749" cy="509" r="10"/><text class="badge-t" x="749" y="513" text-anchor="middle">11</text><text x="768" y="514">GitHub</text></a>
+        </g>
+
+        <line x1="475" y1="400" x2="475" y2="478" stroke="#ff4d63" stroke-dasharray="3 5"/>
+        <text x="484" y="446" style="font-family:'JetBrains Mono',monospace;font-size:16px;fill:#ff4d63">✕</text>
+        <rect x="355" y="478" width="240" height="44" rx="10" fill="none" stroke="#ff4d63" stroke-dasharray="5 5"/>
+        <text x="475" y="505" text-anchor="middle" style="font-size:14px;fill:#ff4d63">GlassTV's makers: nothing</text>
+      </svg>
+      <div class="stack">
+        <div class="band home"><span>Your home network</span><div class="chips"><a href="#to-hdhomerun"><i>A</i> HDHomeRun tuner</a><a href="#to-hue"><i>B</i> Hue bridge</a><a href="#to-phone"><i>C</i> Your phone, Stream Deck</a><a href="#to-another"><i>D</i> Another GlassTV of yours</a><a href="#to-mediaserver"><i>E</i> Your media server</a></div></div>
+        <span class="arrow" aria-hidden="true">↑↓</span>
+        <div class="pc"><b>GlassTV, on this PC</b>Settings, favourites, history, recordings, the guide, a daily log<small>Windows Credential Locker: passwords, sign-ins and keys</small></div>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <div class="band out"><span>The internet</span><div class="chips"><a href="#to-provider"><i>1</i> Your provider</a><a href="#to-tmdb"><i>2</i> TMDB</a><a href="#to-trakt"><i>3</i> Trakt</a><a href="#to-opensubtitles"><i>4</i> OpenSubtitles</a><a href="#to-mdblist"><i>5</i> MDBList, OMDb, RPDB</a><a href="#to-plex"><i>6</i> Plex, Real-Debrid, TorBox</a><a href="#to-silicondust"><i>7</i> SiliconDust</a><a href="#to-espn"><i>8</i> ESPN, the UFC</a><a href="#to-youtube"><i>9</i> YouTube</a><a href="#to-discord"><i>10</i> Discord</a><a href="#to-github"><i>11</i> GitHub</a></div></div>
+        <div class="makers">✕ GlassTV's makers: nothing</div>
+      </div>
+      <figcaption id="planCap">Lettered: stays in your home. Numbered: goes out over the internet, and only when you use what needs it. Each opens its row in the table below.</figcaption>
+    </figure>
+
+    <div class="keys">
+      <section aria-labelledby="kHome">
+        <h2 id="kHome">Stays in your home</h2>
+        <ol class="key home">
+          <li data-k="A"><span><a href="#to-hdhomerun">Your HDHomeRun tuner:</a> its channel list, and the channels you watch or record.</span></li>
+          <li data-k="B"><span><a href="#to-hue">Your Hue bridge:</a> colours for the lights, while they're on.</span></li>
+          <li data-k="C"><span><a href="#to-phone">Your phone or Stream Deck,</a> once paired: the remote, on your own network.</span></li>
+          <li data-k="D"><span><a href="#to-another">Another GlassTV of yours,</a> only when you allow it: what it asked for, encrypted.</span></li>
+          <li data-k="E"><span><a href="#to-mediaserver">Your Plex, Jellyfin or Emby server,</a> at home or online: your sign-in, and what you watch and how far.</span></li>
+        </ol>
+      </section>
+      <section aria-labelledby="kOut">
+        <h2 id="kOut">Goes out, when you use it</h2>
+        <ol class="key">
+          <li data-k="1"><span><a href="#to-provider">Your provider,</a> always: your login, and the channels, films and episodes you open.</span></li>
+          <li data-k="2"><span><a href="#to-tmdb">TMDB,</a> with a key added: the titles it looks up, and what you search for.</span></li>
+          <li data-k="3"><span><a href="#to-trakt">Trakt,</a> when you connect it: what you watch and how far, and ratings you give.</span></li>
+          <li data-k="4"><span><a href="#to-opensubtitles">OpenSubtitles,</a> with a key: the title and the language you want.</span></li>
+          <li data-k="5"><span><a href="#to-mdblist">MDBList, OMDb, RPDB,</a> with their keys: the IMDb ids of titles you open or see.</span></li>
+          <li data-k="6"><span><a href="#to-plex">Plex, Real-Debrid, TorBox,</a> when you add them: your sign-in, and what you play.</span></li>
+          <li data-k="7"><span><a href="#to-silicondust">SiliconDust,</a> with an HDHomeRun tuner: its guide key, about once a day.</span></li>
+          <li data-k="8"><span><a href="#to-espn">ESPN and the UFC,</a> for sports you follow: public scores and schedules, no account.</span></li>
+          <li data-k="9"><span><a href="#to-youtube">YouTube,</a> when you play a trailer.</span></li>
+          <li data-k="10"><span><a href="#to-discord">Discord,</a> only if you turn it on: what you're watching, on your profile.</span></li>
+          <li data-k="11"><span><a href="#to-github">GitHub,</a> once a day unless you turn it off: is there a newer GlassTV?</span></li>
+        </ol>
+      </section>
+    </div>
+    <p class="never"><b>No ads, no analytics, no tracking, no crash reports.</b> Passwords and sign-ins stay in Windows Credential Locker; everything else GlassTV keeps is in its folder on your PC, listed below.</p>
 
     <h2>Who makes GlassTV</h2>
     <p>GlassTV is a free personal project, shared with friends and family. It plays the channels, films and series of an IPTV provider you already use; it includes no channels of its own. There's no company behind it and nothing is sold. Why it's free, and what it isn't for, is on the <a href="ethics.html">ethics page</a>.</p>
@@ -115,26 +253,26 @@ footer p { color: var(--ink3); margin: 4px 0; }
       <table>
         <thead><tr><th>Who</th><th>When</th><th>What they get</th></tr></thead>
         <tbody>
-          <tr><td>Your provider</td><td>Always: it's what GlassTV plays</td><td>Your username and password, and the channels, films and episodes you open. GlassTV names itself to them as GlassTV and its version, unless you choose another name for that provider (Settings → Providers → Identify as). With the VPN guard on Block, nothing at all goes to your providers while no VPN on this PC is connected. Their privacy policy is theirs.</td></tr>
-          <tr><td>Your HDHomeRun tuner</td><td>When you add one as a provider</td><td>Requests for its channel list, which tuners are free, and the channels you watch or record, on your home network, not the internet. Finding it sends a broadcast on your home network only. The VPN guard leaves it alone: it's in your home.</td></tr>
-          <tr><td><a href="https://www.silicondust.com/privacy-information.html" target="_blank" rel="noopener noreferrer">SiliconDust</a> (HDHomeRun's maker)</td><td>With an HDHomeRun tuner added, about once a day</td><td>The tuner's guide key (it comes from the tuner, and changes every few hours), to fetch its guide, and requests for its channels' logos. No account: SiliconDust sees your internet address, as any website does.</td></tr>
-          <tr><td><a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer">TMDB</a></td><td>With a TMDB key added</td><td>The titles and years GlassTV looks up for posters, cast, details, age ratings, collections and shared universes (and the films on live TV now); what you type in search, three letters or more, to find people and studios; the people and studios you choose, for their titles; and requests for those pictures. Since 0.54 also: the IMDb ids in an IMDb list you import, the names and years read from your Real-Debrid or TorBox files, and requests for a title's IMDb id (for MDBList, OMDb and RPDB).</td></tr>
-          <tr><td><a href="https://trakt.tv/privacy" target="_blank" rel="noopener noreferrer">Trakt</a></td><td>Only when you connect your Trakt account</td><td>What you watch and how far, your history and watchlist changes, and a film's rating when you give one. More below.</td></tr>
-          <tr><td><a href="https://www.opensubtitles.com/en/privacy" target="_blank" rel="noopener noreferrer">OpenSubtitles</a></td><td>With an OpenSubtitles key added, when you search for subtitles; since 0.58.1 also when a film's speech isn't in one of your languages and it has no subtitles of its own in yours, and for a second subtitle language you choose</td><td>The title you're watching and the language you want; your OpenSubtitles sign-in when you download one.</td></tr>
-          <tr><td>Your Plex, Jellyfin or Emby server</td><td>When you add one as a provider (since 0.54)</td><td>Your sign-in, the films and shows you open, and what you watch and how far: watched, not watched and where you stopped, so the server keeps it too. It's your server (or a friend's), on your network or over the internet; GlassTV names itself to it as GlassTV.</td></tr>
-          <tr><td><a href="https://www.plex.tv/about/privacy-legal/" target="_blank" rel="noopener noreferrer">Plex</a> (plex.tv)</td><td>When you sign in to Plex, and when GlassTV looks for your servers</td><td>A request for a sign-in code, which you approve on plex.tv; then, with your Plex sign-in, a request for the list of your servers and their addresses. If a server can only be reached through Plex's relay, what you play goes through it.</td></tr>
-          <tr><td><a href="https://real-debrid.com/privacy" target="_blank" rel="noopener noreferrer">Real-Debrid</a>, <a href="https://torbox.app/privacy" target="_blank" rel="noopener noreferrer">TorBox</a></td><td>When you add your account as a provider (since 0.54)</td><td>Your sign-in or key, requests for the list of what's already in your account, and a link for each file you play. GlassTV adds nothing to your account and searches for nothing.</td></tr>
-          <tr><td><a href="https://mdblist.com/privacy" target="_blank" rel="noopener noreferrer">MDBList</a></td><td>With an MDBList key added, when you open a film's or show's page, sort Movies or Shows by IMDb, Rotten Tomatoes or Metacritic, or narrow them to a genre; and, with a rating other than TMDB's chosen for live TV (Settings → Integrations → Whose rating), when Films on now opens or programme info shows a film or show on now</td><td>Your key and the title's IMDb id (or its TMDB id when TMDB has no IMDb id for it), at most once a week for each title; when sorting or choosing a genre, your key and the TMDB ids of the titles it hasn't been asked about that week, up to 200 a request; for films on now, the same for the films on now (since 0.59.0); and your key when you press Save and check or open Settings → Integrations (for your plan and the day's requests).</td></tr>
-          <tr><td><a href="https://www.omdbapi.com/legal.htm" target="_blank" rel="noopener noreferrer">OMDb</a></td><td>With an OMDb key added, when you open a film's or show's page; and, without an MDBList key, with IMDb, Rotten Tomatoes or Metacritic chosen for live TV, for the films on now and what programme info shows (since 0.59.0)</td><td>Your key and the title's IMDb id, at most once a week for each title; and once a run, with Settings → Integrations open, your key to OMDb's poster API for one poster, to see whether it's a Patreon supporter's key.</td></tr>
-          <tr><td><a href="https://ratingposterdb.com/legal" target="_blank" rel="noopener noreferrer">RPDB</a> (RatingPosterDB)</td><td>With an RPDB key added, for the posters you see</td><td>Your key and each poster's IMDb id, as requests for those pictures.</td></tr>
-          <tr><td><a href="https://privacy.thewaltdisneycompany.com/en/" target="_blank" rel="noopener noreferrer">ESPN</a></td><td>When the Sports page, Your teams, score alerts, game-day colours or a reminder for a game are on, and during an ad break set to come back when play starts again (every 10 seconds, for the game on the channel you left)</td><td>Requests for public schedules, scores, standings, rankings and brackets, with no account: ESPN sees your internet address, as any website does.</td></tr>
-          <tr><td><a href="https://www.ufc.com/privacy-policy" target="_blank" rel="noopener noreferrer">UFC</a> (ufc.com)</td><td>When you follow the UFC and open its page under Your teams (since 0.58.1), at most twice a day</td><td>A request for its public rankings page, with no account: the UFC sees your internet address, as any website does.</td></tr>
-          <tr><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">YouTube</a></td><td>When you play a trailer</td><td>The trailer plays in YouTube's own player, under YouTube's terms.</td></tr>
-          <tr><td>Philips Hue</td><td>When the lights are on</td><td>Colours go to the Hue bridge on your home network, not the internet. Only finding the bridge asks <a href="https://www.philips-hue.com/en-us/support/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Philips' discovery page</a>.</td></tr>
-          <tr><td><a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a></td><td>Only if you turn it on</td><td>What you're watching, shown on your Discord profile, through the Discord app on your PC. Never your providers' names.</td></tr>
-          <tr><td><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a></td><td>Once a day, unless you turn it off (Settings → About)</td><td>A request for the newest version of GlassTV, with no account and nothing about you; GitHub sees your internet address, as any website does. Updating fetches the installer from there too, or since 0.58.1 the list of its files and a package of only the files that changed.</td></tr>
-          <tr><td>Your phone, Stream Deck</td><td>When you pair them</td><td>The phone remote and the Stream Deck plugin talk to GlassTV on your own network or PC only. Since 0.56.0 a website open in your browser can't use what's there for apps on your PC, nor ask to pair. A paired phone keeps its key; GlassTV keeps only a fingerprint of it. The phone loads the pictures it shows itself, from where they're kept: channel logos, since 0.58.0 the poster and backdrop of what's playing (mostly TMDB's image server or your provider's), and since 0.58.1 the photos of who's in it (TMDB's). A picture whose address holds one of your logins or keys isn't sent to the phone.</td></tr>
-          <tr><td>Another GlassTV of yours</td><td>Only when you choose Allow for a copy</td><td>What the device asked for (since 0.59.0 it chooses, and only that is sent), from: your providers with their passwords, your TMDB, OMDb, RPDB, MDBList and OpenSubtitles keys (not the Trakt sign-in), favourites, resume points, reminders, lists and settings, to the one device that asked, after both screens showed the same check code. Encrypted for that device, over your home network only: nothing goes through the internet, and no copy is kept anywhere else.</td></tr>
+          <tr id="to-provider"><td>Your provider</td><td>Always: it's what GlassTV plays</td><td>Your username and password, and the channels, films and episodes you open. GlassTV names itself to them as GlassTV and its version, unless you choose another name for that provider (Settings → Providers → Identify as). With the VPN guard on Block, nothing at all goes to your providers while no VPN on this PC is connected. Their privacy policy is theirs.</td></tr>
+          <tr id="to-hdhomerun"><td>Your HDHomeRun tuner</td><td>When you add one as a provider</td><td>Requests for its channel list, which tuners are free, and the channels you watch or record, on your home network, not the internet. Finding it sends a broadcast on your home network only. The VPN guard leaves it alone: it's in your home.</td></tr>
+          <tr id="to-silicondust"><td><a href="https://www.silicondust.com/privacy-information.html" target="_blank" rel="noopener noreferrer">SiliconDust</a> (HDHomeRun's maker)</td><td>With an HDHomeRun tuner added, about once a day</td><td>The tuner's guide key (it comes from the tuner, and changes every few hours), to fetch its guide, and requests for its channels' logos. No account: SiliconDust sees your internet address, as any website does.</td></tr>
+          <tr id="to-tmdb"><td><a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer">TMDB</a></td><td>With a TMDB key added</td><td>The titles and years GlassTV looks up for posters, cast, details, age ratings, collections and shared universes (and the films on live TV now); what you type in search, three letters or more, to find people and studios; the people and studios you choose, for their titles; and requests for those pictures. Since 0.54 also: the IMDb ids in an IMDb list you import, the names and years read from your Real-Debrid or TorBox files, and requests for a title's IMDb id (for MDBList, OMDb and RPDB).</td></tr>
+          <tr id="to-trakt"><td><a href="https://trakt.tv/privacy" target="_blank" rel="noopener noreferrer">Trakt</a></td><td>Only when you connect your Trakt account</td><td>What you watch and how far, your history and watchlist changes, and a film's rating when you give one. More below.</td></tr>
+          <tr id="to-opensubtitles"><td><a href="https://www.opensubtitles.com/en/privacy" target="_blank" rel="noopener noreferrer">OpenSubtitles</a></td><td>With an OpenSubtitles key added, when you search for subtitles; since 0.58.1 also when a film's speech isn't in one of your languages and it has no subtitles of its own in yours, and for a second subtitle language you choose</td><td>The title you're watching and the language you want; your OpenSubtitles sign-in when you download one.</td></tr>
+          <tr id="to-mediaserver"><td>Your Plex, Jellyfin or Emby server</td><td>When you add one as a provider (since 0.54)</td><td>Your sign-in, the films and shows you open, and what you watch and how far: watched, not watched and where you stopped, so the server keeps it too. It's your server (or a friend's), on your network or over the internet; GlassTV names itself to it as GlassTV.</td></tr>
+          <tr id="to-plex"><td><a href="https://www.plex.tv/about/privacy-legal/" target="_blank" rel="noopener noreferrer">Plex</a> (plex.tv)</td><td>When you sign in to Plex, and when GlassTV looks for your servers</td><td>A request for a sign-in code, which you approve on plex.tv; then, with your Plex sign-in, a request for the list of your servers and their addresses. If a server can only be reached through Plex's relay, what you play goes through it.</td></tr>
+          <tr id="to-debrid"><td><a href="https://real-debrid.com/privacy" target="_blank" rel="noopener noreferrer">Real-Debrid</a>, <a href="https://torbox.app/privacy" target="_blank" rel="noopener noreferrer">TorBox</a></td><td>When you add your account as a provider (since 0.54)</td><td>Your sign-in or key, requests for the list of what's already in your account, and a link for each file you play. GlassTV adds nothing to your account and searches for nothing.</td></tr>
+          <tr id="to-mdblist"><td><a href="https://mdblist.com/privacy" target="_blank" rel="noopener noreferrer">MDBList</a></td><td>With an MDBList key added, when you open a film's or show's page, sort Movies or Shows by IMDb, Rotten Tomatoes or Metacritic, or narrow them to a genre; and, with a rating other than TMDB's chosen for live TV (Settings → Integrations → Whose rating), when Films on now opens or programme info shows a film or show on now</td><td>Your key and the title's IMDb id (or its TMDB id when TMDB has no IMDb id for it), at most once a week for each title; when sorting or choosing a genre, your key and the TMDB ids of the titles it hasn't been asked about that week, up to 200 a request; for films on now, the same for the films on now (since 0.59.0); and your key when you press Save and check or open Settings → Integrations (for your plan and the day's requests).</td></tr>
+          <tr id="to-omdb"><td><a href="https://www.omdbapi.com/legal.htm" target="_blank" rel="noopener noreferrer">OMDb</a></td><td>With an OMDb key added, when you open a film's or show's page; and, without an MDBList key, with IMDb, Rotten Tomatoes or Metacritic chosen for live TV, for the films on now and what programme info shows (since 0.59.0)</td><td>Your key and the title's IMDb id, at most once a week for each title; and once a run, with Settings → Integrations open, your key to OMDb's poster API for one poster, to see whether it's a Patreon supporter's key.</td></tr>
+          <tr id="to-rpdb"><td><a href="https://ratingposterdb.com/legal" target="_blank" rel="noopener noreferrer">RPDB</a> (RatingPosterDB)</td><td>With an RPDB key added, for the posters you see</td><td>Your key and each poster's IMDb id, as requests for those pictures.</td></tr>
+          <tr id="to-espn"><td><a href="https://privacy.thewaltdisneycompany.com/en/" target="_blank" rel="noopener noreferrer">ESPN</a></td><td>When the Sports page, Your teams, score alerts, game-day colours or a reminder for a game are on, and during an ad break set to come back when play starts again (every 10 seconds, for the game on the channel you left)</td><td>Requests for public schedules, scores, standings, rankings and brackets, with no account: ESPN sees your internet address, as any website does.</td></tr>
+          <tr id="to-ufc"><td><a href="https://www.ufc.com/privacy-policy" target="_blank" rel="noopener noreferrer">UFC</a> (ufc.com)</td><td>When you follow the UFC and open its page under Your teams (since 0.58.1), at most twice a day</td><td>A request for its public rankings page, with no account: the UFC sees your internet address, as any website does.</td></tr>
+          <tr id="to-youtube"><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">YouTube</a></td><td>When you play a trailer</td><td>The trailer plays in YouTube's own player, under YouTube's terms.</td></tr>
+          <tr id="to-hue"><td>Philips Hue</td><td>When the lights are on</td><td>Colours go to the Hue bridge on your home network, not the internet. Only finding the bridge asks <a href="https://www.philips-hue.com/en-us/support/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Philips' discovery page</a>.</td></tr>
+          <tr id="to-discord"><td><a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a></td><td>Only if you turn it on</td><td>What you're watching, shown on your Discord profile, through the Discord app on your PC. Never your providers' names.</td></tr>
+          <tr id="to-github"><td><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a></td><td>Once a day, unless you turn it off (Settings → About)</td><td>A request for the newest version of GlassTV, with no account and nothing about you; GitHub sees your internet address, as any website does. Updating fetches the installer from there too, or since 0.58.1 the list of its files and a package of only the files that changed.</td></tr>
+          <tr id="to-phone"><td>Your phone, Stream Deck</td><td>When you pair them</td><td>The phone remote and the Stream Deck plugin talk to GlassTV on your own network or PC only. Since 0.56.0 a website open in your browser can't use what's there for apps on your PC, nor ask to pair. A paired phone keeps its key; GlassTV keeps only a fingerprint of it. The phone loads the pictures it shows itself, from where they're kept: channel logos, since 0.58.0 the poster and backdrop of what's playing (mostly TMDB's image server or your provider's), and since 0.58.1 the photos of who's in it (TMDB's). A picture whose address holds one of your logins or keys isn't sent to the phone.</td></tr>
+          <tr id="to-another"><td>Another GlassTV of yours</td><td>Only when you choose Allow for a copy</td><td>What the device asked for (since 0.59.0 it chooses, and only that is sent), from: your providers with their passwords, your TMDB, OMDb, RPDB, MDBList and OpenSubtitles keys (not the Trakt sign-in), favourites, resume points, reminders, lists and settings, to the one device that asked, after both screens showed the same check code. Encrypted for that device, over your home network only: nothing goes through the internet, and no copy is kept anywhere else.</td></tr>
         </tbody>
       </table>
     </div>
