@@ -273,6 +273,143 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .snav button[aria-selected="true"] { background: rgba(255,255,255,0.1); color: var(--ink); box-shadow: inset 3px 0 0 var(--acc); }
 .spage { padding: 16px 20px; display: grid; gap: 12px; align-content: start; }
 .spage h3 { font-size: 1.3em; }
+/* Line icons (0.60.0; GlassTV.App LineIcon, from the canvas "GlassTV Windows line icons"): 24-unit strokes with a faint
+   pane under them in Glassworks, bolder and without the pane in Wardrobe. The chosen one takes the colour and moves once. */
+.li { display: inline-flex; flex: none; width: 1.2em; height: 1.2em; }
+.li svg { width: 100%; height: 100%; overflow: visible; }
+.li g { transform-box: view-box; }
+.li .ln { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.li .ln.dot { fill: currentColor; }
+.li .pane { fill: currentColor; fill-opacity: 0.3; stroke: none; }
+.li .gnd { fill: var(--base); stroke: none; }
+.app.wardrobe .li .ln { stroke-width: 2.3; }
+.app.wardrobe .li .pane { display: none; }
+.li.go g[style*="--a"] { animation: var(--a) var(--d) ease-in-out 1 both; }
+.li.loop g[style*="--a"] { animation: var(--a) var(--d) ease-in-out infinite both; animation-delay: 0.6s; }
+/* Animations off (Settings → Display, 0.61.0): everything keeps still but the express tour's preview of Moving. Windows'
+   own setting (.still, below) stills that too. */
+.app.motionoff *:not(.xt-pv, .xt-pv *), .app.motionoff *:not(.xt-pv *)::before, .app.motionoff *:not(.xt-pv *)::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .li g { animation: none !important; } }
+@keyframes gx-pop { 0% { transform: scale(1); } 25% { transform: scale(0.7); } 50% { transform: scale(1.18); } 75%, 100% { transform: scale(1); } }
+@keyframes gx-near { 0% { opacity: 1; } 12% { opacity: 0.12; } 44%, 100% { opacity: 1; } }
+@keyframes gx-far { 0% { opacity: 1; } 12%, 69% { opacity: 0.12; } 100% { opacity: 1; } }
+@keyframes gx-reel { from { transform: rotate(0); } to { transform: rotate(90deg); } }
+@keyframes gx-stack { 0%, 100% { transform: translate(0, 0); } 70% { transform: translate(-3px, 3px); } }
+@keyframes gx-card { 0% { transform: translate(0, 0); opacity: 1; } 67% { transform: translate(-3px, 4px); opacity: 0; } 73% { transform: translate(0, 0); opacity: 0; } 100% { transform: translate(0, 0); opacity: 1; } }
+@keyframes gx-k1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes gx-k2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@keyframes gx-k3 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes gx-lens { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -2px); } }
+@keyframes gx-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes gx-blink { 0%, 100% { opacity: 1; } 40% { opacity: 0; } }
+@keyframes gx-swing { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-5deg); } }
+@keyframes gx-look { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1.5px, -1px); } 50% { transform: translate(1px, -1.5px); } 75% { transform: translate(1.5px, 1px); } }
+@keyframes gx-led1 { 0% { opacity: 0.15; } 50%, 100% { opacity: 1; } }
+@keyframes gx-led2 { 0%, 50% { opacity: 0.15; } 100% { opacity: 1; } }
+@keyframes gx-b1 { 0% { opacity: 1; } 20% { opacity: 0.15; } 45%, 100% { opacity: 1; } }
+@keyframes gx-b2 { 0%, 45% { opacity: 1; } 65% { opacity: 0.15; } 90%, 100% { opacity: 1; } }
+@keyframes gx-drop { 0% { transform: translateY(-6px); opacity: 0; } 63.6% { transform: translateY(0); opacity: 1; } 81.8% { transform: translateY(-1.2px); } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes gx-run { 0%, 100% { transform: translate(0, 0); opacity: 1; } 45% { transform: translate(5px, -5px); opacity: 0; } 55% { transform: translate(-5px, 5px); opacity: 0; } }
+@keyframes gx-flip { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0); } }
+@keyframes gx-lift { 0%, 100% { transform: translateY(0); } 35%, 70% { transform: translateY(-3px); } }
+@keyframes gx-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-2.5px); } }
+@keyframes gx-in { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1.5px, -1.5px); } }
+@keyframes gx-out { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-1.5px, 1.5px); } }
+@keyframes gx-tip { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 55% { transform: rotate(9deg); } 80% { transform: rotate(-3deg); } }
+.tab, .a-search { display: inline-flex; align-items: center; gap: 7px; }
+.tab[aria-selected="true"] .li { color: var(--acc); }
+.snav button { display: flex; align-items: center; gap: 10px; }
+.snav button[aria-selected="true"] .li { color: var(--acc); }
+.snav .sback { color: var(--ink3); font-size: 0.9em; margin-bottom: 6px; }
+.settings:not(.tiles-on) .sback { display: none; }
+/* Settings on tiles (0.61.0, GlassTV.App MainWindow.SettingsTiles): a tile for each section first, four across. */
+.stiles { padding: 16px 20px; display: grid; gap: 12px; align-content: start; }
+.stiles h3 { font-size: 1.3em; }
+.stgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stile { font: inherit; text-align: left; color: var(--ink); background: rgba(255,255,255,0.05); border: 1px solid var(--edge); border-radius: 14px; padding: 14px; display: grid; gap: 6px; align-content: start; cursor: pointer; }
+.stile .li { width: 30px; height: 30px; color: var(--ink2); margin-bottom: 4px; }
+.stile b { font-family: var(--adisp); font-size: 1.05em; }
+.stile span:last-child { color: var(--ink3); font-size: 0.88em; }
+.stile:hover, .stile:focus-visible { background: rgba(255,255,255,0.09); border-color: var(--acc); outline: none; }
+.stile:hover .li, .stile:focus-visible .li { color: var(--acc); }
+.stile[hidden] { display: none; }
+.settings.home { grid-template-columns: minmax(0, 1fr); }
+.settings.home > .snav, .settings.home > .spage { display: none !important; }
+.settings:not(.home) > .stiles { display: none; }
+/* Help (0.61.0, GlassTV.App MainWindow.Tour): the tour's buttons, a row for each, a column for each way of working it. */
+.btwrap { overflow-x: auto; }
+.btable { border-collapse: collapse; font-size: 0.9em; min-width: 620px; }
+.btable th { font-family: var(--data); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); text-align: left; padding: 6px 14px 6px 0; }
+.btable td { padding: 8px 14px 8px 0; border-top: 1px solid rgba(255,255,255,0.08); color: var(--ink2); vertical-align: top; }
+.btable td:first-child { color: var(--ink); }
+/* The tour of Settings: everything but the setting dims, and a card beside it says what it does. */
+.st-ring { position: absolute; z-index: 40; border-radius: 12px; border: 2px solid var(--acc); box-shadow: 0 0 0 9999px rgba(3, 5, 14, 0.55); pointer-events: none; transition: all 0.3s ease; }
+.st-card, .snote { position: absolute; z-index: 41; background: var(--panel-strong); border: 1px solid var(--edge-hi); border-radius: 16px; display: grid; gap: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+.st-card { width: min(360px, calc(100% - 24px)); padding: 14px 16px; }
+.st-card h4, .snote h4 { margin: 0; font-family: var(--adisp); font-size: 1.05em; }
+.st-card p, .snote p { margin: 0; color: var(--ink2); font-size: 0.95em; }
+.st-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.st-step { font-family: var(--data); font-size: 0.78em; color: var(--ink3); }
+.st-x { font: inherit; color: var(--ink2); background: none; border: 0; padding: 2px 6px; cursor: pointer; font-size: 1.1em; line-height: 1; }
+.st-card .tprog { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.st-card .tprog i { display: block; height: 100%; background: var(--acc); }
+.st-card .row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.st-card .st-changed { border-left: 2px solid var(--acc); padding-left: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--ink); font-size: 0.92em; }
+.st-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.st-card li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; color: var(--ink2); font-size: 0.92em; }
+.st-card button[disabled] { opacity: 0.4; cursor: default; }
+.snote { width: min(320px, calc(100% - 24px)); padding: 12px 14px; z-index: 42; }
+.snote small { color: var(--ink3); font-size: 0.82em; }
+@media (prefers-reduced-motion: reduce) { .st-ring { transition: none; } }
+/* The express tour (0.61.0, GlassTV.App MainWindow.Express): the questions, the page and the preview, side by side. */
+.xt { position: absolute; inset: 0; z-index: 45; background: rgba(3, 5, 14, 0.62); display: grid; place-items: center; padding: 14px; }
+.xt-box { width: min(1000px, 100%); max-height: 100%; overflow: auto; background: var(--panel-strong); border: 1px solid var(--edge-hi); border-radius: 18px; padding: 18px; display: grid; grid-template-columns: 170px minmax(0, 1fr) 250px; gap: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.xt-qs { display: grid; gap: 2px; align-content: start; margin: 0; padding: 0; list-style: none; }
+.xt-qs li { color: var(--ink3); padding: 6px 10px; border-radius: 9px; font-size: 0.92em; }
+.xt-qs li.on { color: var(--ink); background: rgba(255,255,255,0.08); box-shadow: inset 3px 0 0 var(--acc); }
+.xt-qs li.done::after { content: " ✓"; color: var(--acc); }
+.xt-page { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.xt-page h4 { margin: 0; font-family: var(--adisp); font-size: 1.25em; }
+.xt-page > p { margin: 0; color: var(--ink2); }
+.xt-ans { display: grid; gap: 6px; }
+.xt-ans button { font: inherit; text-align: left; color: var(--ink); background: rgba(255,255,255,0.05); border: 1px solid var(--edge); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; cursor: pointer; }
+.xt-ans button small { color: var(--ink3); }
+.xt-ans button[aria-pressed="true"] { border-color: var(--acc); box-shadow: inset 3px 0 0 var(--acc); }
+.xt-ans button[aria-pressed="true"] b::after { content: " ✓"; color: var(--acc); }
+.xt-ans button:hover, .xt-ans button:focus-visible { background: rgba(255,255,255,0.09); outline: none; border-color: var(--edge-hi); }
+.xt-ans.colours { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.xt-ans.colours button { grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 8px; }
+.xt-ans.colours i { width: 18px; height: 18px; border-radius: 50%; }
+.xt-set { color: var(--ink3); font-size: 0.85em; }
+.xt-nav { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.xt-prev { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.xt-pv { border-radius: 14px; border: 1px solid var(--edge); background: var(--base); padding: 12px; overflow: hidden; display: grid; gap: 6px; min-height: 120px; align-content: start; }
+.xt-pv .row-g { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 6px; font-size: calc(0.8em * var(--k, 1)); }
+.xt-pv .row-g span { padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.06); white-space: nowrap; overflow: hidden; }
+.xt-pv .row-g span.lit { background: color-mix(in srgb, var(--pa, var(--acc)) 30%, transparent); box-shadow: inset 0 0 0 1px var(--pa, var(--acc)); }
+.xt-pv .card { border-radius: 12px; padding: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.xt-pv .card.glass { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); }
+.xt-pv .card.cloth { background: color-mix(in srgb, var(--pa) 22%, #1c1d21); border: 2px dashed color-mix(in srgb, var(--pa) 60%, transparent); }
+.xt-pv .card .li { width: 34px; height: 34px; color: var(--pa); }
+.xt-pv .card.cloth .li .ln { stroke-width: 2.3; }
+.xt-pv .card.cloth .li .pane { display: none; }
+.xt-pv .bar { height: 4px; border-radius: 2px; background: var(--pa, var(--acc)); }
+.xt-pv .slide { border-radius: 10px; padding: 8px 10px; background: rgba(255,255,255,0.08); animation: xt-slide 2.4s ease-in-out infinite; }
+.xt-pv.still .slide { animation: none; }
+@keyframes xt-slide { 0%, 15% { transform: translateX(-110%); opacity: 0; } 35%, 80% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .xt-pv .slide { animation: none; } }
+.xt-pv .mini { display: grid; gap: 5px; }
+.xt-pv .mini.tl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.xt-pv .mini i { display: block; border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid var(--edge); height: 34px; }
+.xt-pv .mini.ls { grid-template-columns: 34% minmax(0, 1fr); }
+.xt-pv .mini.ls .side { display: grid; gap: 4px; }
+.xt-pv .mini.ls .side i { height: 12px; }
+.xt-pv .mini.ls .side i:first-child { box-shadow: inset 2px 0 0 var(--acc); }
+.xt-pv .mini.ls .pg { height: auto; min-height: 76px; }
+.xt-pv .words { font-family: var(--adisp); font-size: 1.15em; }
+.xt-box.one { grid-template-columns: minmax(0, 1fr); width: min(560px, 100%); }
+.xt-done ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.xt-done li { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: center; color: var(--ink2); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; }
 .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
 .sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
 .sw[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.2); }
@@ -427,6 +564,7 @@ kbd { font-family: var(--data); font-size: 0.85em; font-weight: 700; border: 1px
 .sd .pb { position: absolute; left: 8px; right: 8px; bottom: 5px; height: 2px; border-radius: 1px; background: rgba(255,255,255,0.15); }
 .sd .pb i { display: block; height: 100%; border-radius: 1px; background: var(--acc); }
 .sd svg { width: 24px; height: 24px; }
+@media (max-width: 420px) { .stgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .sd { grid-template-columns: repeat(4, 54px); gap: 7px; padding: 9px; } .sd button { width: 54px; height: 54px; gap: 1px; padding: 3px; } .sd .big { font-size: 12px; } .sd small { font-size: 7px; } .sd svg { width: 20px; height: 20px; } }
 .multi.picking .mtile b { display: none; } /* small in the TV window: the label at the bottom instead of the titles */
 .multi.narrow { padding-bottom: 50px; }
@@ -646,6 +784,11 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   .cat-list { max-height: 180px; }
   .settings { grid-template-columns: minmax(0, 1fr); }
   .snav { border-right: 0; border-bottom: 1px solid var(--edge); grid-auto-flow: column; overflow-x: auto; }
+  .snav button { white-space: nowrap; }
+  .stgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xt-box { grid-template-columns: minmax(0, 1fr); }
+  .xt-qs { grid-auto-flow: column; overflow-x: auto; }
+  .xt-qs li { white-space: nowrap; }
   .details { grid-template-columns: minmax(0, 1fr); }
   .now { grid-template-columns: minmax(0, 1fr); }
   .poster.now-poster { display: none; }
@@ -699,13 +842,13 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     <div class="app" id="app" tabindex="0" aria-label="A working copy of GlassTV with made-up channels">
       <div class="a-top">
         <div class="tabs" role="tablist" aria-label="Sections">
-          <button class="tab" role="tab" data-sec="live" aria-selected="true">Live TV</button>
-          <button class="tab" role="tab" data-sec="movies" aria-selected="false">Movies</button>
-          <button class="tab" role="tab" data-sec="shows" aria-selected="false">Shows</button>
-          <button class="tab" role="tab" data-sec="rec" aria-selected="false">Recordings</button>
-          <button class="tab" role="tab" data-sec="settings" aria-selected="false">Settings</button>
+          <button class="tab" role="tab" data-sec="live" aria-selected="true"><span class="li" data-icon="live"></span>Live TV</button>
+          <button class="tab" role="tab" data-sec="movies" aria-selected="false"><span class="li" data-icon="movies"></span>Movies</button>
+          <button class="tab" role="tab" data-sec="shows" aria-selected="false"><span class="li" data-icon="shows"></span>Shows</button>
+          <button class="tab" role="tab" data-sec="rec" aria-selected="false"><span class="li" data-icon="rec"></span>Recordings</button>
+          <button class="tab" role="tab" data-sec="settings" aria-selected="false"><span class="li" data-icon="settings"></span>Settings</button>
         </div>
-        <button class="a-search" id="searchBtn" type="button">⌕ Search</button>
+        <button class="a-search" id="searchBtn" type="button"><span class="li" data-icon="search"></span>Search</button>
         <button class="kidspill" id="kidsPill" type="button" hidden>Kids mode · Leave</button>
         <span class="conn" id="quickBtn" role="button" tabindex="0" title="Quick settings (M)">Demo provider · 1 of 2 connections</span>
         <div class="a-clock"><b id="clock">8:00</b> <span id="ampm"></span><small id="date"></small></div>
@@ -779,18 +922,26 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
         <!-- SETTINGS -->
         <div class="a-section glass" data-sec="settings" hidden>
-          <div class="settings">
+          <!-- 0.61.0: Settings opens on a tile for each section (Settings → Glassworks → Settings: Tiles or A list), and the
+               sections carry the app's line icons. In the app's order; this copy has no Audio or Recordings page. -->
+          <div class="settings tiles-on" id="settingsBox">
+            <div class="stiles" id="sTiles">
+              <h3>Settings</h3>
+              <div class="stgrid" id="sTileGrid" role="group" aria-label="Settings sections"></div>
+            </div>
             <div class="snav" role="tablist" aria-label="Settings pages">
-              <button type="button" data-sp="display" aria-selected="true">Display</button>
-              <button type="button" data-sp="look" aria-selected="false">Glassworks</button>
-              <button type="button" data-sp="providers" aria-selected="false">Providers</button>
-              <button type="button" data-sp="sports" aria-selected="false">Sports</button>
-              <button type="button" data-sp="integrations" aria-selected="false">Integrations</button>
-              <button type="button" data-sp="lights" aria-selected="false">Lights</button>
-              <button type="button" data-sp="controls" aria-selected="false">Controls</button>
-              <button type="button" data-sp="family" aria-selected="false">Family</button>
-              <button type="button" data-sp="remote" aria-selected="false">Phone remote</button>
-              <button type="button" data-sp="about" aria-selected="false">About</button>
+              <button type="button" class="sback" id="sBack">← Back to the tiles</button>
+              <button type="button" data-sp="providers" aria-selected="false"><span class="li" data-icon="providers"></span><span>Providers</span></button>
+              <button type="button" data-sp="controls" aria-selected="false"><span class="li" data-icon="controls"></span><span>Controls</span></button>
+              <button type="button" data-sp="display" aria-selected="true"><span class="li" data-icon="display"></span><span>Display</span></button>
+              <button type="button" data-sp="look" aria-selected="false"><span class="li" data-icon="look"></span><span>Glassworks</span></button>
+              <button type="button" data-sp="integrations" aria-selected="false"><span class="li" data-icon="integrations"></span><span>Integrations</span></button>
+              <button type="button" data-sp="lights" aria-selected="false"><span class="li" data-icon="lights"></span><span>Lights</span></button>
+              <button type="button" data-sp="sports" aria-selected="false"><span class="li" data-icon="sports"></span><span>Sports</span></button>
+              <button type="button" data-sp="remote" aria-selected="false"><span class="li" data-icon="remote"></span><span>Phone remote</span></button>
+              <button type="button" data-sp="family" aria-selected="false"><span class="li" data-icon="family"></span><span>Family</span></button>
+              <button type="button" data-sp="about" aria-selected="false"><span class="li" data-icon="about"></span><span>About</span></button>
+              <button type="button" data-sp="help" aria-selected="false"><span class="li" data-icon="help"></span><span>Help</span></button>
             </div>
             <!-- 0.60.0: the look has a page of its own, named for the style worn (GlassTV.Core Looks). -->
             <div class="spage" data-spage="look" hidden>
@@ -802,6 +953,9 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
               <span class="eyebrow" id="accLabel">Glass</span>
               <div class="swatches" id="swatches"></div>
               <p class="hint-line">In GlassTV these apply when it restarts (a button does it for you), with a preview first. Here they apply at once.</p>
+              <span class="eyebrow" id="layoutLabel">Settings · GlassTV standard</span>
+              <div class="seg" id="setLayout"><button type="button" data-layout="tiles" aria-pressed="true">Tiles</button><button type="button" data-layout="list" aria-pressed="false">A list</button></div>
+              <p class="hint-line" id="layoutNote">Settings opens on a tile for each section, its icon and what's in it. Back goes to the tiles again.</p>
             </div>
             <div class="spage" data-spage="display">
               <h3>Display</h3>
@@ -810,6 +964,12 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
               <span class="eyebrow">Interface size</span>
               <div class="seg" id="sizes"></div>
               <p class="hint-line">In GlassTV these apply when it restarts (a button does it for you). Here they apply at once.</p>
+              <!-- Animations and Spelling, as the tour and the express tour set them (GlassTV.Core Tour; Spelling since 0.51.0). -->
+              <span class="eyebrow">Animations</span>
+              <div class="seg" id="motionSeg"><button type="button" data-motion="on" aria-pressed="true">On</button><button type="button" data-motion="off" aria-pressed="false">Off</button></div>
+              <span class="eyebrow">Spelling</span>
+              <div class="seg" id="spellSeg"><button type="button" data-spell="" aria-pressed="true">Automatic</button><button type="button" data-spell="uk" aria-pressed="false">British</button><button type="button" data-spell="us" aria-pressed="false">American</button></div>
+              <p class="hint-line" id="spellNote">GlassTV's own words in American or British spelling. Titles, descriptions and channel names stay as your providers send them.</p>
               <!-- 0.41.0: in GlassTV this is under Audio and playback → Picture. -->
               <div id="deintDemo">
                 <span class="eyebrow">Picture · interlaced channels</span>
@@ -954,7 +1114,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
             <div class="spage" data-spage="remote" hidden>
               <h3>Phone remote</h3>
               <p class="hint-line">Turn it on, then open the address on any phone, iPad or foldable on the same Wi-Fi: nothing to install. The first time, type the four-digit code the TV shows. Add to Home Screen opens it like an app.</p>
-              <label class="hint-line"><input type="checkbox" checked disabled> Phone remote</label>
+              <label class="hint-line" id="remoteOn"><input type="checkbox" checked disabled> Phone remote</label>
               <b style="font-family: var(--data); font-size: 1.2em">http://192.168.1.20:8642</b>
               <div class="row"><button class="chip acc" type="button" data-showme="remote">Try the phone remote here</button><button class="chip" type="button" data-tourgo="remote">Take its tour</button></div>
               <div id="appsDemo">
@@ -984,6 +1144,33 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
                   <div class="row"><button class="chip acc" type="button" data-say="In GlassTV: the installer downloads, then GlassTV closes and updates, keeping everything">Download</button><button class="chip" type="button" data-say="Skipped · GlassTV says nothing more until the version after it">Skip this version</button></div>
                 </div>
               </div>
+            </div>
+            <!-- 0.61.0: Help (GlassTV.App MainWindow.Tour): the tour of Settings, the express tour, what X does on a setting,
+                 and the tour's buttons for each way of working GlassTV. F1 opens it from anywhere. -->
+            <div class="spage" data-spage="help" hidden>
+              <h3>Help</h3>
+              <p class="hint-line">A tour of Settings, a quicker one for the size and the look, and what each button does on the way.</p>
+              <span class="eyebrow">Tour of Settings</span>
+              <p class="hint-line" id="stourLine">Stops through Settings. Each lights up a setting and says what it does, and you can change it there and then. Leaving keeps your place, and the last stop lists what you changed, each with Put it back.</p>
+              <div class="row" id="stourBtns"></div>
+              <span class="eyebrow">Express tour</span>
+              <p class="hint-line">Six questions, a setting each, with a preview: how far you sit from the screen, the style and its colour, spelling, animations and how Settings opens.</p>
+              <div class="row"><button class="chip acc" type="button" id="xtourGo">Start the express tour</button></div>
+              <span class="eyebrow">What a setting does</span>
+              <p class="hint-line">On any setting, X on the controller or X on the keyboard opens a note beside it on what it does; so does a right-click, or touch and hold. The note follows the highlight while it's open, and the same button closes it, or Back.</p>
+              <span class="eyebrow">The tour's buttons</span>
+              <div class="btwrap"><table class="btable">
+                <thead><tr><th scope="col">In the tour</th><th scope="col">Controller</th><th scope="col">Keyboard</th><th scope="col">Mouse</th><th scope="col">Touch</th><th scope="col">Phone remote</th></tr></thead>
+                <tbody>
+                  <tr><td>Change the setting</td><td>A</td><td>Enter, or left and right on a slider</td><td>Click it</td><td>Tap it</td><td>OK</td></tr>
+                  <tr><td>Next stop</td><td>RB</td><td>E</td><td>Next</td><td>Next</td><td>Next</td></tr>
+                  <tr><td>Back a step</td><td>LB</td><td>Q</td><td>Back a step</td><td>Back a step</td><td>Back a step</td></tr>
+                  <tr><td>Put back what changed</td><td>Y</td><td>Backspace</td><td>Put it back</td><td>Put it back</td><td>Put it back</td></tr>
+                  <tr><td>Leave, keeping your place</td><td>B</td><td>Esc</td><td>The cross</td><td>The cross</td><td>Back</td></tr>
+                  <tr><td>What a setting does</td><td>X</td><td>X</td><td>Right-click</td><td>Touch and hold</td><td>What's this?</td></tr>
+                </tbody>
+              </table></div>
+              <p class="hint-line">The hint rail along the bottom shows them as you go, and the phone remote has the same buttons.</p>
             </div>
           </div>
         </div>
@@ -1128,6 +1315,65 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   const app = $('#app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- line icons ----------
+  // GlassTV's line icons (0.60.0; GlassTV.App LineIcon, from the canvas "GlassTV Windows line icons"): a few 24-unit
+  // strokes each, with a pane under them in Glassworks. A part with a move (a, seconds t, about at) plays it once when
+  // the icon is chosen. Search, Providers, Controls, the hanger, the bulb, About and the phone are the app's Windows ones.
+  const rrect = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 -${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1 -${r} -${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r} -${r}z`;
+  const ringP = (cx, cy, r) => `M${cx} ${cy - r}a${r} ${r} 0 1 0 0 ${2 * r}a${r} ${r} 0 1 0 0 -${2 * r}z`;
+  const knobP = (x, top, a) => ({ d: rrect(x - 2, top, 4, 4, 1), body: rrect(x - 2, top, 4, 4, 1), solid: true, a, t: 1.15 });
+  const I_SERVERS = 'M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 13h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z';
+  const I_CARD = 'M5 10h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z';
+  const I_PAD = 'M7.5 7.5h9a4.5 4.5 0 0 1 4.5 4.5v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4.5 4.5 0 0 1 4.5-4.5z';
+  const I_LOCK = 'M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z';
+  const I_BULB = 'M9.5 17v-1.6a5.5 5.5 0 1 1 5 0V17z';
+  const I_HELP = 'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z';
+  const ICONS = {
+    live: [{ body: ringP(12, 12, 3.4) }, { d: ringP(12, 12, 2), a: 'gx-pop', t: 1.15 }, { d: 'M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7', a: 'gx-near', t: 1.15 }, { d: 'M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8', a: 'gx-far', t: 1.15 }],
+    movies: [{ body: ringP(11, 11, 8), d: ringP(11, 11, 8) + 'M11 19h10' }, { d: ringP(11, 7.3, 1.7) + ringP(11, 14.7, 1.7) + ringP(7.3, 11, 1.7) + ringP(14.7, 11, 1.7), a: 'gx-reel', t: 1.08, at: '11px 11px' }],
+    shows: [{ d: 'M7 7h10a2 2 0 0 1 2 2v8M10 4h9a2 2 0 0 1 2 2v8', a: 'gx-stack', t: 1.08 }, { body: I_CARD, d: I_CARD, a: 'gx-card', t: 1.08 }],
+    rec: [{ body: ringP(12, 12, 8.5), d: ringP(12, 12, 8.5) }, { d: ringP(12, 12, 3), fill: true, a: 'gx-pulse', t: 1 }],
+    settings: [{ d: 'M6 4v16M12 4v16M18 4v16' }, knobP(6, 13, 'gx-k1'), knobP(12, 6, 'gx-k2'), knobP(18, 14, 'gx-k3')],
+    search: [{ body: ringP(10.5, 10.5, 6.5), d: ringP(10.5, 10.5, 6.5) + 'M15.5 15.5L20 20', a: 'gx-look', t: 1.15 }],
+    providers: [{ body: I_SERVERS, d: I_SERVERS }, { d: 'M7 7.5h.01', a: 'gx-led1', t: 0.58 }, { d: 'M7 16.5h.01', a: 'gx-led2', t: 0.58 }],
+    controls: [{ body: I_PAD, d: I_PAD }, { d: 'M7.5 10.5v3M6 12h3' }, { d: 'M15.5 11h.01', a: 'gx-b1', t: 0.76 }, { d: 'M17.5 13h.01', a: 'gx-b2', t: 0.76 }],
+    display: [{ body: rrect(3, 4, 18, 13, 2), d: rrect(3, 4, 18, 13, 2) + 'M9 21h6M12 17v4' }, { d: 'M7 13l4-4', a: 'gx-run', t: 1 }],
+    pane: [{ body: 'M5 3h14v18H5z', d: 'M5 3h14v18H5z' }, { d: 'M8.5 8.5l3.5-3.5M8.5 13l7-7', a: 'gx-run', t: 1 }],
+    hanger: [{ d: 'M10 5a2 2 0 1 1 2 2v1.5L3.6 15.2a1 1 0 0 0 .6 1.8h15.6a1 1 0 0 0 .6-1.8L12 8.5', a: 'gx-swing', t: 0.9, at: '12px 5px' }],
+    integrations: [{ d: 'M10.5 13.5a3.6 3.6 0 0 0 5 0l3-3a3.6 3.6 0 0 0-5-5l-1 1', a: 'gx-in', t: 1 }, { d: 'M13.5 10.5a3.6 3.6 0 0 0-5 0l-3 3a3.6 3.6 0 0 0 5 5l1-1', a: 'gx-out', t: 1 }],
+    lights: [{ body: I_BULB, d: I_BULB + 'M10 19.5h4M11 22h2' }, { d: 'M12 1.2v1.2M5 4l.9.9M19 4l-.9.9', a: 'gx-near', t: 1.15 }],
+    sports: [{ body: rrect(3, 4, 18, 12, 2), d: rrect(3, 4, 18, 12, 2) + 'M8 16v5M16 16v5M12 8.5h.01M12 11.5h.01M6.5 7h3v6h-3zM8 9v2' }, { d: 'M14.5 7h3v6h-3zM16 9v2', a: 'gx-flip', t: 0.72, at: '16px 10px' }],
+    remote: [{ body: rrect(5, 2.5, 11, 19, 2), d: rrect(5, 2.5, 11, 19, 2) + 'M9.5 18.5h2' }, { d: 'M19 8.5a4 4 0 0 1 0 7', a: 'gx-near', t: 1.15 }],
+    family: [{ body: I_LOCK, d: I_LOCK + 'M12 15v2' }, { d: 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3', a: 'gx-lift', t: 1.22 }],
+    about: [{ body: rrect(3, 3, 18, 18, 3), d: rrect(3, 3, 18, 18, 3) + 'M12 11v6' }, { d: 'M12 7.5h.01', a: 'gx-drop', t: 0.8 }],
+    help: [{ body: I_HELP, d: I_HELP }, { d: 'M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4a2.3 2.3 0 0 0-1.3 1.8v.4M12 16.9h.01', a: 'gx-tip', t: 0.9, at: '12px 16.5px' }]
+  };
+  const settingsBox = $('#settingsBox'); // Settings: its tiles, or its list and page (0.61.0, below)
+  let iconLook = 'glassworks'; // the look's own icon: a pane in Glassworks, a hanger in Wardrobe (set as the look is drawn)
+  function iconSvg(name) {
+    const parts = ICONS[name === 'look' ? (iconLook === 'wardrobe' ? 'hanger' : 'pane') : name] || ICONS.about;
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${parts.map(p => {
+      const mv = p.a ? ` style="--a:${p.a};--d:${p.t}s;transform-origin:${p.at || '12px 12px'}"` : '';
+      return `<g${mv}>${p.solid ? `<path class="gnd" d="${p.d}"/>` : ''}${p.body ? `<path class="pane" d="${p.body}"/>` : ''}${p.d ? `<path class="ln${p.fill ? ' dot' : ''}" d="${p.d}"/>` : ''}</g>`;
+    }).join('')}</svg>`;
+  }
+  const lineIcon = name => `<span class="li" data-icon="${name}">${iconSvg(name)}</span>`;
+  function fillIcons(root = document) { $$('.li[data-icon]', root).forEach(i => { i.innerHTML = iconSvg(i.dataset.icon); }); }
+  // Plays an icon's move once (on what's chosen, highlighted or pointed at): the class comes off and goes on again.
+  function playIcon(el) {
+    const li = el?.matches?.('.li') ? el : el?.querySelector?.('.li');
+    if (!li) return;
+    li.classList.remove('go');
+    void li.getBoundingClientRect();
+    li.classList.add('go');
+  }
+  fillIcons(app);
+  // Pointing at or highlighting a tab, Search, a section or a tile plays its icon, as the highlight does in GlassTV.
+  ['pointerenter', 'focusin'].forEach(type => app.addEventListener(type, e => {
+    const b = e.target.closest?.('.tab, .a-search, .snav button, .stile');
+    if (b && (type === 'focusin' || e.target === b)) playIcon(b);
+  }, true));
 
   // ---------- made-up data ----------
   const CH = [
@@ -1274,12 +1520,16 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
   // ---------- sections ----------
   function showSec(sec) {
+    const was = S.sec;
     S.sec = sec;
     $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.sec === sec)));
     $$('.a-section').forEach(s => s.hidden = s.dataset.sec !== sec);
     if (sec === 'movies') renderShelf('movies');
     if (sec === 'shows') renderShelf('shows');
     if (sec === 'rec') renderRecs();
+    // Settings opens on its tiles (0.61.0); leaving it ends the tour of Settings, keeping its place, and any note.
+    if (sec === 'settings') settingsHome(); else { stourLeave(true); noteClose(); }
+    if (was !== sec) playIcon($(`.tab[data-sec="${sec}"]`));
     renderHints();
     fitPosters(); // the now card's poster, fitted while its section was hidden
   }
@@ -2230,8 +2480,15 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   function setSize(v) { app.style.setProperty('--scale', v); $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.size === v))); }
   // The look's page: the style's own names, its backgrounds and its colours; choosing the other style wears its standard pair.
   function drawLook() {
+    // The buttons below are drawn again: the highlight stays on the one it was on, so the keys still reach the copy.
+    const ae = document.activeElement, row = ae?.closest('#styles, #swatches, #glasses'), keep = row && [row.id, [...row.children].indexOf(ae)];
     $('#lookTitle').textContent = LOOK.name;
-    $$('[data-sp="look"]').forEach(b => b.textContent = LOOK.name);
+    $$('.snav [data-sp="look"] > span:last-child').forEach(s => s.textContent = LOOK.name);
+    // The look's icon and the lines' weight follow the style: a pane and fine lines, or a hanger and bolder ones.
+    iconLook = LOOK === LOOKS.wardrobe ? 'wardrobe' : 'glassworks';
+    app.classList.toggle('wardrobe', iconLook === 'wardrobe');
+    $$('.li[data-icon="look"]').forEach(i => { i.innerHTML = iconSvg('look'); });
+    drawTiles();
     $('#backLabel').textContent = LOOK.back;
     $('#accLabel').textContent = LOOK.acc;
     $('#styles').innerHTML = Object.entries(LOOKS).map(([id, l]) => `<button type="button" data-style="${id}" aria-pressed="${l === LOOK}">${l.name}${id === 'glassworks' ? ' · GlassTV standard' : ''}</button>`).join('');
@@ -2239,14 +2496,15 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     $('#glasses').innerHTML = GLASS.map((g, i) => `<button class="gl" type="button" data-g="${i}"><i style="background:linear-gradient(135deg, ${g[4]}, ${g[3]} 55%, ${g[2]})"></i>${g[0]}</button>`).join('');
     $$('.sw').forEach(s => s.onclick = () => { setAccent(s.dataset.hex); toast(`${LOOK.acc}: ${s.title}`); });
     $$('.gl[data-g]').forEach(b => b.onclick = () => { setGlass(+b.dataset.g); toast(`${LOOK.back}: ${GLASS[+b.dataset.g][0]}`); });
-    $$('[data-style]').forEach(b => b.onclick = () => {
+    $$('#styles [data-style]').forEach(b => b.onclick = () => {
       LOOK = LOOKS[b.dataset.style]; ACCENTS = LOOK.accents; GLASS = LOOK.backs;
       drawLook(); setAccent(ACCENTS[0][1]); setGlass(0);
       toast(`Style: ${LOOK.name}, in ${ACCENTS[0][0]} on ${GLASS[0][0]}`);
     });
+    if (keep) $('#' + keep[0]).children[keep[1]]?.focus({ preventScroll: true });
   }
   drawLook();
-  $('#fonts').innerHTML = FONTS.map(([n, f], i) => `<button type="button" data-font="${i}" aria-pressed="${i === 0}" style="font-family:${f}">${n}</button>`).join('');
+  $('#fonts').innerHTML = FONTS.map(([n, f], i) => `<button type="button" data-font="${i}" aria-pressed="${i === 0}" style="font-family:${f.replace(/"/g, "'")}">${n}</button>`).join('');
   const sizeHtml = SIZES.map(([n, v]) => `<button type="button" data-size="${v}" aria-pressed="${n === 'Auto'}">${n}</button>`).join('');
   $('#sizes').innerHTML = sizeHtml;
   $('#sizes2').innerHTML = sizeHtml;
@@ -2261,7 +2519,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   $$('#sleep button').forEach(b => b.onclick = () => { $$('#sleep button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); toast(b.textContent === 'Off' ? 'Sleep timer off' : `GlassTV stops playing ${b.textContent === 'At the end' ? 'when this programme ends' : `in ${b.textContent} minutes`}`); });
   setAccent('#c8f55a');
   setGlass(0);
-  $$('.snav button').forEach(b => b.onclick = () => { $$('.snav button').forEach(x => x.setAttribute('aria-selected', String(x === b))); $$('.spage').forEach(p => p.hidden = p.dataset.spage !== b.dataset.sp); });
+  // The sections of Settings open their pages in the Settings block below (tiles, Help and the tours, 0.61.0).
   $('#provForm').addEventListener('submit', e => { e.preventDefault(); toast('In GlassTV this signs in and fetches your lists. This demo connects to nothing.'); });
   $('#teams').innerHTML = TEAMS.map(t => `<button class="teamrow" type="button" data-team="${t.id}" aria-pressed="${S.follow.has(t.id)}"><span class="crest" style="background:${t.c}">${t.name.split(' ').map(w => w[0]).join('')}</span><span><b>${esc(t.full)}</b><br><small class="hint-line">${t.lg.toLowerCase()}</small></span></button>`).join('');
   $('#promos').innerHTML = PROMOS.map(p => `<button class="teamrow" type="button" data-team="${p.id}" aria-pressed="${S.follow.has(p.id)}"><span class="crest" style="background:${p.c}">${p.name.split(' ').map(w => w[0]).join('').slice(0, 2)}</span><span><b>${esc(p.name)}</b><br><small class="hint-line">${p.lg.toLowerCase()} · every event</small></span></button>`).join('');
@@ -2354,6 +2612,13 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     const h = window.GTVPicking?.() ? [['Enter', 'Add to Multiview'], ['Click a name', 'Add it'], ['F', '★ Favourites'], ['← → ↑ ↓', 'Move'], ['Esc', 'Back to Multiview']]
       : S.watching && multi ? [['Click', 'Sound from that picture'], ['V', 'Add a channel'], ['Double-click', 'Watch it full screen'], ['Esc', 'Close Multiview']]
       : S.watching ? [['Esc', 'Back to the guide'], ['M', 'Quick settings']]
+      // The express tour's rail, as the app's ExpressHints.
+      : S.xt ? (S.xt.i >= XQ.length ? [['Enter', 'Choose'], ['Q', 'Back to the questions'], ['Esc', 'Done']]
+        : [['Enter', 'Choose it'], ['Esc', S.xt.i === 0 ? 'Leave' : 'Previous question'], ['X', 'Skip this one'], ['M', 'Finish later']])
+      : S.sec === 'settings' && S.stour?.done ? [['Enter', 'Choose'], ['Q', 'Back a step'], ['E', 'Finish'], ['Esc', 'Leave the tour']]
+      : S.sec === 'settings' && S.stour?.on && !S.stour.done ? [['E', 'Next stop'], ['Q', 'Back a step'], ['Backspace', 'Put it back'], ['Esc', 'Leave, keeping your place'], ['X', 'What a setting does']]
+      : S.sec === 'settings' && settingsBox.classList.contains('home') ? [['← → ↑ ↓', 'Move'], ['Enter', 'Open'], ['F1', 'Help'], ['M', 'Quick settings']]
+      : S.sec === 'settings' ? [['Click', 'Change it'], ['X', 'What a setting does, or right-click'], ['Esc', S.setLayout === 'list' ? 'Back' : 'Back to the tiles'], ['F1', 'Help'], ['M', 'Quick settings']]
       : S.sec !== 'live' ? [['Click', 'Open'], ...(S.sec === 'movies' || S.sec === 'shows' ? [['O', 'Sort'], ['U', 'Queue']] : []), ['M', 'Quick settings'], ['Esc', 'Back']]
       : S.cat === 'sports' ? [['Click', 'Watch, or remind & record if it hasn\'t started'], ['M', 'Quick settings']]
       : [['Enter', 'Tune · again for full screen'], ['X', 'Record · remind · ★'], ['F', '★ Favourites'], ['← → ↑ ↓', 'Move'], ['M', 'Quick settings'], ['Right-click', 'Options']];
@@ -2435,16 +2700,31 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     return () => { ro?.disconnect(); timers.forEach(clearTimeout); };
   }
   // Bring a spotlight and its card into view together, below the page's bar; when both don't fit (a phone), the card.
+  // Measured from where the page is heading: steps taken faster than a smooth scroll (E held down) each measured the
+  // page mid-scroll, and the last one ended off the screen.
+  let viewTo = null, viewAt = 0;
+  addEventListener('scrollend', () => { viewTo = null; });
   function intoView(hole, card, behavior) {
     const top = $('.topbar'), bar = (getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0) + 8; // on a phone the bar scrolls away
-    const hr = hole.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    // Where each is going, not where it is: the spotlight glides to a new stop, and measured mid-glide it is still at the last one.
+    const goal = el => {
+      const p = el.offsetParent, t = parseFloat(el.style.top);
+      if (!p || isNaN(t)) return el.getBoundingClientRect();
+      const top = p.getBoundingClientRect().top + p.clientTop + t;
+      return { top, bottom: top + (parseFloat(el.style.height) || el.offsetHeight) };
+    };
+    const sy = viewTo !== null && performance.now() - viewAt < 1500 ? viewTo : scrollY, shift = scrollY - sy;
+    const g1 = goal(hole), g2 = goal(card);
+    const hr = { top: g1.top + shift, bottom: g1.bottom + shift }, cr = { top: g2.top + shift, bottom: g2.bottom + shift };
     const upper = Math.min(hr.top, cr.top), lower = Math.max(hr.bottom, cr.bottom);
     let dy = 0;
     if (lower - upper <= innerHeight - bar - 8) { if (upper < bar) dy = upper - bar; else if (lower > innerHeight - 8) dy = lower - innerHeight + 8; }
     else if (cr.top <= hr.top) dy = cr.top - bar; // the card above: from the card down
     else if (cr.bottom - hr.top <= innerHeight - bar - 8) dy = hr.top - bar; // the card near the top of a big one: from its top
     else dy = cr.bottom - innerHeight + 8; // the card below: as much of the spotlight as fits, and the card
-    if (dy) scrollBy({ top: dy, behavior: reduced ? 'instant' : behavior });
+    if (!dy) return;
+    viewTo = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, sy + dy)); viewAt = performance.now();
+    scrollTo({ top: viewTo, behavior: reduced ? 'instant' : behavior });
   }
   function endTour() { S.tour = -1; if (tourHoleOff) tourHoleOff(); $('.tour-hole', app)?.remove(); $('.tour-card', app)?.remove(); }
   $('#tourStart').onclick = () => tourStep(0);
@@ -3425,12 +3705,14 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     $('#kidsOn').checked = on;
     $('#kidsPill').hidden = !on;
     $('.tab[data-sec="rec"]').hidden = on;
-    $$('.snav button').forEach(b => { b.hidden = on && b.dataset.sp !== 'family'; });
+    // The pages kids mode keeps, as GlassTV's KidsPage: Display, the look, Family, About and Help.
+    $$('.snav button[data-sp]').forEach(b => { b.hidden = on && !['family', 'about', 'display', 'look', 'help'].includes(b.dataset.sp); });
+    drawTiles(); drawHelp(); // the tiles too, and how many stops the tour has
     if (on) {
       clearExtras();
       if (S.playing != null && !kidsChan(CH.find(c => c.id === S.playing))) stopPlaying();
       if (S.sec === 'rec') showSec('live');
-      if (S.sec === 'settings') setPage('family');
+      if (S.sec === 'settings' && $('.snav button[aria-selected="true"]')?.hidden) setPage('family');
     }
     S.filter = ''; $('#catFilter').value = '';
     openCat(on ? 'usa-kids' : 'usa-ent');
@@ -3666,6 +3948,8 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
     size: () => { showSec('settings'); setPage('display'); callout('#sizes', 'Desk or 10-foot', 'The size follows the screen. Try 10-foot: everything grows for a TV across the room.'); },
     controls: () => { showSec('settings'); setPage('controls'); callout('#ctlList', 'Any controller, any key', 'Every action has a key and a controller button, and each can be changed.'); },
     colours: () => { showSec('settings'); setPage('look'); callout('#swatches', 'Glassworks and Wardrobe', 'Pick a room, a coloured glass, or the other style; this copy changes at once. Fonts are under Display.'); },
+    help: () => { showSec('settings'); setPage('help'); callout('#stourBtns', 'Help, and a tour of Settings', 'The tour lights one setting at a time and says what it does, and you can change it there and then; the express tour sets the size and the look in six questions. F1 opens Help from anywhere in the copy.'); },
+    tiles: () => { setLayout('tiles', true); showSec('settings'); callout('#sTileGrid', 'Settings on tiles', "A tile for each section, its icon and what's in it; pointing at one plays its icon. Settings → Glassworks → Settings chooses the list instead."); },
     privacy: () => { showSec('settings'); setPage('about'); callout('.spage[data-spage="about"] > .hint-line', 'Private by design', 'No account, passwords in Windows Credential Locker, and a watch history that stays on the PC unless you connect Trakt.'); },
     backup: () => { showSec('settings'); setPage('about'); callout('.spage[data-spage="about"] > .row', 'Backups', 'One file with your providers, settings and favourites; bring it back on another PC.'); },
     tv: () => { ensurePlaying(1); watch(true); callout('#osd', 'On a TV or projector', 'Full screen, with the info bar over the picture. In GlassTV the 10-foot size makes everything bigger, for reading from across the room.'); },
@@ -3715,7 +3999,660 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
   };
   // Every Show me starts from the same place, whatever the last one or the visitor left: Live TV's guide at the present
   // time, out of full screen and the mini player, no menus, no phone, nothing over the picture.
+  // ---------- Settings: tiles, Help, the tours and the notes (0.61.0) ----------
+  // Settings opens on a tile for each section (GlassTV.App MainWindow.SettingsTiles), or on the list beside the page, as
+  // chosen on the look's page. Help (MainWindow.Tour) has the tour of Settings and the express tour (MainWindow.Express),
+  // in GlassTV.Core Tour's words wherever this copy has the setting, what X does on a setting, and the tour's buttons.
+  // F1 opens Help from anywhere in the copy. Everything here keeps its state on S, so the code above can call it early.
+  S.spell = ''; // Spelling: '' follows the browser's language, 'uk' British, 'us' American
+  S.motionOff = false;
+  const tilesOn = () => S.setLayout !== 'list';
+  // The copy clips what's outside it (the drawer waits off its right edge), so it can be scrolled by a focus or a
+  // scrollIntoView aimed past its edge: it never should be, so it goes straight back.
+  app.addEventListener('scroll', () => { if (app.scrollLeft || app.scrollTop) { app.scrollLeft = 0; app.scrollTop = 0; } });
+  function settingsAtHome() { return settingsBox.classList.contains('home'); }
+  // The tiles in place of the list and the page (only with tiles chosen), the highlight on the one that was open.
+  function settingsHome(focus) {
+    if (!tilesOn()) return false;
+    settingsBox.classList.add('home');
+    noteClose();
+    renderHints();
+    if (focus) {
+      const open = $('.snav button[aria-selected="true"]')?.dataset.sp;
+      ($(`.stile[data-tile="${open}"]:not([hidden])`) || $('.stile:not([hidden])'))?.focus({ preventScroll: true });
+    }
+    return true;
+  }
+  // A section's page, off the tiles; its icon plays. From a tile by keyboard the highlight goes onto the page.
+  function openSettingsPage(sp, focusPage) {
+    const b = $(`.snav button[data-sp="${sp}"]`);
+    if (!b) return;
+    $$('.snav button[data-sp]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $$('.spage').forEach(p => p.hidden = p.dataset.spage !== sp);
+    settingsBox.classList.remove('home');
+    noteClose();
+    playIcon(b);
+    if (sp === 'help') drawHelp();
+    renderHints();
+    const ae = document.activeElement;
+    if (focusPage) $(`.spage[data-spage="${sp}"]`).querySelector('button:not([disabled]), input:not([disabled]), select')?.focus({ preventScroll: true });
+    // A tile clicked goes with the tiles: the highlight moves to its section in the list, so the keys still reach the copy.
+    else if (ae === document.body || (app.contains(ae) && !ae.offsetParent)) b.focus({ preventScroll: true });
+  }
+  // What each section holds, on its tile: from this copy's own pages, as the app's come from its pages' headings.
+  function drawTiles() {
+    const grid = $('#sTileGrid');
+    if (!grid) return;
+    const lines = {
+      providers: 'Your accounts, a playlist or a tuner, films of your own, and the VPN guard.',
+      controls: 'What each controller button and key does, and the media keys.',
+      display: 'Type, interface size, animations, spelling, the picture and subtitles.',
+      look: iconLook === 'wardrobe' ? "The fabric behind everything, the dye for what's chosen, and how Settings opens." : 'The room behind everything, the colour of the glass, and how Settings opens.',
+      integrations: 'TMDB, Trakt, OpenSubtitles, IMDb lists, ratings and Discord.',
+      lights: 'A Hue bridge that follows the picture and the score.',
+      sports: 'Your teams, hiding scores, and a rumble when they score.',
+      remote: 'Pair a phone, and the keys for Stream Deck and OBS.',
+      family: 'The family PIN and kids mode.',
+      about: 'Privacy, backups and updates.',
+      help: 'A tour of Settings, the express tour, and the buttons for each.'
+    };
+    grid.innerHTML = $$('.snav button[data-sp]').map(b => `<button class="stile" type="button" data-tile="${b.dataset.sp}"${b.hidden ? ' hidden' : ''}>${lineIcon(b.dataset.sp)}<b>${esc(b.textContent.trim())}</b><span>${esc(lines[b.dataset.sp] || '')}</span></button>`).join('');
+    $$('.stile', grid).forEach(t => t.onclick = e => openSettingsPage(t.dataset.tile, e.detail === 0));
+  }
+  // Arrows move between the tiles, four across (two or one on a narrow copy); a short last row is reached from above.
+  function tileMove(k) {
+    const tiles = $$('.stile:not([hidden])');
+    if (!tiles.length) return;
+    const at = tiles.indexOf(document.activeElement);
+    if (at < 0) { (tiles.find(t => t.dataset.tile === $('.snav button[aria-selected="true"]')?.dataset.sp) || tiles[0]).focus(); return; }
+    const cols = getComputedStyle($('#sTileGrid')).gridTemplateColumns.split(' ').length;
+    const to = at + { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[k];
+    if (to >= 0 && to < tiles.length) tiles[to].focus();
+    else if (k === 'ArrowDown' && Math.floor(at / cols) < Math.floor((tiles.length - 1) / cols)) tiles[tiles.length - 1].focus();
+  }
+  // Settings → the look's page → Settings: Tiles (GlassTV standard) or A list (GlassTV.Core Looks.SettingsLayouts). At once.
+  function setLayout(id, quiet) {
+    S.setLayout = id === 'list' ? 'list' : 'tiles';
+    $$('#setLayout [data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === S.setLayout)));
+    $('#layoutLabel').textContent = S.setLayout === 'tiles' ? 'Settings · GlassTV standard' : 'Settings · Tiles is GlassTV standard';
+    $('#layoutNote').textContent = S.setLayout === 'tiles' ? "Settings opens on a tile for each section, its icon and what's in it. Back goes to the tiles again." : 'The sections down the side, each with its icon, and the one open beside them.';
+    settingsBox.classList.toggle('tiles-on', S.setLayout === 'tiles');
+    if (S.setLayout === 'list') settingsBox.classList.remove('home');
+    if (!quiet) toast(S.setLayout === 'tiles' ? 'Settings opens on tiles now' : 'Settings opens on the list now');
+    renderHints();
+  }
+  $$('#setLayout [data-layout]').forEach(b => b.onclick = () => setLayout(b.dataset.layout));
+  $$('.snav button[data-sp]').forEach(b => b.onclick = () => openSettingsPage(b.dataset.sp));
+  $('#sBack').onclick = () => settingsHome(true);
+
+  // Animations (Settings → Display): off, the icons keep still and the panels stop sliding.
+  function setMotion(on, quiet) {
+    S.motionOff = !on;
+    app.classList.toggle('motionoff', S.motionOff);
+    $$('#motionSeg [data-motion]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.motion === 'on') === on)));
+    if (!quiet) toast(on ? 'Animations on: icons play and panels slide' : 'Animations off: nothing moves by itself');
+  }
+  $$('#motionSeg [data-motion]').forEach(b => b.onclick = () => setMotion(b.dataset.motion === 'on'));
+
+  // Spelling (Settings → Display; GlassTV.Core Spelling, since 0.51.0): GlassTV's own words in American or British
+  // spelling, whole words swapped as they're shown. Here that's Settings, Quick settings, the hint rail and the tours'
+  // cards; channel names, titles and team names stay as they are, as what a provider sends does in GlassTV.
+  const OUR_END = ['', 's', 'ed', 'ing', 'ful', 'fully', 'less', 'able', 'ably', 'ite', 'ites', 'ited', 'iting', 'hood', 'hoods', 'er', 'ers', 'ly'];
+  const ISE_END = ['e', 'ed', 'es', 'ing', 'er', 'ers', 'able', 'ation', 'ations'];
+  const US_STEMS = [
+    ...'colour favour flavour honour humour labour neighbour rumour behaviour harbour vapour armour savour endeavour parlour'.split(' ').map(s => [s, s.slice(0, -2) + 'r', OUR_END]),
+    ...('organis recognis minimis maximis customis personalis synchronis summaris realis apologis categoris optimis prioritis finalis initialis normalis '
+      + 'randomis memoris emphasis authoris visualis specialis standardis utilis capitalis criticis familiaris localis penalis stabilis sanitis digitis').split(' ').map(s => [s, s.slice(0, -1) + 'z', ISE_END]),
+    ['analys', 'analyz', ISE_END], ['paralys', 'paralyz', ISE_END]
+  ];
+  const US_EXACT = { programme: 'program', programmes: 'programs', centre: 'center', centres: 'centers', centred: 'centered', centring: 'centering',
+    theatre: 'theater', theatres: 'theaters', metre: 'meter', metres: 'meters', litre: 'liter', litres: 'liters', fibre: 'fiber', fibres: 'fibers',
+    cancelled: 'canceled', cancelling: 'canceling', travelled: 'traveled', travelling: 'traveling', traveller: 'traveler', travellers: 'travelers',
+    labelled: 'labeled', labelling: 'labeling', modelled: 'modeled', modelling: 'modeling', signalled: 'signaled', signalling: 'signaling',
+    levelled: 'leveled', levelling: 'leveling', fuelled: 'fueled', totalled: 'totaled', channelled: 'channeled', dialled: 'dialed', dialling: 'dialing',
+    marvellous: 'marvelous', jewellery: 'jewelry', skilful: 'skillful', licence: 'license', licences: 'licenses', defence: 'defense', defences: 'defenses',
+    offence: 'offense', offences: 'offenses', pretence: 'pretense', catalogue: 'catalog', catalogues: 'catalogs', analogue: 'analog',
+    grey: 'gray', greys: 'grays', greyed: 'grayed', greyish: 'grayish', judgement: 'judgment', judgements: 'judgments', ageing: 'aging',
+    practise: 'practice', practised: 'practiced', practising: 'practicing', learnt: 'learned', spelt: 'spelled', enrolment: 'enrollment', fulfil: 'fulfill' };
+  function usWord(lower) {
+    if (Object.hasOwn(US_EXACT, lower)) return US_EXACT[lower];
+    for (const [uk, us, ends] of US_STEMS) if (lower.startsWith(uk) && ends.includes(lower.slice(uk.length))) return us + lower.slice(uk.length);
+    return null;
+  }
+  function toAmerican(text) {
+    return text.replace(/(?<![\w./\\@#$])[A-Za-z]+(?![\w/\\$]|\.[A-Za-z])/g, w => {
+      const lower = w.toLowerCase(), us = usWord(lower);
+      if (!us) return w;
+      if (w === lower) return us;
+      if (w.length > 1 && w === w.toUpperCase()) return us.toUpperCase();
+      if (w[0] === w[0].toUpperCase() && w.slice(1) === lower.slice(1)) return us[0].toUpperCase() + us.slice(1);
+      return w; // mixed case: a code name
+    });
+  }
+  const SPELL_SCOPE = '.a-section[data-sec="settings"], #hints, #drawer, .st-card, .snote, .xt';
+  const spellWas = new WeakMap(); // each text node changed, as it was
+  function spellNode(n, us) {
+    const el = n.parentElement;
+    if (!el || !el.closest(SPELL_SCOPE) || el.closest('.nospell, .teamrow, script, style')) return;
+    if (us) { const v = toAmerican(n.nodeValue); if (v !== n.nodeValue) { spellWas.set(n, n.nodeValue); n.nodeValue = v; } }
+    else if (spellWas.has(n)) { n.nodeValue = spellWas.get(n); spellWas.delete(n); }
+  }
+  function spellTree(root, us) {
+    if (root.nodeType === 3) { spellNode(root, us); return; }
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) spellNode(n, us);
+  }
+  const spellWatch = new MutationObserver(ms => {
+    spellWatch.disconnect();
+    ms.forEach(m => { if (m.type === 'characterData') spellNode(m.target, true); else m.addedNodes.forEach(a => spellTree(a, true)); });
+    spellWatch.observe(app, { childList: true, subtree: true, characterData: true });
+  });
+  function applySpelling() {
+    const us = S.spell === 'us' || (S.spell !== 'uk' && /^en-(US|PR|GU|VI|AS|MP|UM)\b/i.test(navigator.language || ''));
+    S.american = us;
+    spellWatch.disconnect();
+    spellTree(app, us);
+    $('#spellNote').innerHTML = `<span class="nospell">${S.spell === 'uk' ? 'British: colour, favourite, programme.' : S.spell === 'us' ? 'American: color, favorite, program.' : us ? "Automatic: American, from your browser's language." : "Automatic: British, from your browser's language."}</span> GlassTV's own words change; here that's Settings, Quick settings and the hint rail. Titles, descriptions and channel names stay as your providers send them.`;
+    spellTree($('#spellNote'), us);
+    if (us) spellWatch.observe(app, { childList: true, subtree: true, characterData: true });
+  }
+  function setSpelling(id, quiet) {
+    S.spell = id;
+    $$('#spellSeg [data-spell]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.spell === id)));
+    applySpelling();
+    if (!quiet) toast(S.american ? 'Spelling: American' : 'Spelling: British');
+  }
+  $$('#spellSeg [data-spell]').forEach(b => b.onclick = () => setSpelling(b.dataset.spell));
+
+  // What each setting the tours stop at reads now, and how to put it back: [value, words].
+  const pressedIn = sel => $(`${sel} [aria-pressed="true"]`);
+  const lookId = () => LOOK === LOOKS.wardrobe ? 'wardrobe' : 'glassworks';
+  const accNow = () => app.style.getPropertyValue('--acc').trim();
+  const accName = hex => (ACCENTS.find(a => a[1].toLowerCase() === hex.toLowerCase()) || ['your own colour'])[0];
+  const SET = {
+    size: { get: () => { const b = pressedIn('#sizes'); return [b?.dataset.size, b?.textContent]; }, put: v => $(`#sizes [data-size="${v}"]`)?.click() },
+    motion: { get: () => [S.motionOff ? 'off' : 'on', S.motionOff ? 'Off' : 'On'], put: v => setMotion(v === 'on') },
+    spell: { get: () => [S.spell, { '': 'Automatic', uk: 'British', us: 'American' }[S.spell]], put: v => setSpelling(v) },
+    layout: { get: () => [S.setLayout, S.setLayout === 'list' ? 'A list' : 'Tiles'], put: v => setLayout(v) },
+    look: {
+      get: () => { const g = +($('.gl[aria-pressed="true"]')?.dataset.g ?? 0); return [`${lookId()}|${accNow()}|${g}`, `${LOOK.name}, ${accName(accNow())} on ${GLASS[g]?.[0] || ''}`]; },
+      put: v => { const [id, acc, g] = v.split('|'); if (lookId() !== id) $(`#styles [data-style="${id}"]`)?.click(); setAccent(acc); setGlass(+g); }
+    },
+    acc: { get: () => [accNow().toLowerCase(), accName(accNow())], put: v => setAccent(v) },
+    teams: {
+      get: () => [[...S.follow].sort().join(','), `${S.follow.size} followed`],
+      put: v => { S.follow.clear(); (v ? v.split(',') : []).forEach(id => S.follow.add(id)); $$('[data-team]').forEach(b => b.setAttribute('aria-pressed', String(S.follow.has(b.dataset.team)))); }
+    },
+    kids: { get: () => [S.kids ? 'on' : 'off', S.kids ? 'On' : 'Off'], put: v => kidsSet(v === 'on') }
+  };
+
+  // The tour of Settings (GlassTV.Core Tour.Windows, in Settings' order). This copy has no Audio or Recordings page, so
+  // their stops aren't here; where it differs from GlassTV a stop says so.
+  const STOPS = [
+    { sp: 'providers', at: '#provForm', title: 'Your providers', text: "Where your channels, films and shows come from: a provider's address and sign-in here, or a playlist, a tuner or films of your own further down. In GlassTV the one in use says so, X on one uses it, checks it, edits it or removes it, and the report card under them shows how each has played this week." },
+    { sp: 'providers', at: '#failDemo', title: "When a channel won't play", text: "With more than one provider, GlassTV plays the same channel from another of them, from the same country, when a channel won't start or keeps buffering." },
+    { sp: 'controls', at: '#ctlList', title: 'Every button and key', text: "What each controller button and key does. Choose Change on a row and press the button or key you'd rather use; the hints along the bottom follow what you choose." },
+    { sp: 'display', at: '#sizes', set: 'size', title: 'Interface size', text: "How big everything is drawn. Desk suits a monitor at arm's length, 10-foot a TV across the room and Handheld a screen in your hands; Auto picks one for each screen. In GlassTV each has its own percentage, a step bigger or smaller, and Ctrl + = and Ctrl + - change it from anywhere." },
+    { sp: 'display', at: '#motionSeg', set: 'motion', title: 'Animations', text: "Icons, panels and pages move as you go. Off keeps everything still, and GlassTV keeps still by itself when Windows' animation effects are off." },
+    { sp: 'display', at: '#spellSeg', set: 'spell', title: 'Spelling', text: "GlassTV's own words in American or British spelling, or whichever suits your region. Titles, descriptions and channel names stay as your providers send them." },
+    { sp: 'look', at: '#styles', set: 'look', title: 'Glassworks or Wardrobe', text: 'Two styles: Glassworks, fine lines on panes you can see through, and Wardrobe, solid cloth colours and bolder lines. Each has its own backgrounds and colours further down. GlassTV wears a change as it starts again; this copy wears it at once.' },
+    { sp: 'look', at: '#setLayout', set: 'layout', title: 'How Settings opens', text: 'A tile for each section first, or the list of sections beside the page. This one changes at once.' },
+    { sp: 'integrations', at: '#traktDemo', title: 'Trakt', text: 'Sign in to Trakt and what you watch is marked watched there as you watch. GlassTV can also tell you when something on your watchlist, or a new episode of a show you follow, reaches your providers.' },
+    { sp: 'sports', at: '#teams', set: 'teams', title: 'Your teams', text: 'Pick your teams and GlassTV tells you when they play, shows their scores, and can put the score on the picture while a game is on. Hide scores keeps it all quiet until you look.' },
+    { sp: 'remote', at: '#remoteOn', title: 'Your phone as a remote', text: 'Turn it on and a phone on your home network can work GlassTV from its browser. The first time, the phone asks for a code that GlassTV shows on the screen.' },
+    { sp: 'family', at: 'label:has(#kidsOn)', set: 'kids', title: 'Kids mode', text: "Only the kids' categories in Live TV, Movies and Shows, and leaving it asks for the family PIN. Set a PIN first, just above." },
+    { sp: 'about', at: '#updDemo', title: 'Updates', text: 'GlassTV tells you when a new version is out. Update now downloads it, checks it and installs it, and opens GlassTV again.' }
+  ];
+  // Where the card goes: beside the setting if there's room, else below, above or to its left, else the copy's corner
+  // that covers it least. The setting is outlined and everything else dims, as in GlassTV.
+  // What a setting takes up: a row of buttons as wide as its buttons, not the page (so a card or a note fits beside it).
+  function contentRect(el) {
+    const kids = el.matches('.seg, .row, .glasses, .swatches') ? [...el.children].filter(c => c.offsetParent) : [];
+    if (!kids.length) return el.getBoundingClientRect();
+    const rs = kids.map(c => c.getBoundingClientRect());
+    return { left: Math.min(...rs.map(r => r.left)), top: Math.min(...rs.map(r => r.top)), right: Math.max(...rs.map(r => r.right)), bottom: Math.max(...rs.map(r => r.bottom)) };
+  }
+  function stSpot(ring, card, t) {
+    const a = app.getBoundingClientRect(), r = contentRect(t);
+    const L = Math.max(3, r.left - a.left - 6), T = Math.max(3, r.top - a.top - 6);
+    const R = Math.min(a.width - 3, r.right - a.left + 6), cw = card.offsetWidth, chh = card.offsetHeight;
+    let B = Math.min(a.height - 3, r.bottom - a.top + 6);
+    // On a phone a long list (every button and key, your teams) is taller than the screen and the card can't sit beside
+    // it: the ring takes its top, where the highlight is, as much as fits with the card under it.
+    const top = $('.topbar'), bar = (getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0) + 8;
+    const room = innerHeight - bar - chh - 36;
+    if (B - T > room && a.width - R < cw + 24 && L < cw + 24) B = T + Math.max(90, room);
+    Object.assign(ring.style, { left: L + 'px', top: T + 'px', width: R - L + 'px', height: B - T + 'px' });
+    const fit = ([x, y]) => [Math.max(12, Math.min(x, a.width - cw - 12)), Math.max(8, Math.min(y, a.height - chh - 8))];
+    const spots = [[R + 12, T], [L, B + 10], [L, T - chh - 10], [L - cw - 12, T], [a.width - cw - 14, 14], [14, a.height - chh - 14], [a.width - cw - 14, a.height - chh - 14]];
+    const cover = ([x, y]) => Math.max(0, Math.min(x + cw, R) - Math.max(x, L)) * Math.max(0, Math.min(y + chh, B) - Math.max(y, T));
+    const [cx, cy] = spots.map(fit).reduce((best, s) => cover(s) < cover(best) ? s : best);
+    card.style.left = cx + 'px';
+    card.style.top = cy + 'px';
+  }
+  function stCard() {
+    let card = $('.st-card', app);
+    if (!card) { card = document.createElement('div'); card.className = 'st-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Tour of Settings'); app.append(card); }
+    return card;
+  }
+  const stopShown = s => !$(`.snav button[data-sp="${s.sp}"]`)?.hidden;
+  function stourGo(i, fresh) {
+    if (fresh || !S.stour) S.stour = { i: 0, had: [], on: false, place: null, done: false };
+    const st = S.stour;
+    const dir = i >= st.i ? 1 : -1;
+    // Kids mode puts some sections away: their stops are passed by.
+    while (i >= 0 && i < STOPS.length && $(`.snav button[data-sp="${STOPS[i].sp}"]`)?.hidden) i += dir;
+    if (i < 0) return;
+    xtClose(true);
+    noteClose();
+    if (i >= STOPS.length) { stourEnd(); return; }
+    st.i = i; st.on = true; st.done = false; st.place = i;
+    if (S.sec !== 'settings') showSec('settings');
+    openSettingsPage(STOPS[i].sp);
+    const stop = STOPS[i];
+    if (stop.set && st.had[i] === undefined) st.had[i] = SET[stop.set].get();
+    stourDraw();
+  }
+  function stourDraw() {
+    const st = S.stour, stop = STOPS[st.i], t = $(stop.at);
+    // Counted as the app counts them: the stops on pages showing (kids mode puts some away).
+    const shown = STOPS.filter(stopShown), n = shown.indexOf(stop) + 1, of = shown.length;
+    let ring = $('.st-ring', app);
+    if (!ring) { ring = document.createElement('div'); ring.className = 'st-ring'; app.append(ring); }
+    const card = stCard();
+    card.innerHTML = `<div class="st-top"><span class="st-step">Tour of Settings · ${n} of ${of}</span><button class="st-x" type="button" data-st="leave" aria-label="Leave, keeping your place" title="Leave, keeping your place (Esc)">✕</button></div>`
+      + `<div class="tprog"><i style="width:${n / of * 100}%"></i></div><h4>${esc(stop.title)}</h4><p>${esc(stop.text)}</p><div class="st-changed" hidden></div>`
+      + `<div class="row"><button class="chip" type="button" data-st="prev"${n === 1 ? ' disabled' : ''}>Back a step</button><button class="chip acc" type="button" data-st="next">${n === of ? 'Finish' : 'Next'}</button></div>`;
+    st.off?.();
+    st.pos = () => { if (card.isConnected && ring.isConnected && t) stSpot(ring, card, t); };
+    stourChanged();
+    st.pos();
+    st.off = t ? settle(t, st.pos) : null;
+    intoView(ring, card, 'smooth');
+    // The highlight goes onto the setting, so A, Enter or a click changes it; a stop with a box to type in keeps it on
+    // the card, so E and Q still move on and back.
+    const typed = t?.querySelector('input:not([type="checkbox"]):not([type="radio"]), textarea');
+    const f = t && !typed && (t.matches('input:not([disabled])') ? t : t.querySelector('[aria-pressed="true"], input:not([disabled]), button:not([disabled]), select'));
+    (f || $('[data-st="next"]', card)).focus({ preventScroll: true });
+    renderHints();
+  }
+  // The card's line on what changed at this stop, with Put it back, kept up to date as the setting changes.
+  function stourChanged() {
+    const st = S.stour, card = $('.st-card', app);
+    if (!st?.on || st.done || !card) return;
+    const stop = STOPS[st.i], box = $('.st-changed', card);
+    if (!box || !stop.set) return;
+    const had = st.had[st.i], now = SET[stop.set].get();
+    const changed = !!had && had[0] !== now[0];
+    const html = changed ? `<span>Changed here: ${esc(had[1])} → ${esc(now[1])}</span><button class="chip" type="button" data-st="put">Put it back</button>` : '';
+    if (box.hidden === !changed && box.dataset.was === html) return;
+    box.hidden = !changed;
+    box.dataset.was = html;
+    box.innerHTML = html;
+    st.pos?.();
+  }
+  function stourPut() {
+    const st = S.stour, stop = STOPS[st?.i];
+    if (!st?.on || st.done || !stop?.set || !st.had[st.i]) return;
+    if (SET[stop.set].get()[0] === st.had[st.i][0]) { toast('Nothing changed at this stop'); return; }
+    SET[stop.set].put(st.had[st.i][0]);
+    toast(`Put back: ${stop.title}, ${st.had[st.i][1]}`);
+    setTimeout(() => { stourChanged(); st.pos?.(); }, 0);
+  }
+  // The last stop: what the tour changed, each with Put it back, and Start again or Done.
+  function stourEnd() {
+    const st = S.stour;
+    st.off?.(); st.off = null;
+    st.on = true; st.done = true; st.place = null;
+    $('.st-ring', app)?.remove();
+    const card = stCard();
+    const changes = STOPS.map((s, i) => [s, i]).filter(([s, i]) => s.set && st.had[i] && SET[s.set].get()[0] !== st.had[i][0]);
+    card.innerHTML = `<div class="st-top"><span class="st-step">Tour of Settings · done</span><button class="st-x" type="button" data-st="close" aria-label="Close">✕</button></div><div class="tprog"><i style="width:100%"></i></div><h4>That's the tour</h4>`
+      + (changes.length ? `<p>What the tour changed:</p><ul>${changes.map(([s, i]) => `<li><span><b>${esc(s.title)}</b>: ${esc(st.had[i][1])} → ${esc(SET[s.set].get()[1])}</span><button class="chip" type="button" data-st-put="${i}">Put it back</button></li>`).join('')}</ul>`
+        : '<p>Nothing changed: Settings is as it was when the tour began.</p>')
+      + '<div class="row"><button class="chip" type="button" data-st="again">Start again</button><button class="chip acc" type="button" data-st="close">Done</button></div>';
+    const a = app.getBoundingClientRect(), sec = $('.a-section[data-sec="settings"]').getBoundingClientRect();
+    card.style.left = Math.max(12, a.width - card.offsetWidth - 14) + 'px';
+    card.style.top = Math.max(8, sec.top - a.top + 14) + 'px';
+    intoView(card, card, 'smooth'); // the page only: scrollIntoView also slid the copy sideways, towards the drawer it hides
+    ($('[data-st-put]', card) || $('.row [data-st="close"]', card)).focus({ preventScroll: true });
+    renderHints();
+  }
+  // Leaving keeps the place (Help offers to carry on there) and what each stop had; quiet when the copy moves on.
+  // A card going takes the highlight with it: it comes back to the copy, on the setting the tour was at or the open
+  // page's name in the list, so the keys still reach it.
+  function stHome(at) {
+    const ae = document.activeElement;
+    if (ae && ae !== document.body && app.contains(ae) && ae.offsetParent) return;
+    const t = at && $(at);
+    const f = t && (t.matches('input:not([disabled]), button:not([disabled])') ? t : t.querySelector('[aria-pressed="true"], input:not([disabled]), button:not([disabled]), select'));
+    (f?.offsetParent ? f : [$('.snav button[aria-selected="true"]'), $('.stile:not([hidden])')].find(el => el?.offsetParent))?.focus({ preventScroll: true });
+  }
+  function stourLeave(quiet) {
+    const st = S.stour;
+    if (!st) return;
+    if (st.done) { stourClose(quiet); return; }
+    if (!st.on) return;
+    st.off?.(); st.off = null;
+    st.on = false;
+    $('.st-ring', app)?.remove(); $('.st-card', app)?.remove();
+    drawHelp();
+    renderHints();
+    if (!quiet) { toast(`Left the tour at ${STOPS[st.place].title}. Help carries on from there.`); stHome(STOPS[st.place].at); }
+  }
+  function stourClose(quiet) {
+    $('.st-ring', app)?.remove(); $('.st-card', app)?.remove();
+    S.stour = null;
+    drawHelp();
+    renderHints();
+    if (!quiet && S.sec === 'settings' && !settingsAtHome()) $('#stourBtns button')?.focus({ preventScroll: true });
+    if (!quiet) stHome();
+  }
+  function drawHelp() {
+    const line = $('#stourLine'), btns = $('#stourBtns');
+    if (!line || !btns) return;
+    line.textContent = `${STOPS.filter(stopShown).length} stops through Settings. Each lights up a setting and says what it does, and you can change it there and then. Leaving keeps your place, and the last stop lists what you changed, each with Put it back.`;
+    const st = S.stour, at = st && !st.on && st.place != null ? STOPS[st.place] : null;
+    btns.innerHTML = at ? `<button class="chip acc" type="button" data-st="resume">Carry on at ${esc(at.title)}</button><button class="chip" type="button" data-st="again">Start from the beginning</button>`
+      : '<button class="chip acc" type="button" data-st="start">Start the tour</button>';
+  }
+
+  // The express tour (GlassTV.Core Tour.Express): a question a setting, worn at once as the setting would be, with a
+  // preview of the answer under the highlight; the last page lists what changed, each with Put it back.
+  const usLang = () => /^en-(US|PR|GU|VI|AS|MP|UM)\b/i.test(navigator.language || ''); // the regions that spell American
+  const XQ = [
+    { id: 'distance', short: 'How far away', ask: 'How far are you from the screen?', set: 'size', where: () => 'Settings › Display › Interface size',
+      lead: "GlassTV draws everything bigger or smaller to suit. Pick the closest; the preview shows the guide as you'd see it.",
+      answers: () => [['desk', 'At a desk', "A monitor or laptop, an arm's length away", 'Desk, 100%'], ['room', 'Across a room', 'A TV from the couch', '10-foot, 140%'],
+        ['far', 'A long way back', 'A projector, or a big room', '10-foot, 170% (this copy has one 10-foot size)'], ['hands', 'In your hands', 'A handheld or a tablet, close up', 'Handheld'],
+        ['auto', 'It depends on the screen', "GlassTV picks for each screen it's on", 'Auto']],
+      cur: () => ({ 1: 'desk', 1.18: 'room', 1.08: 'hands', 1.0001: 'auto' }[+SET.size.get()[0]] || 'auto'),
+      wear: id => SET.size.put({ desk: '1', room: '1.18', far: '1.18', hands: '1.08', auto: '1.0001' }[id]) },
+    { id: 'style', short: 'Style', ask: 'Which style suits you?', set: 'look', where: () => 'Settings › ' + LOOK.name + ' › Style',
+      lead: 'Two ways of drawing GlassTV. Each has its own backgrounds and colours. GlassTV wears a change as it starts again; this copy wears it at once.',
+      answers: () => [['glassworks', 'Glassworks', 'Fine lines on panes you can see through'], ['wardrobe', 'Wardrobe', 'Solid cloth colours and bolder lines']],
+      cur: lookId, wear: id => { if (lookId() !== id) $(`#styles [data-style="${id}"]`)?.click(); } },
+    { id: 'colour', short: 'Colour', ask: 'And its colour?', set: 'acc', where: () => `Settings › ${LOOK.name} › ${LOOK.acc}`,
+      lead: "The colour of what's chosen: the highlight, the line for now and the buttons.",
+      answers: () => ACCENTS.map(([n, h]) => [h.toLowerCase(), n, '', n]), cur: () => accNow().toLowerCase(), wear: id => setAccent(id) },
+    { id: 'spelling', short: 'Spelling', ask: 'American or British spelling?', set: 'spell', where: () => 'Settings › Display › Spelling',
+      lead: "GlassTV's own words, spelled the way you're used to. Titles and descriptions stay as your providers send them.",
+      answers: () => [['', 'Whichever suits my region', `From your browser's language: ${usLang() ? 'American' : 'British'} here`], ['us', 'American', 'Color, favorites, center'], ['uk', 'British', 'Colour, favourites, centre']],
+      cur: () => S.spell, wear: id => setSpelling(id) },
+    { id: 'motion', short: 'Animations', ask: 'Should things move?', set: 'motion', where: () => 'Settings › Display › Animations',
+      lead: 'Icons, panels and pages move as you go. Still keeps everything in place.',
+      answers: () => [['on', 'Moving', 'Icons play and panels slide', 'On'], ['off', 'Still', 'Nothing moves by itself', 'Off']],
+      cur: () => S.motionOff ? 'off' : 'on', wear: id => setMotion(id === 'on') },
+    { id: 'settings', short: 'How Settings opens', ask: 'How should Settings open?', set: 'layout', where: () => `Settings › ${LOOK.name} › Settings`,
+      lead: 'A tile for each section first, or the list of sections beside the page.',
+      answers: () => [['tiles', 'Tiles', "A tile for each section, its icon and what's in it"], ['list', 'A list', 'The sections down the side, the one open beside them']],
+      cur: () => S.setLayout, wear: id => setLayout(id) }
+  ];
+  function xtOpen() {
+    stourLeave(true);
+    noteClose();
+    // What each was, in the answers' own words for the last page (Across a room → A long way back, as the app says it).
+    S.xt = { i: 0, had: XQ.map(q => SET[q.set].get()), was: XQ.map(q => xtName(q, q.cur())), pick: {} };
+    xtDraw();
+    renderHints();
+  }
+  const xtName = (q, id) => q.answers().find(a => a[0] === id)?.[1] ?? SET[q.set].get()[1];
+  function xtBox() {
+    let box = $('.xt', app);
+    if (!box) { box = document.createElement('div'); box.className = 'xt'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Express tour'); app.append(box); }
+    return box;
+  }
+  function xtDraw(focusId) {
+    const x = S.xt, box = xtBox();
+    if (x.i >= XQ.length) { xtDone(box); return; }
+    const q = XQ[x.i], cur = x.pick[q.id] ?? q.cur();
+    box.innerHTML = `<div class="xt-box"><ol class="xt-qs">${XQ.map((o, i) => `<li class="${i === x.i ? 'on' : ''}${x.pick[o.id] !== undefined ? ' done' : ''}">${esc(o.short)}</li>`).join('')}</ol>`
+      + `<div class="xt-page"><div class="st-top"><span class="st-step">Express tour · Question ${x.i + 1} of ${XQ.length}</span><button class="st-x" type="button" data-x="close" aria-label="Finish later" title="Finish later (M)">✕</button></div>`
+      + `<h4>${esc(q.ask)}</h4><p>${esc(q.lead)}</p><small class="xt-set">Every answer is a setting you can change later.</small>`
+      + `<div class="xt-ans${q.id === 'colour' ? ' colours' : ''}" role="group" aria-label="${esc(q.ask)}">${q.answers().map(([id, name, line]) => `<button type="button" data-xa="${esc(id)}" aria-pressed="${id === cur}">`
+        + `${q.id === 'colour' ? `<i style="background:${id}"></i>` : ''}<span style="display:grid;gap:2px;min-width:0"><b>${esc(name)}</b>${line ? `<small${q.id === 'spelling' ? ' class="nospell"' : ''}>${esc(line)}</small>` : ''}</span></button>`).join('')}</div>`
+      + '<p class="xt-set" id="xtWhere"></p>'
+      // The app's hint rail is pressed as well as read; here these buttons stand in for it: Esc, and X or E.
+      + `<div class="xt-nav"><button class="chip" type="button" data-x="${x.i === 0 ? 'close' : 'prev'}">${x.i === 0 ? 'Leave' : 'Previous question'}</button><button class="chip" type="button" data-x="next">Skip this one</button></div></div>`
+      + '<div class="xt-prev"><span class="eyebrow">Preview</span><div class="xt-pv nospell"></div><small class="hint-line" id="xtPvNote"></small></div></div>';
+    xtPreview(cur);
+    // On a phone the questions are a strip across the top: keep this one in sight on it.
+    const qs = $('.xt-qs', box), on = $('li.on', qs);
+    if (qs.scrollWidth > qs.clientWidth) { const a = qs.getBoundingClientRect(), b = on.getBoundingClientRect(); qs.scrollLeft += b.left + b.width / 2 - (a.left + a.width / 2); }
+    const want = focusId ?? cur;
+    ($$('[data-xa]', box).find(b => b.dataset.xa === want) || $('[data-xa]', box)).focus({ preventScroll: true });
+    intoView($('.xt-box', box), $('.xt-box', box), 'smooth'); // its top in sight: a phone scrolls the page for the rest
+  }
+  // The preview of an answer, and where its setting is with what it sets it to.
+  function xtPreview(id) {
+    const box = $('.xt', app), q = XQ[S.xt?.i];
+    if (!box || !q || !$('.xt-pv', box)) return;
+    const ans = q.answers().find(a => a[0] === id) || q.answers()[0];
+    $('#xtWhere', box).textContent = `${q.where()}: ${ans[3] || ans[1]}`;
+    const pv = $('.xt-pv', box), note = $('#xtPvNote');
+    pv.className = 'xt-pv nospell';
+    pv.style.removeProperty('--pa');
+    const guide = k => [[CH[0].name, 'Coastline Tonight'], [CH[1].name, 'The Long Way North'], [CH[2].name, 'Morning Market']]
+      .map(([c, p], i) => `<div class="row-g" style="--k:${k}"><span>${esc(c)}</span><span${i === 1 ? ' class="lit"' : ''}>${esc(p)}</span></div>`).join('');
+    if (q.id === 'distance') {
+      const nowK = { 1: 1, 1.18: 1.4, 1.08: 1.2 }[+SET.size.get()[0]] || 1;
+      const k = { desk: 1, room: 1.4, far: 1.7, hands: 1.2, auto: nowK }[ans[0]];
+      pv.innerHTML = `<span class="eyebrow">With this answer</span>${guide(k)}<span class="eyebrow">As it is now</span>${guide(nowK)}`;
+      note.textContent = 'The guide at the size this answer gives, against the one you have now.';
+    } else if (q.id === 'style' || q.id === 'colour') {
+      const style = q.id === 'style' ? ans[0] : lookId();
+      const hex = q.id === 'colour' ? ans[0] : (LOOKS[style] === LOOK ? accNow() : LOOKS[style].accents[0][1]);
+      pv.style.setProperty('--pa', hex);
+      pv.innerHTML = `<div class="card ${style === 'wardrobe' ? 'cloth' : 'glass'}">${lineIcon('live')}<span style="display:grid;gap:2px;min-width:0"><b>The Long Way North</b><small>${esc(CH[1].name)} · 8:00 to 9:45</small></span></div><div class="bar"></div>${guide(1)}`;
+      playIcon(pv);
+      note.textContent = 'The now card over the guide, in this style and colour.';
+    } else if (q.id === 'spelling') {
+      const us = ans[0] === 'us' || (ans[0] === '' && /^en-(US|PR|GU|VI|AS|MP|UM)\b/i.test(navigator.language || ''));
+      pv.innerHTML = `<span class="words">${us ? 'Color, favorites, center' : 'Colour, favourites, centre'}</span><span class="hint-line">${us ? '★ Favorites · the color of the glass · recorded programs' : '★ Favourites · the colour of the glass · recorded programmes'}</span>`;
+      note.textContent = "GlassTV's own words in this spelling.";
+    } else if (q.id === 'motion') {
+      const on = ans[0] === 'on';
+      pv.classList.toggle('still', !on);
+      pv.innerHTML = `<div class="slide">Quick settings</div><div style="display:flex;gap:12px;align-items:center">${['live', 'movies', 'settings'].map(n => lineIcon(n)).join('')}</div>`;
+      $$('.li', pv).forEach(i => { i.style.width = i.style.height = '30px'; if (on) i.classList.add('loop'); });
+      note.textContent = on ? 'A panel sliding in and icons playing, again and again.' : 'Both still.';
+    } else {
+      pv.innerHTML = ans[0] === 'tiles' ? `<div class="mini tl">${'<i></i>'.repeat(6)}</div>` : `<div class="mini ls"><div class="side">${'<i></i>'.repeat(5)}</div><i class="pg"></i></div>`;
+      note.textContent = ans[0] === 'tiles' ? 'Settings as tiles, drawn small.' : 'The list beside the page, drawn small.';
+    }
+  }
+  // The last page, in the app's words (ShowExpressEnd): what changed, each with Put it back, and Done.
+  function xtDone(box) {
+    const x = S.xt;
+    const changes = XQ.map((q, i) => [q, i]).filter(([q, i]) => SET[q.set].get()[0] !== x.had[i][0]);
+    box.innerHTML = '<div class="xt-box one"><div class="xt-page xt-done"><div class="st-top"><span class="st-step">Express tour · Done</span><button class="st-x" type="button" data-x="close" aria-label="Done">✕</button></div>'
+      + '<h4>You\'re set</h4><p>Every answer is a setting: Settings has each of them, and Help has this again, and the full tour, whenever you want them.</p><span class="eyebrow">What it changed</span>'
+      + (changes.length ? `<ul>${changes.map(([q, i]) => `<li><span style="display:grid;gap:2px;min-width:0"><b>${esc(q.short)}</b><small>${esc(x.was[i])} → ${esc(xtName(q, q.cur()))}</small></span><button class="chip" type="button" data-xput="${i}">Put it back</button></li>`).join('')}</ul>`
+        : '<p class="xt-set">Nothing: every setting is as it was.</p>')
+      + '<div class="xt-nav"><button class="chip" type="button" data-x="last">Back to the questions</button><button class="chip acc" type="button" data-x="close">Done</button></div></div></div>';
+    ($('[data-xput]', box) || $('.xt-nav [data-x="close"]', box)).focus({ preventScroll: true });
+    intoView($('.xt-box', box), $('.xt-box', box), 'smooth');
+    renderHints();
+  }
+  function xtStep(d) {
+    const x = S.xt;
+    if (!x) return;
+    const to = Math.max(0, Math.min(XQ.length, x.i + d));
+    if (to === x.i) return;
+    x.i = to;
+    xtDraw();
+    renderHints();
+  }
+  function xtClose(quiet) {
+    if (!S.xt && !$('.xt', app)) return;
+    $('.xt', app)?.remove();
+    S.xt = null;
+    renderHints();
+    if (!quiet) { const go = $('#xtourGo'); if (go?.offsetParent) go.focus({ preventScroll: true }); else stHome(); }
+  }
+  $('#xtourGo').onclick = xtOpen;
+
+  // What a setting does (B's note): X on a setting, a right-click, or touch and hold opens it beside the setting; it
+  // follows the highlight, and X, Esc or a click elsewhere closes it. The words are Core's where it has them
+  // (Tour.NoteFor), else the page's own line under the setting.
+  const NOTES = [
+    ...STOPS.map(s => [s.at, s.title, s.text]),
+    ['#fonts', 'Type', "The typeface for GlassTV's own words, the guide's and the menus'. In GlassTV each is shown on a row of the guide, the one in use says so, and a new one is worn when GlassTV starts again; this copy wears it at once."],
+    ['label:has(#spoilers)', 'Hide scores (no spoilers)', "Scores stay hidden everywhere, so a game you'll watch later isn't spoiled. X on a game shows its score when you want it."]
+  ];
+  function noteFor(el) {
+    const page = el?.closest?.('.spage');
+    if (!page || page.hidden) return null;
+    const ctl = el.closest('button, input, select, label, .seg, .glasses, .swatches, .ctl-list, .form, .teamrow');
+    if (!ctl || !page.contains(ctl)) return null;
+    for (const [sel, title, text] of NOTES) { const host = ctl.closest(sel); if (host && page.contains(host)) return { host, title, text }; }
+    // The page's own note: the heading above the setting, and the line under it.
+    let host = ctl;
+    while (host.parentElement && host.parentElement !== page && !/Demo$/.test(host.parentElement.id)) host = host.parentElement;
+    let title = '', text = '';
+    for (let p = host.previousElementSibling; p; p = p.previousElementSibling) if (p.matches('.eyebrow')) { title = p.textContent.trim(); break; }
+    for (let n = host.matches('p.hint-line') ? host : host.nextElementSibling; n && !n.matches('.eyebrow'); n = n.nextElementSibling) if (n.matches('p.hint-line')) { text = n.textContent.trim(); break; }
+    // Or the line between its heading and it, as Family PIN's is.
+    if (!text) for (let p = host.previousElementSibling; p && !p.matches('.eyebrow'); p = p.previousElementSibling) if (p.matches('p.hint-line')) { text = p.textContent.trim(); break; }
+    if (!text) text = page.querySelector(':scope > p.hint-line')?.textContent.trim() || '';
+    if (!title) title = ctl.matches('label') ? ctl.textContent.trim() : (page.querySelector('h3')?.textContent || 'This setting');
+    return text ? { host, title, text } : null;
+  }
+  function noteOpen(el) {
+    const n = noteFor(el);
+    if (!n) return false;
+    if (S.note?.host === n.host) return true;
+    $('.snote', app)?.remove();
+    const card = document.createElement('div');
+    card.className = 'snote';
+    card.setAttribute('role', 'note');
+    card.innerHTML = `<h4>${esc(n.title)}</h4><p>${esc(n.text)}</p><small>It follows the highlight. X or Esc closes it.</small>`;
+    app.append(card);
+    const a = app.getBoundingClientRect(), r = contentRect(n.host), cw = card.offsetWidth, chh = card.offsetHeight;
+    let x = r.right - a.left + 12, y = r.top - a.top;
+    if (x + cw > a.width - 12) { x = r.left - a.left; y = r.bottom - a.top + 10; if (y + chh > a.height - 8) y = r.top - a.top - chh - 10; }
+    card.style.left = Math.max(12, Math.min(x, a.width - cw - 12)) + 'px';
+    card.style.top = Math.max(8, Math.min(y, a.height - chh - 8)) + 'px';
+    S.note = { card, host: n.host };
+    return true;
+  }
+  function noteClose() { if (!S.note) return; S.note.card.remove(); S.note = null; }
+  function noteToggle() {
+    if (S.note) { noteClose(); return; }
+    if (!noteOpen(document.activeElement)) toast('Highlight a setting first (Tab moves to one), then press X');
+  }
+  app.addEventListener('contextmenu', e => {
+    if (S.sec !== 'settings' || settingsAtHome() || !noteFor(e.target)) return;
+    e.preventDefault();
+    noteClose();
+    noteOpen(e.target);
+  });
+  app.addEventListener('focusin', e => { if (S.note && e.target.closest('.spage')) noteOpen(e.target); });
+  app.addEventListener('pointerdown', e => { if (S.note && !e.target.closest('.snote')) noteClose(); }, true);
+
+  // F1: Help, from anywhere in the copy.
+  function openHelp() {
+    const b = $('.snav button[data-sp="help"]');
+    if (b.hidden) { toast('Kids mode puts Help away: leave kids mode to see it'); return; }
+    if (S.watching) watch(false);
+    xtClose(true);
+    showSec('settings');
+    openSettingsPage('help');
+    $('#stourBtns button')?.focus({ preventScroll: true });
+  }
+
+  // The buttons on the tours' cards and the Help page.
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-st], [data-st-put], [data-x], [data-xa], [data-xput]');
+    if (!b) { if (S.stour?.on && !S.stour.done) setTimeout(stourChanged, 0); return; }
+    if (b.dataset.stPut !== undefined) { const i = +b.dataset.stPut; SET[STOPS[i].set].put(S.stour.had[i][0]); toast(`Put back: ${STOPS[i].title}`); stourEnd(); return; }
+    if (b.dataset.xput !== undefined) { const i = +b.dataset.xput; SET[XQ[i].set].put(S.xt.had[i][0]); toast(`${XQ[i].short}: put back as it was`); xtDraw(); return; }
+    // Choosing wears the answer and goes on to the next question, as in the app.
+    if (b.dataset.xa !== undefined) { const q = XQ[S.xt.i]; S.xt.pick[q.id] = b.dataset.xa; q.wear(b.dataset.xa); xtStep(1); return; }
+    const a = b.dataset.st ?? b.dataset.x;
+    if (b.dataset.x !== undefined) {
+      if (a === 'next') xtStep(1);
+      else if (a === 'prev') xtStep(-1);
+      else if (a === 'last') { S.xt.i = XQ.length - 1; xtDraw(); renderHints(); }
+      else if (a === 'close') xtClose();
+      return;
+    }
+    if (a === 'start' || a === 'again') stourGo(0, true);
+    else if (a === 'resume') stourGo(S.stour.place);
+    else if (a === 'next') stourGo(S.stour.i + 1);
+    else if (a === 'prev') stourGo(S.stour.i - 1);
+    else if (a === 'put') stourPut();
+    else if (a === 'leave') stourLeave();
+    else if (a === 'close') stourClose();
+  });
+  app.addEventListener('change', () => { if (S.stour?.on && !S.stour.done) setTimeout(stourChanged, 0); });
+  app.addEventListener('pointerover', e => { const b = e.target.closest('[data-xa]'); if (b && S.xt) xtPreview(b.dataset.xa); });
+  app.addEventListener('focusin', e => { const b = e.target.closest('[data-xa]'); if (b && S.xt) xtPreview(b.dataset.xa); });
+  addEventListener('resize', () => { if (S.stour?.on && !S.stour.done) S.stour.pos?.(); if (S.note) noteClose(); });
+
+  // The keys: F1 anywhere; the express tour's while it's up (the rest wait, so nothing opens under it); the tour's
+  // (E next, Q back a step, Backspace puts back, Esc leaves keeping the place, X a note); X for a note on a setting;
+  // Esc from a page back to the tiles; the arrows between the tiles.
+  app.addEventListener('keydown', e => {
+    if (S.tour >= 0 || LT || trl) return;
+    const k = e.key, typing = e.target.matches('input:not([type="checkbox"]):not([type="radio"]), textarea, select');
+    if (k === 'F1') { e.preventDefault(); openHelp(); return; }
+    if (S.xt) {
+      // As the app's ExpressAction: Back is the previous question (or leaves, from the first and the last page), LB the
+      // previous question, RB or X skips this one as it is, and Quick settings finishes later.
+      const end = S.xt.i >= XQ.length;
+      if (k === 'Escape') { if (S.xt.i === 0 || end) xtClose(); else xtStep(-1); }
+      else if (k === 'q' || k === 'Q') xtStep(-1);
+      else if (k === 'e' || k === 'E' || k === 'x' || k === 'X') { if (!end) xtStep(1); }
+      else if (k === 'm' || k === 'M') xtClose();
+      else if (k.startsWith('Arrow')) {
+        // As the app's ExpressMove: up and down a row at a time (the colours three or so across), left and right only
+        // across the colours and on the last page; nothing past either end.
+        const list = $$('.xt [data-xa], .xt [data-xput], .xt-done .xt-nav button'), end2 = !!$('.xt-done', app);
+        const across = list.length ? list.filter(b => b.offsetTop === list[0].offsetTop).length : 1;
+        const at = list.indexOf(document.activeElement);
+        const d = { ArrowUp: -across, ArrowDown: across, ArrowLeft: across > 1 || end2 ? -1 : 0, ArrowRight: across > 1 || end2 ? 1 : 0 }[k] ?? 0;
+        if (at < 0) list[0]?.focus();
+        else if (d && list[at + d]) list[at + d].focus();
+      } else { e.stopPropagation(); return; }
+      e.preventDefault(); e.stopPropagation(); return;
+    }
+    if (S.sec !== 'settings' || typing) return;
+    const st = S.stour, stop = () => { e.preventDefault(); e.stopPropagation(); };
+    if (st?.on && !st.done) {
+      if (k === 'e' || k === 'E') stourGo(st.i + 1);
+      else if (k === 'q' || k === 'Q') stourGo(st.i - 1);
+      else if (k === 'Backspace') stourPut();
+      else if (k === 'Escape') { if (S.note) noteClose(); else stourLeave(); }
+      else if (k === 'x' || k === 'X') noteToggle();
+      else return;
+      stop(); return;
+    }
+    // The last page, as the app's: LB back to the last stop, RB finishes, B leaves.
+    if (st?.done) {
+      if (k === 'Escape' || k === 'e' || k === 'E') stourClose();
+      else if (k === 'q' || k === 'Q') stourGo(st.i);
+      else return;
+      stop(); return;
+    }
+    if ((k === 'x' || k === 'X') && !settingsAtHome()) { noteToggle(); stop(); return; }
+    if (k === 'Escape') {
+      if (S.note) { noteClose(); stop(); return; }
+      if ($('.menu', app) || $('#drawer').classList.contains('open')) return;
+      if (!settingsAtHome() && settingsHome(true)) stop();
+      return;
+    }
+    if (settingsAtHome() && k.startsWith('Arrow')) { tileMove(k); stop(); }
+  }, true);
+
+  drawTiles();
+  drawHelp();
+  setLayout('tiles', true);
+  applySpelling();
+
   function resetDemo() {
+    xtClose(true); stourLeave(true); noteClose();
     clearExtras();
     if (S.tour >= 0) endTour();
     $('#phone').hidden = true; $('#pairCard')?.remove();
@@ -4308,6 +5245,7 @@ footer { padding-block: 34px 50px; border-top: 1px solid var(--edge); color: var
 
   // Show me (0.39.6): each feature, shown in the working copy at the top of the page (window.GTVShow, data-demo).
   const DEMO = {
+    "Help, and a tour of Settings": "help", "Settings on tiles, with icons that move": "tiles",
     "Pause and rewind live TV": "timeshift", "Catch-up and Start over": "catchup", "Multiview": "multiview", "Multiview's buttons and layouts": "multilayout", "Choose Multiview's channels in the guide": "multipick", "Picture-in-picture": "pip", "Mini player": "mini",
     "One channel list across providers": "providers", "Reconnects by itself": "reconnect", "Sound and subtitles": "tracks", "A real TV guide": "guide",
     "Categories, tamed": "cats", "Recent, Most watched, Most used": "history", "Favourites": "fav", "Search everything": "search",
