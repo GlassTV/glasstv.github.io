@@ -595,6 +595,54 @@ kbd { font-family: var(--data); font-size: 0.85em; font-weight: 700; border: 1px
 .trl-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); cursor: pointer; }
 .trl-track i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--acc); }
 .trl-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+/* A film playing (0.62.0, PLAN 231): its picture, its bar, and your bookmarks as stills over the bar and on its page.
+   A layer of its own, like a trailer's, under menus and Quick settings so Info, a bookmark's options and Bookmarks
+   open over it. The copy takes a screen's height while it plays, as full screen does on a phone. */
+.app.filming { height: clamp(500px, 76vh, 700px); scroll-margin: calc(80px + env(safe-area-inset-top, 0px)) 0 12px; }
+.film { position: absolute; inset: 0; z-index: 22; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 14px; background: #000; }
+.film-pic { position: absolute; inset: 0; cursor: pointer; background: radial-gradient(60% 70% at 70% 35%, hsl(var(--ph, 210) 70% 46% / 0.55), transparent 70%), linear-gradient(160deg, hsl(var(--ph, 210) 55% 22%), #000 80%); animation: trlpan 14s ease-in-out infinite alternate; }
+.film.paused .film-pic { animation-play-state: paused; }
+.film-top { position: relative; display: flex; justify-content: flex-end; pointer-events: none; }
+.film-mid { position: relative; align-self: center; justify-self: center; font-family: var(--data); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); pointer-events: none; }
+.film-bar { position: relative; display: grid; gap: 10px; padding: 12px 14px; min-width: 0; }
+.film-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; min-width: 0; scrollbar-width: thin; }
+.mk { flex: 0 0 auto; width: 140px; display: grid; gap: 3px; align-content: start; padding: 6px 6px 8px; border-radius: 12px; border: 1px solid var(--edge); background: rgba(255, 255, 255, 0.06); color: var(--ink); font: inherit; font-size: 0.86em; text-align: left; cursor: pointer; -webkit-touch-callout: none; }
+.mk:hover { background: rgba(255, 255, 255, 0.12); }
+.mk:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.mk .still { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 8px; margin-bottom: 3px; background: radial-gradient(70% 80% at 30% 35%, hsl(var(--mh, 210) 70% 58% / 0.75), transparent 70%), linear-gradient(135deg, hsl(var(--mh, 210) 55% 30%), hsl(calc(var(--mh, 210) + 40) 60% 10%)); }
+.mk .still i { font-style: normal; font-family: var(--data); font-weight: 700; font-size: 1.2em; color: var(--on-acc); background: var(--acc); border-radius: 8px; padding: 2px 8px; }
+.mk b { font-family: var(--data); font-size: 0.95em; }
+.mk > span:last-child { color: var(--ink2); overflow-wrap: anywhere; }
+.mk.far { border-color: color-mix(in srgb, var(--acc) 60%, transparent); }
+.film-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; min-width: 0; }
+.film-meta b { font-family: var(--adisp); font-size: 1.15em; }
+.film-meta span { font-family: var(--data); font-size: 0.82em; color: var(--ink2); }
+.film-track { position: relative; height: 24px; cursor: pointer; touch-action: none; border-radius: 6px; }
+.film-track:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.film-track > span { position: absolute; left: 0; top: 10px; height: 6px; border-radius: 3px; }
+.film-track .rail { right: 0; background: rgba(255, 255, 255, 0.18); }
+.film-track .farfill { background: color-mix(in srgb, var(--acc) 40%, rgba(255, 255, 255, 0.2)); }
+.film-track .played { background: var(--acc); }
+.film-track .notch { top: 4px; width: 3px; height: 18px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55); }
+.film-track .ribs { right: 0; top: 0; height: 24px; pointer-events: none; }
+.film-track .ribs i { position: absolute; top: 0; width: 10px; height: 11px; margin-left: -5px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 64%, 0 100%); }
+.film-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.film-keys { margin: 0; font-size: 0.82em; }
+.ck { color: inherit; opacity: 0.72; font-weight: 600; margin-left: 3px; }
+.pmarks { display: grid; gap: 8px; min-width: 0; }
+.pmarks .film-strip { flex-wrap: wrap; overflow: visible; }
+.qmarks { display: grid; gap: 8px; }
+.qmk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; font-size: 0.9em; }
+.qmk > span:first-child { overflow-wrap: anywhere; }
+.qmk b { font-family: var(--data); }
+.qmk-b { display: flex; gap: 4px; }
+.qmk-b .chip { padding: 5px 10px; }
+.mk-rename { display: grid; gap: 8px; margin-top: 6px; }
+.mk-input { font: inherit; color: var(--ink); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--edge-hi); border-radius: 10px; padding: 9px 12px; width: 100%; box-sizing: border-box; }
+.mk-input:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+.mk-rename .row { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 520px) { .mk { width: 118px; } .film { padding: 10px; } .film-bar { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .film-pic { animation: none; } }
 .upnext { position: absolute; right: 14px; bottom: 14px; z-index: 23; width: min(360px, calc(100% - 28px)); padding: 12px; display: grid; gap: 8px; }
 .upnext .un-top { display: grid; grid-template-columns: minmax(70px, 110px) 1fr; gap: 10px; align-items: center; }
 .upnext .un-still { aspect-ratio: 16 / 9; border-radius: 8px; background: linear-gradient(135deg, hsl(var(--ph, 210) 60% 45%), hsl(calc(var(--ph, 210) + 40) 70% 16%)); }
@@ -900,13 +948,13 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
 
 <main>
   <!-- F (PLAN 230): this line, then the working copy with the phone remote beside it, then the hero's words. -->
-  <div class="wrap af-line"><b>GlassTV</b><span>A TV guide and player for your IPTV provider, for Windows. This is it, working, with made-up channels and its phone remote beside it; or switch the frame to the real app.</span><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.0/GlassTV-Setup-0.62.0.exe">Download 0.62.0 · 141 MB</a></div>
+  <div class="wrap af-line"><b>GlassTV</b><span>A TV guide and player for your IPTV provider, for Windows. This is it, working, with made-up channels and its phone remote beside it; or switch the frame to the real app.</span><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.1/GlassTV-Setup-0.62.1.exe">Download 0.62.1 · 141 MB</a></div>
   <div class="wrap hero">
-    <span class="eyebrow">For Windows 10 and 11 · version 0.62.0 · free</span>
+    <span class="eyebrow">For Windows 10 and 11 · version 0.62.1 · free</span>
     <h1>Live TV that feels like <em>glass</em>.</h1>
     <p class="lead">GlassTV is a TV guide and player for your IPTV provider: a real programme guide, catch-up, recordings, films and series, sports, all on frosted glass over the picture. Play with it above. Everything in it is made up: the channels, the programmes and the teams.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.0/GlassTV-Setup-0.62.0.exe">Download for Windows</a>
+      <a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.1/GlassTV-Setup-0.62.1.exe">Download for Windows</a>
       <a class="btn" href="#start">How to install it</a>
       <span class="hint-line">Click into the screen above to use the keyboard: arrows, Enter, Esc, M, F, X.</span>
     </div>
@@ -1059,6 +1107,12 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
                 <span class="eyebrow">Picture · interlaced channels</span>
                 <div class="seg" id="deint"><button type="button" aria-pressed="true" data-deint="Automatic">Automatic</button><button type="button" aria-pressed="false" data-deint="Smooth motion">Smooth motion</button><button type="button" aria-pressed="false" data-deint="Sharp">Sharp</button><button type="button" aria-pressed="false" data-deint="Off">Off</button></div>
                 <p class="hint-line">Many sports channels are 1080i: Smooth motion plays them at 50 or 60 frames a second. In GlassTV it's under Audio and playback.</p>
+              </div>
+              <!-- 0.62.0: in GlassTV this is under Audio and playback too. -->
+              <div id="marksDemo">
+                <span class="eyebrow">Bookmarks while a film plays</span>
+                <div class="seg" id="marksSeg"><button type="button" aria-pressed="true" data-marks="strip">Stills over the controls</button><button type="button" aria-pressed="false" data-marks="bar">On the bar only</button></div>
+                <p class="hint-line" id="marksNote">Your bookmarks, and the furthest point you've watched to when you're behind it, show as stills over a film's bar, and the bar marks them too. In GlassTV it's under Audio and playback.</p>
               </div>
               <!-- 0.47.0: GlassTV follows Windows' own settings as they change; here each is a button to try on this copy. -->
               <div id="a11yDemo">
@@ -1219,11 +1273,11 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
               <!-- 0.46.0: GlassTV asks GitHub once a day whether a newer version is out. -->
               <div id="updDemo">
                 <span class="eyebrow">Updates</span>
-                <p class="hint-line" id="updState">GlassTV 0.62.0 is the newest · checked today. Once a day GlassTV asks GitHub; when a newer version is out it says so once, never over what you're watching.</p>
+                <p class="hint-line" id="updState">GlassTV 0.62.1 is the newest · checked today. Once a day GlassTV asks GitHub; when a newer version is out it says so once, never over what you're watching.</p>
                 <div class="row"><button class="chip" type="button" id="updCheck">Check now</button><button class="chip" type="button" id="updSample">What a new version looks like</button></div>
                 <div class="updcard" id="updCard" hidden>
                   <span class="eyebrow">An example · a newer version is out</span>
-                  <b>GlassTV 0.62.1</b>
+                  <b>GlassTV 0.62.2</b>
                   <span class="hint-line" style="margin:0">What's new: the notes from its release, here before you download it.</span>
                   <div class="row"><button class="chip acc" type="button" data-say="In GlassTV: the installer downloads, then GlassTV closes and updates, keeping everything">Download</button><button class="chip" type="button" data-say="Skipped · GlassTV says nothing more until the version after it">Skip this version</button></div>
                 </div>
@@ -1267,6 +1321,8 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
       <div class="drawer" id="drawer" aria-label="Quick settings">
         <button class="x" type="button" data-close="drawer" aria-label="Close quick settings">✕</button>
         <h4>Quick settings</h4>
+        <!-- 0.62.0: while a film plays, its bookmarks first, as GlassTV's Quick settings has them. -->
+        <div class="qmarks" id="qMarks" hidden><span class="eyebrow">Bookmarks · this film</span><div class="qmarks" id="qMarkList"></div><button class="chip" type="button" id="qMarkAdd">Bookmark this moment <small class="ck">K</small></button></div>
         <span class="eyebrow">Interface size</span>
         <div class="seg" id="sizes2"></div>
         <span class="eyebrow">Sound</span>
@@ -1411,7 +1467,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
         <p class="lead">You need Windows 10 (version 2004 or later) or Windows 11, 64-bit, and an IPTV subscription that gives you an Xtream Codes login. GlassTV comes with no channels.</p>
       </div>
       <ol class="steps">
-        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.0/GlassTV-Setup-0.62.0.exe"><b>GlassTV-Setup-0.62.0.exe</b></a> (about 141 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.0/GlassTV-Setup-0.62.0.exe">Download GlassTV 0.62.0</a></div></li>
+        <li><div><h3>Download the installer</h3><p><a href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.1/GlassTV-Setup-0.62.1.exe"><b>GlassTV-Setup-0.62.1.exe</b></a> (about 141 MB), from GlassTV's page on GitHub, which keeps <a href="https://github.com/GlassTV/glasstv.github.io/releases" target="_blank" rel="noopener noreferrer">every version</a>. It's one file with everything inside: nothing else to install first, no administrator rights, and it's free.</p><p class="note">Your browser may say the file isn't commonly downloaded. Choose <b>Keep</b>; Edge may ask once more under <b>Show more</b>, then <b>Keep anyway</b>.</p><a class="btn primary" href="https://github.com/GlassTV/glasstv.github.io/releases/download/v0.62.1/GlassTV-Setup-0.62.1.exe">Download GlassTV 0.62.1</a></div></li>
         <li><div><h3>Get past Windows SmartScreen</h3><p>The installer isn't signed with a paid certificate, so Windows warns about it the first time. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy from GlassTV's GitHub page or someone you trust.</p>
           <div class="smartscreen" aria-label="What the Windows warning looks like">
             <div class="ss-top"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span>More info</span></div>
@@ -1481,7 +1537,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
 </main>
 
 <footer class="wrap">
-  <span>GlassTV 0.62.0 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
+  <span>GlassTV 0.62.1 for Windows. This guide's channels, programmes, films and teams are made up; nothing here connects to anything.</span>
   <span>GlassTV uses <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB (<a href="https://www.themoviedb.org/api-terms-of-use" target="_blank" rel="noopener noreferrer">API terms</a>, <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noopener noreferrer">logos and attribution</a>). Sports schedules and scores come from ESPN's public feeds; GlassTV isn't affiliated with ESPN. Playback by <a href="https://www.videolan.org/vlc/libvlc.html" target="_blank" rel="noopener noreferrer">VLC's LibVLC</a>, under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener noreferrer">LGPL 2.1</a> or later.</span>
   <span>GlassTV uses <a href="https://trakt.tv/" target="_blank" rel="noopener noreferrer">Trakt</a> but is not endorsed or certified by Trakt. <a href="https://glasstv.github.io/privacy.html" target="_blank" rel="noopener noreferrer">Privacy: what GlassTV keeps and sends</a>. <a href="https://glasstv.github.io/ethics.html" target="_blank" rel="noopener noreferrer">Ethics: why it's free, and not for piracy</a>.</span>
 </footer>
@@ -2401,11 +2457,25 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
       // Mark watched (a show's since 2026-12-13): a film's toggles; a show's says how many and marks the whole show here.
       const seenKey = `${kind}:${detail}`, seen = (S.seen ||= {})[seenKey];
       const seenBtn = seen ? '✓ Watched' : kind === 'shows' && t[3] ? 'Mark watched <small>4 of 30</small>' : 'Mark watched';
-      box.innerHTML = `<button class="chip" type="button" data-back>‹ Back</button><div class="details"><div class="poster" style="--ph:${detail * 40 + 200}">${esc(t[0])}</div><div style="display:grid;gap:10px;min-width:0"><h3>${esc(t[0])}</h3><span class="eyebrow">${t[1]} · TMDB ★ ${t[2]}${S.mdb ? ` · ${scoreLine(kind, detail)}` : S.omdb ? ` · IMDb ${(t[2] - 0.3).toFixed(1)} · Rotten Tomatoes critics ${Math.min(99, Math.round(t[2] * 11))}% · Metacritic ${Math.round(t[2] * 9)}` : ''}${kind === 'shows' ? ' · 3 seasons' : ' · 1 h 52 min'}</span><p style="color:var(--ink2)">A made-up ${kind === 'movies' ? 'film' : 'series'} for this guide. In GlassTV this page shows the plot, cast with photos, ${kind === 'shows' ? 'seasons and episodes, the creator, producers, network and studios' : 'the director, producers and studios'} (choose one for everything of theirs you can watch), and where you stopped.</p><div class="now-actions" style="justify-content:flex-start"><button class="chip acc" type="button" data-play>${t[3] ? 'Resume' : 'Play'}</button><button class="chip" type="button" data-queue title="Add to queue (U · Shift+U plays it next)">${qBtn}</button><button class="chip" type="button" data-seen>${seenBtn}</button><button class="chip" type="button" data-dl>Download</button><button class="chip" type="button" data-fav>☆ Favourite</button></div>${videoRow(kind, detail)}</div></div>`;
+      // A film's marks (0.62.0): where you stopped, the furthest point when it's 2 minutes or more past that (even if
+      // you stopped in the first minute, which starts again from the beginning), and your bookmarks as stills.
+      const fm = kind === 'movies' ? filmOf(detail) : null, resumeAt = fm && fm.pos >= 60 ? fm.pos : 0;
+      const fromFar = !!fm && fm.far - resumeAt >= 120;
+      const playBtns = !fm ? `<button class="chip acc" type="button" data-play>${t[3] ? 'Resume' : 'Play'}</button>`
+        : (resumeAt ? `<button class="chip acc" type="button" data-play>Resume <small class="ck">${hms(resumeAt)}</small></button><button class="chip" type="button" data-start>↺ Play from start</button>` : '<button class="chip acc" type="button" data-play>Play</button>')
+          + (fromFar ? `<button class="chip" type="button" data-fromfar>→| From the furthest point <small class="ck">${hms(fm.far)}</small></button>` : '');
+      const where = !fm ? '' : resumeAt && fromFar ? `Stopped at ${hms(resumeAt)} · furthest point ${hms(fm.far)}`
+        : resumeAt ? `Stopped at ${hms(resumeAt)} · ${Math.round((FILM_LEN - resumeAt) / 60)} min left` : fromFar ? `Furthest point ${hms(fm.far)}` : '';
+      const marksRow = fm && fm.marks.length ? `<div class="pmarks" data-film="${detail}"><span class="eyebrow">Your bookmarks</span><div class="film-strip" role="group" aria-label="Your bookmarks">${fm.marks.map((b, k) => markCard(detail, b, k)).join('')}</div><span class="hint-line" style="margin:0">Click one to play from there · X, a right-click or a long press for its options</span></div>` : '';
+      box.innerHTML = `<button class="chip" type="button" data-back>‹ Back</button><div class="details"><div class="poster" style="--ph:${detail * 40 + 200}">${esc(t[0])}</div><div style="display:grid;gap:10px;min-width:0"><h3>${esc(t[0])}</h3><span class="eyebrow">${t[1]} · TMDB ★ ${t[2]}${S.mdb ? ` · ${scoreLine(kind, detail)}` : S.omdb ? ` · IMDb ${(t[2] - 0.3).toFixed(1)} · Rotten Tomatoes critics ${Math.min(99, Math.round(t[2] * 11))}% · Metacritic ${Math.round(t[2] * 9)}` : ''}${kind === 'shows' ? ' · 3 seasons' : ' · 1 h 52 min'}</span><p style="color:var(--ink2)">A made-up ${kind === 'movies' ? 'film' : 'series'} for this guide. In GlassTV this page shows the plot, cast with photos, ${kind === 'shows' ? 'seasons and episodes, the creator, producers, network and studios' : 'the director, producers and studios'} (choose one for everything of theirs you can watch), and where you stopped.</p>${where ? `<span class="hint-line" style="margin:0;font-family:var(--data)">${where.split(' · ').map(w => w.replace(/ /g, '&nbsp;')).join(' · ')}</span>` : ''}<div class="now-actions" style="justify-content:flex-start">${playBtns}<button class="chip" type="button" data-queue title="Add to queue (U · Shift+U plays it next)">${qBtn}</button><button class="chip" type="button" data-seen>${seenBtn}</button><button class="chip" type="button" data-dl>Download</button><button class="chip" type="button" data-fav>☆ Favourite</button></div>${marksRow}${videoRow(kind, detail)}</div></div>`;
       wireVideoRow(box, kind, detail);
       $('[data-back]', box).onclick = () => renderShelf(kind, chip);
       $('[data-queue]', box).onclick = ev => { ev.stopPropagation(); const at = qAt(kind, detail); if (at >= 0) queueMenu(at, ev); else queueAdd(kind, detail, false); };
-      $('[data-play]', box).onclick = () => toast(`Playing “${t[0]}”${t[3] ? ' from where you stopped' : ''}`);
+      if (fm) { // a film plays here (0.62.0), from where you stopped, the start or the furthest point
+        $('[data-play]', box).onclick = () => filmPlay(detail, resumeAt);
+        $('[data-start]', box)?.addEventListener('click', () => filmPlay(detail, 0, `“${t[0]}” from the start`));
+        $('[data-fromfar]', box)?.addEventListener('click', () => filmPlay(detail, fm.far, `From the furthest point, ${hms(fm.far)}`));
+      } else $('[data-play]', box).onclick = () => toast(`Playing “${t[0]}”${t[3] ? ' from where you stopped' : ''}`);
       $('[data-dl]', box).onclick = () => toast('Downloading to watch offline');
       $('[data-seen]', box).onclick = () => {
         S.seen[seenKey] = !seen;
@@ -2569,6 +2639,398 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     else return;
     e.preventDefault(); e.stopPropagation();
   }, true);
+
+  // ---------- markers (0.62.0, PLAN 231): the furthest point and bookmarks ----------
+  // A film plays here now, in a layer of its own like a trailer's: its picture, GlassTV's film bar, and your bookmarks
+  // as stills over it, with the furthest point you've watched to first on the strip when you're behind it. Playing on
+  // moves the furthest point; where a jump ahead lands counts once you've played on 2 minutes from there, so a look
+  // ahead doesn't (GlassTV's FurthestTracker). K marks the moment 3 s back; Q and E (LB and RB) step through the
+  // bookmarks and the furthest point together; Backspace (R3) goes on to it. Every film here is 1 h 52 min, as its page
+  // says, and its clock runs at its real speed. ↺ Reset the demo puts every film back as it began.
+  const FILM_LEN = 6720;
+  const hms = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  // The Long Way North: stopped at 50:24 after watching on to 1:12:40 once, with three bookmarks (the first named by the
+  // subtitle line on screen, the second by a name of its own, the third by its time). Low Orbit: stopped at 1:29:36.
+  const FILM_SEED = () => ({
+    0: { pos: 3024, far: 4360, marks: [{ at: 728, name: 'We go at first light, whatever the sea says' }, { at: 2325, name: 'The crossing' }, { at: 3931, name: '' }] },
+    3: { pos: 5376, far: 5376, marks: [] }
+  });
+  const FILM_T3 = TITLES.movies.map(t => t[3]);
+  let FILMS = FILM_SEED(), film = null, filmT = 0, filmDrag = false, markPressT = 0;
+  const filmOf = i => FILMS[i] ||= { pos: 0, far: 0, marks: [] };
+  const filmBehind = f => f.far - f.pos >= 60; // the Furthest point button and the strip's card: a minute or more behind
+  const markHue = (i, at) => Math.round(i * 40 + 200 + at / FILM_LEN * 150) % 360;
+  const filmPct = s => `${(Math.max(0, Math.min(FILM_LEN, s)) / FILM_LEN * 100).toFixed(3)}%`;
+  const filmFocus = () => $('#film [data-f="pause"]')?.focus({ preventScroll: true });
+  function markCard(i, b, k) {
+    const name = b.name || 'Bookmark';
+    return `<button class="mk" type="button" data-mk="${k}" aria-label="${esc(`${name}, ${hms(b.at)}. X, a right-click or a long press for its options`)}"><span class="still" style="--mh:${markHue(i, b.at)}"></span><b>${hms(b.at)}</b><span>${esc(name)}</span></button>`;
+  }
+  const farCard = (i, f) => `<button class="mk far" type="button" data-mk="far" aria-label="Furthest point, ${hms(f.far)}: on to it"><span class="still" style="--mh:${markHue(i, f.far)}"><i>→|</i></span><b>${hms(f.far)}</b><span>Furthest point</span></button>`;
+
+  function filmPlay(i, at, note) {
+    trailerClose(true); closeMenu(); quick(false);
+    if (film) filmEnd();
+    if (S.watching) watch(false);
+    if (S.mini) { S.mini = false; app.classList.remove('mini'); }
+    const f = filmOf(i);
+    if (f.done && at < 60) f.far = 0; // watched to the end and started again: a new viewing, with its own furthest point
+    f.done = false;
+    f.pos = Math.max(0, Math.min(FILM_LEN - 2, at));
+    film = { i, playing: true, landing: -1, last: -1 };
+    const el = document.createElement('div');
+    el.className = 'film'; el.id = 'film'; el.dataset.film = i;
+    el.setAttribute('role', 'region'); el.setAttribute('aria-label', `${TITLES.movies[i][0]}, playing`);
+    el.style.setProperty('--ph', i * 40 + 200);
+    app.appendChild(el); app.classList.add('filming');
+    filmDraw(true); qMarksDraw();
+    clearInterval(filmT); filmT = setInterval(filmTick, 1000);
+    const r = app.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) app.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    filmFocus();
+    if (note) toast(note);
+  }
+  // Ends the film where it is (Show me, the tours and Reset end one quietly). Stopped in the first minute, it starts from
+  // the beginning next time; the furthest point stays.
+  function filmEnd() {
+    if (!film) return;
+    clearInterval(filmT);
+    const i = film.i, f = filmOf(i);
+    if (f.pos < 60) f.pos = 0;
+    TITLES.movies[i][3] = f.pos ? Math.min(0.99, f.pos / FILM_LEN) : 0;
+    film = null; filmDrag = false;
+    $('#film')?.remove(); app.classList.remove('filming');
+    $('#qMarks').hidden = true;
+  }
+  // Esc, B, the phone's Back, a click on the picture: back to the film's page, its place kept for Resume.
+  function filmLeave() {
+    if (!film) return;
+    const i = film.i;
+    filmEnd(); closeMenu();
+    showSec('movies');
+    renderShelf('movies', S.shelfChip.movies || 'Continue watching', i);
+    $('#movieShelf [data-play]')?.focus({ preventScroll: true });
+  }
+  function filmFinish() {
+    const i = film.i, f = filmOf(i);
+    f.done = true; f.pos = 0;
+    (S.seen ||= {})[`movies:${i}`] = true;
+    filmLeave();
+    toast(`“${TITLES.movies[i][0]}” finished, so it's marked watched`);
+  }
+  function filmReset() {
+    filmEnd();
+    FILMS = FILM_SEED();
+    TITLES.movies.forEach((t, k) => { t[3] = FILM_T3[k]; });
+    S.markStrip = true; marksSegDraw();
+  }
+  // Each second it plays: on a second, and the furthest point with it. A jump ahead past the furthest point (a seek, a
+  // bookmark, a drag) is noticed here, as GlassTV notices it, and waits its 2 minutes played on before it counts.
+  function filmTick() {
+    if (!film || !film.playing || filmDrag) return;
+    const f = filmOf(film.i);
+    f.pos += 1;
+    if (f.pos >= FILM_LEN - 1) { filmFinish(); return; }
+    const jumped = film.last < 0 ? f.pos > f.far + 15 : f.pos > film.last + 17;
+    film.last = f.pos;
+    // Landing on the furthest point itself (Backspace, its card) isn't a look ahead: playing on from there moves it.
+    if (jumped && f.pos > f.far + 15) film.landing = f.pos;
+    else if (film.landing >= 0 && (f.pos < film.landing || f.pos <= f.far || f.pos - film.landing >= 120)) film.landing = -1;
+    if (film.landing < 0 && f.pos > f.far) f.far = f.pos;
+    filmDraw();
+  }
+  function filmSeek(to, note) {
+    if (!film) return;
+    filmOf(film.i).pos = Math.max(0, Math.min(FILM_LEN - 2, Math.round(to)));
+    filmDraw();
+    if (note) toast(note);
+  }
+  function filmPause() { if (!film) return; film.playing = !film.playing; filmDraw(); }
+  function filmMark() {
+    if (!film) { toast('Bookmarks are for films, episodes and recordings: play one first'); return; }
+    const f = filmOf(film.i), at = Math.max(0, f.pos - 3); // the moment 3 s back: you press just after it starts
+    const near = f.marks.find(b => Math.abs(b.at - at) < 5);
+    if (near) { toast(`There's a bookmark at ${hms(near.at)} already`); return; }
+    f.marks.push({ at, name: '' }); f.marks.sort((a, b) => a.at - b.at);
+    toast(`Bookmarked ${hms(at)} · Q and E (LB and RB) step through them`);
+    filmDraw(); qMarksDraw();
+  }
+  function filmGoFar() {
+    if (!film) return;
+    const f = filmOf(film.i);
+    if (!filmBehind(f)) { toast('You\'re at the furthest you\'ve watched'); return; }
+    filmSeek(f.far, `Furthest point, ${hms(f.far)}`);
+  }
+  // Q and E (LB and RB): the bookmarks and the furthest point together; back from just past one goes to the one before.
+  function filmStep(dir) {
+    if (!film) return;
+    const f = filmOf(film.i), marks = [...new Set(f.marks.map(b => b.at).concat(f.far > 0 ? [f.far] : []))].sort((a, b) => a - b);
+    if (!marks.length) { toast('No chapters or bookmarks in this film yet: K or Quick settings\' Bookmark marks the moment'); return; }
+    const to = dir > 0 ? marks.find(m => m > f.pos + 1) : marks.filter(m => m < f.pos - 5).pop();
+    if (to === undefined) { toast(dir > 0 ? 'No chapter or bookmark after this' : 'No chapter or bookmark before this'); return; }
+    const b = f.marks.find(x => x.at === to);
+    filmSeek(to, b ? `Bookmark ${hms(to)}${b.name ? `: ${b.name}` : ''}` : `Furthest point, ${hms(to)}`);
+  }
+  // I (Y on a controller): the film's programme info, with From the beginning, Furthest point and Bookmark this moment.
+  function filmInfo(e) {
+    if (!film) return;
+    const i = film.i, f = filmOf(i), t = TITLES.movies[i], keep = fn => () => { fn(); filmFocus(); };
+    const rows = [[`${t[1]} · TMDB ★ ${t[2]} · 1 h 52 min`, `${hms(f.pos)} of ${hms(FILM_LEN)} · ${Math.round((FILM_LEN - f.pos) / 60)} min left`, null],
+      ['From the beginning', '0:00 · the furthest point stays where it is', keep(() => filmSeek(0, 'From the beginning'))]];
+    if (filmBehind(f)) rows.push(['Furthest point', `On to ${hms(f.far)}, the furthest you've watched to (R3 or Backspace)`, keep(filmGoFar)]);
+    rows.push(['Bookmark this moment', 'Or K at any time; LB and RB (Q and E) step through your bookmarks', keep(filmMark)]);
+    if (f.marks.length) rows.push(['Your bookmarks', `${f.marks.length} in this film: go to one, or change it`, () => marksList(i)]);
+    rows.push(['Back to its page', 'Where you are is kept, for Resume', filmLeave]);
+    menu(e && e.clientX ? e : null, t[0], 'Programme info', rows);
+  }
+  function marksList(i) {
+    const f = filmOf(i);
+    menu(null, 'Your bookmarks', `In ${TITLES.movies[i][0]} · choose one for its options`, f.marks.map((b, k) => [`${hms(b.at)} · ${b.name || 'Bookmark'}`, 'Play from here, move it, rename or remove it', () => markOptions(i, k)]));
+  }
+  // Where a bookmark's menus open without a click to place them (X, after a move, Rename): beside its card, so on a
+  // phone, where the copy is a long page, they open where you're looking.
+  function markAnchor(i, k) {
+    const root = film?.i === i ? $('#film') : $(`#movieShelf .pmarks[data-film="${i}"]`), c = root && $(`.mk[data-mk="${k}"]`, root);
+    if (!c) return null;
+    const r = c.getBoundingClientRect();
+    return { clientX: r.left + 12, clientY: r.top + 12 };
+  }
+  // A bookmark's options (X on it, a right-click, a long press): as GlassTV's, with each move saying where it goes.
+  function markOptions(i, k, e, row = 0) {
+    const f = filmOf(i), b = f.marks[k], t = TITLES.movies[i][0];
+    if (!b) return;
+    const at = hms(b.at);
+    quick(false);
+    menu(e && e.clientX ? e : markAnchor(i, k), b.name || `Bookmark at ${at}`, `${at} in ${t}`, [
+      ['Play from here', at, () => { if (film?.i === i) { filmSeek(b.at, `Bookmark ${at}`); filmFocus(); } else filmPlay(i, b.at, `From your bookmark at ${at}`); }],
+      ['5 s earlier', `Move it to ${hms(Math.max(0, b.at - 5))}`, () => markNudge(i, b, -5, 1)],
+      ['5 s later', `Move it to ${hms(Math.min(FILM_LEN - 2, b.at + 5))}`, () => markNudge(i, b, 5, 2)],
+      ['Rename', b.name ? `Now ‘${b.name}’` : 'No name yet, so it shows its time', () => markRename(i, b)],
+      ['Remove', 'The bookmark and its still', () => { f.marks.splice(f.marks.indexOf(b), 1); toast(`Bookmark at ${at} removed`); marksChanged(i); }]
+    ]);
+    if (row) $$('.menu [data-i]', app)[row]?.focus();
+  }
+  function markNudge(i, b, by, row) {
+    const f = filmOf(i);
+    b.at = Math.max(0, Math.min(FILM_LEN - 2, b.at + by));
+    f.marks.sort((x, y) => x.at - y.at);
+    marksChanged(i, true);
+    markOptions(i, f.marks.indexOf(b), null, row); // open again on the same row, for another 5 s
+  }
+  // Rename, in the menu itself (this page can't use the browser's own box): Enter saves, Esc leaves it as it was.
+  function markRename(i, b) {
+    menu(markAnchor(i, filmOf(i).marks.indexOf(b)), 'Rename the bookmark', `${hms(b.at)} in ${TITLES.movies[i][0]}`, []);
+    const m = $('.menu', app), box = document.createElement('div');
+    box.className = 'mk-rename';
+    box.innerHTML = '<label class="hint-line" for="mkName">A name for it</label><input class="mk-input" id="mkName" type="text" maxlength="80" autocomplete="off"><span class="hint-line" style="margin:0">Leave it empty and it shows its time</span><div class="row"><button class="chip acc" type="button" data-r="save">Save</button><button class="chip" type="button" data-r="cancel">Cancel</button></div>';
+    m.appendChild(box);
+    m.style.top = Math.max(12, Math.min(parseFloat(m.style.top) || 12, app.clientHeight - m.offsetHeight - 12)) + 'px';
+    const inp = $('#mkName', m);
+    inp.value = b.name; inp.focus(); inp.select();
+    const done = () => { closeMenu(); marksChanged(i); };
+    const save = () => {
+      b.name = inp.value.replace(/\s+/g, ' ').trim().slice(0, 80);
+      toast(b.name ? `Renamed: ${b.name}` : 'Its name taken away: it shows its time');
+      done();
+    };
+    $('[data-r="save"]', m).onclick = save;
+    $('[data-r="cancel"]', m).onclick = done;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(); } });
+  }
+  // A bookmark changed: the film's bar and Quick settings while it plays, or its page.
+  function marksChanged(i, quiet) {
+    if (film?.i === i) { filmDraw(); qMarksDraw(); if (!quiet) filmFocus(); return; }
+    if (S.sec === 'movies' && S.shelfDetail.movies === i) {
+      renderShelf('movies', S.shelfChip.movies || 'Continue watching', i);
+      if (!quiet) ($('#movieShelf .pmarks .mk') || $('#movieShelf [data-play]'))?.focus({ preventScroll: true });
+    }
+  }
+  function filmDraw(full) {
+    const el = $('#film');
+    if (!el || !film) return;
+    const i = film.i, f = filmOf(i), t = TITLES.movies[i];
+    if (full) el.innerHTML = '<div class="film-pic" data-f="pic" title="Click: back to its page"></div>'
+      + '<div class="film-top"><span class="pills"><span class="pill">1080p</span><span class="pill">AAC · 2.0</span></span></div>'
+      + '<div class="film-mid" aria-hidden="true"></div>'
+      + '<div class="film-bar glass"><div class="film-strip" role="group" aria-label="Your bookmarks"></div>'
+      + `<div class="film-meta"><b>${esc(t[0])}</b><span data-fstat></span></div>`
+      + `<div class="film-track" data-f="seek" role="slider" tabindex="0" aria-label="Where you are in the film" aria-valuemin="0" aria-valuemax="${FILM_LEN}"><span class="rail"></span><span class="farfill"></span><span class="played"></span><span class="notch"></span><span class="ribs"></span></div>`
+      + '<div class="film-btns"><button class="chip" type="button" data-f="back">−10 s</button><button class="chip acc" type="button" data-f="pause"></button><button class="chip" type="button" data-f="fwd">+30 s</button>'
+      + '<button class="chip" type="button" data-f="mark">Bookmark <small class="ck">K</small></button><button class="chip" type="button" data-f="far"></button>'
+      + '<button class="chip" type="button" data-f="info">Info <small class="ck">I</small></button><button class="chip" type="button" data-f="close">Back to its page <small class="ck">Esc</small></button></div>'
+      // Each key's words kept together, so a narrow bar never breaks "Q E" apart.
+      + `<span class="hint-line film-keys">${['Space pause', '← → back 10 s, on 30 s', 'K bookmark', 'Q E (LB RB) step through them', 'Backspace (R3) the furthest point', 'I info', 'M quick settings', 'Esc back'].map(h => h.replace(/ /g, ' ')).join(' · ')}</span></div>`;
+    const behind = filmBehind(f), tr = $('.film-track', el);
+    el.classList.toggle('paused', !film.playing);
+    $('[data-fstat]', el).textContent = `${hms(f.pos)} / ${hms(FILM_LEN)} · ${film.playing ? 'Playing' : 'Paused'}`
+      + (film.landing >= 0 ? ` · furthest point ${hms(f.far)}, moving here after ${hms(120 - (f.pos - film.landing))} more` : f.far - f.pos >= 5 ? ` · furthest point ${hms(f.far)}` : '');
+    tr.setAttribute('aria-valuenow', f.pos);
+    tr.setAttribute('aria-valuetext', `${hms(f.pos)} of ${hms(FILM_LEN)}`);
+    $('.played', tr).style.width = filmPct(f.pos);
+    $('.farfill', tr).style.width = filmPct(Math.max(f.pos, f.far));
+    const notch = $('.notch', tr);
+    notch.hidden = f.far <= 0; notch.style.left = filmPct(f.far); notch.title = `Furthest point ${hms(f.far)}`;
+    const rk = f.marks.map(b => b.at).join(',');
+    if (tr.dataset.rk !== rk) { tr.dataset.rk = rk; $('.ribs', tr).innerHTML = f.marks.map(b => `<i style="left:${filmPct(b.at)}"></i>`).join(''); }
+    $('[data-f="pause"]', el).textContent = film.playing ? '❚❚ Pause' : '▶ Play';
+    const fb = $('[data-f="far"]', el);
+    fb.hidden = !behind; fb.innerHTML = `→| Furthest point <small class="ck">${hms(f.far)}</small>`;
+    $('.film-mid', el).textContent = film.playing ? '' : '❚❚ Paused';
+    // The strip, drawn again only when what it shows changes, so a card keeps the focus.
+    const on = S.markStrip !== false, strip = $('.film-strip', el);
+    const sk = on ? `${behind ? f.far : '-'}|${f.marks.map(b => `${b.at}:${b.name}`).join('|')}` : 'off';
+    if (strip.dataset.sk !== sk) {
+      const had = document.activeElement?.closest?.('#film .mk')?.dataset.mk;
+      strip.dataset.sk = sk;
+      strip.innerHTML = on ? (behind ? farCard(i, f) : '') + f.marks.map((b, k) => markCard(i, b, k)).join('') : '';
+      strip.hidden = !strip.innerHTML;
+      if (had !== undefined) ($(`.mk[data-mk="${had}"]`, strip) || $('[data-f="pause"]', el)).focus({ preventScroll: true });
+    }
+  }
+  // Quick settings while a film plays: its bookmarks, each with Go to and Options, and Bookmark this moment.
+  function qMarksDraw() {
+    const box = $('#qMarks');
+    box.hidden = !film;
+    if (!film) return;
+    const i = film.i, marks = filmOf(i).marks, key = `${i}/${marks.map(b => `${b.at}:${b.name}`).join('|')}`;
+    if (box.dataset.k === key) return;
+    box.dataset.k = key;
+    $('#qMarkList').innerHTML = marks.length ? marks.map((b, k) => `<div class="qmk"><span><b>${hms(b.at)}</b> ${esc(b.name || 'Bookmark')}</span><span class="qmk-b"><button class="chip" type="button" data-qmk="go" data-k="${k}">Go to</button><button class="chip" type="button" data-qmk="opt" data-k="${k}">Options</button></span></div>`).join('')
+      : '<p class="hint-line" style="margin:0">None in this film yet.</p>';
+  }
+  $('#qMarkAdd').onclick = filmMark;
+  $('#qMarkList').addEventListener('click', e => {
+    const b = e.target.closest('[data-qmk]');
+    if (!b || !film) return;
+    const i = film.i, m = filmOf(i).marks[+b.dataset.k];
+    if (!m) return;
+    e.stopPropagation(); // the options' menu stays open
+    if (b.dataset.qmk === 'go') { quick(false); filmSeek(m.at, `Bookmark ${hms(m.at)}`); filmFocus(); }
+    else markOptions(i, +b.dataset.k, e);
+  });
+  // Settings → Display here (Audio and playback in GlassTV): Bookmarks while a film plays.
+  const MARKS_NOTE = {
+    strip: 'Your bookmarks, and the furthest point you\'ve watched to when you\'re behind it, show as stills over a film\'s bar, and the bar marks them too. In GlassTV it\'s under Audio and playback.',
+    bar: 'The bar marks your bookmarks and the furthest point you\'ve watched to; a film\'s page still shows them as stills. In GlassTV it\'s under Audio and playback.'
+  };
+  function marksSegDraw() {
+    const v = S.markStrip === false ? 'bar' : 'strip';
+    $$('[data-marks]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.marks === v)));
+    $('#marksNote').textContent = MARKS_NOTE[v];
+  }
+  $$('[data-marks]').forEach(b => b.onclick = () => {
+    S.markStrip = b.dataset.marks === 'strip';
+    marksSegDraw();
+    toast(`Bookmarks while a film plays: ${S.markStrip ? 'stills over the controls' : 'on the bar only'}`);
+    filmDraw();
+  });
+  // The film's buttons and picture, and a bookmark's card (the strip, the page): a click goes there.
+  app.addEventListener('click', e => {
+    if (film && e.target.closest('.menu .x')) { setTimeout(filmFocus, 0); return; }
+    const b = e.target.closest('#film [data-f]');
+    if (b && film) {
+      const a = b.dataset.f;
+      if (a === 'pic') {
+        if ($('.menu', app)) return; // a click off a menu closes it, and the film plays on
+        if ($('#drawer').classList.contains('open')) { quick(false); filmFocus(); return; }
+        filmLeave();
+      } else if (a === 'pause') filmPause();
+      else if (a === 'back' || a === 'fwd') filmSeek(filmOf(film.i).pos + (a === 'back' ? -10 : 30));
+      else if (a === 'mark') filmMark();
+      else if (a === 'far') { filmGoFar(); filmFocus(); } // the button goes once you're there: Pause has the keys
+      else if (a === 'info') { e.stopPropagation(); filmInfo(e); }
+      else if (a === 'close') filmLeave();
+      return;
+    }
+    const c = e.target.closest('.mk[data-mk]');
+    if (!c) return;
+    if (c.dataset.long) { delete c.dataset.long; e.stopPropagation(); return; } // the long press opened its options
+    const i = +c.closest('[data-film]').dataset.film;
+    if (c.dataset.mk === 'far') { filmGoFar(); filmFocus(); return; }
+    const m = filmOf(i).marks[+c.dataset.mk];
+    if (!m) return;
+    if (film?.i === i) filmSeek(m.at, `Bookmark ${hms(m.at)}${m.name ? `: ${m.name}` : ''}`);
+    else filmPlay(i, m.at, `From your bookmark at ${hms(m.at)}`);
+  });
+  // The bar takes a click or a drag: the film goes where you let go.
+  app.addEventListener('pointerdown', e => {
+    const tr = e.target.closest('#film .film-track');
+    if (!tr || !film || e.button > 0) return;
+    e.preventDefault();
+    filmDrag = true;
+    try { tr.setPointerCapture(e.pointerId); } catch { /* the click alone */ }
+    const go = ev => { const r = tr.getBoundingClientRect(); filmSeek((ev.clientX - r.left) / r.width * FILM_LEN); };
+    const up = () => { filmDrag = false; tr.removeEventListener('pointermove', go); tr.removeEventListener('pointerup', up); tr.removeEventListener('pointercancel', up); tr.focus({ preventScroll: true }); };
+    go(e);
+    tr.addEventListener('pointermove', go); tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up);
+  });
+  // A long press on a bookmark (touch), or a right-click, opens its options.
+  app.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.mk[data-mk]:not(.far)');
+    if (!c) return;
+    delete c.dataset.long;
+    if (e.pointerType === 'mouse') return;
+    clearTimeout(markPressT);
+    markPressT = setTimeout(() => { c.dataset.long = '1'; markOptions(+c.closest('[data-film]').dataset.film, +c.dataset.mk, e); }, 550);
+  });
+  ['pointerup', 'pointercancel'].forEach(t => app.addEventListener(t, () => clearTimeout(markPressT)));
+  app.addEventListener('contextmenu', e => {
+    const c = e.target.closest('.mk[data-mk]:not(.far)');
+    if (!c) return;
+    e.preventDefault(); clearTimeout(markPressT);
+    markOptions(+c.closest('[data-film]').dataset.film, +c.dataset.mk, e);
+  });
+  // While a film plays it has the keys, as GlassTV's film bar has them (a menu or Quick settings over it keeps its own,
+  // and Esc goes back to the film). X on a bookmark opens its options, playing or on the film's page.
+  app.addEventListener('keydown', e => {
+    const k = e.key, card = e.target.closest?.('.mk[data-mk]:not(.far)');
+    if ((k === 'x' || k === 'X') && card && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      markOptions(+card.closest('[data-film]').dataset.film, +card.dataset.mk);
+      e.preventDefault(); e.stopPropagation(); return;
+    }
+    if (!film || trl || e.target.matches('input, textarea, select') || e.target.closest('.tour-card')) return;
+    const menuUp = $('.menu', app), drawerUp = $('#drawer').classList.contains('open');
+    if (menuUp || drawerUp) {
+      if (k === 'Escape') { if (menuUp) closeMenu(); else quick(false); filmFocus(); e.preventDefault(); e.stopPropagation(); }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || k === 'Tab') return;
+    const f = filmOf(film.i), lk = k.length === 1 ? k.toLowerCase() : k;
+    if (k === 'Escape') filmLeave();
+    else if (k === ' ') filmPause();
+    else if (k === 'Enter') { if (e.target.closest('button')) return; filmPause(); } // on a button, Enter presses it
+    else if (k === 'ArrowLeft' || k === '[') filmSeek(f.pos - 10);
+    else if (k === 'ArrowRight' || k === ']') filmSeek(f.pos + 30);
+    else if (lk === 'k') filmMark();
+    else if (lk === 'q' || lk === 'e') filmStep(lk === 'e' ? 1 : -1);
+    else if (k === 'Backspace') filmGoFar();
+    else if (lk === 'i') filmInfo();
+    else if (lk === 'x') toast('X is audio and subtitles while a film plays in GlassTV; on a bookmark here, its options');
+    else if (k === 'M' && e.shiftKey) toast('In GlassTV, Shift+M mutes the film, with subtitles on where it has them');
+    else if (lk === 'm') return; // Quick settings, with this film's bookmarks
+    else if (k === 'F1') { filmEnd(); return; } // Help: the film stops, as Settings opens
+    else if (!(k.length === 1 || k === 'ArrowUp' || k === 'ArrowDown')) return; // nothing else of the copy's opens under it
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+  // The phone remote's buttons while a film plays: its page on Back, the channel rocker steps the bookmarks.
+  function filmPhKey(k) {
+    const f = filmOf(film.i);
+    switch (k) {
+      case 'select': case 'pause': filmPause(); return true;
+      case 'left': filmSeek(f.pos - 10); return true;
+      case 'right': filmSeek(f.pos + 30); return true;
+      case 'rewind': filmSeek(f.pos - 60); return true;
+      case 'forward': filmSeek(f.pos + 60); return true;
+      case 'prev': case 'next': filmStep(k === 'next' ? 1 : -1); return true;
+      case 'lastchannel': filmGoFar(); return true;
+      case 'details': filmInfo(); return true;
+      case 'tracks': toast('Audio: English, AAC 2.0 · subtitles: off'); return true;
+      case 'up': case 'down': case 'watch': case 'golive': return true;
+      case 'record': case 'pip': case 'multiview': case 'adbreak': toast('That one is for live TV'); return true;
+      case 'guide': case 'favourites': filmEnd(); return false;
+      default: return false;
+    }
+  }
 
   // A film's credits starting (0.42.1; on the card since 0.42.2, up as long as you choose): here until OK.
   function creditsNoteOn() {
@@ -2739,7 +3201,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     ($('[data-i]', m) || $('.x', m)).focus();
   }
   function closeMenu() { $('.menu', app)?.remove(); }
-  function quick(open) { $('#drawer').classList.toggle('open', open); if (open) $('#drawer button[data-size]')?.focus(); }
+  function quick(open) { $('#drawer').classList.toggle('open', open); if (open) { qMarksDraw(); $(film ? '#qMarks button' : '#drawer button[data-size]')?.focus(); } }
   $('#quickBtn').addEventListener('click', () => quick(true));
   $('#quickBtn').addEventListener('keydown', e => { if (e.key === 'Enter') quick(true); });
   $('[data-close="drawer"]').onclick = () => quick(false);
@@ -2916,7 +3378,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
   const chName = id => CH.find(c => c.id === id).name;
   const ensurePlaying = (id = 1) => { if (S.sec !== 'live') showSec('live'); if (S.playing !== id) tune(id); };
   const clearExtras = () => {
-    tsOff(); multiOff(); $('#pip').hidden = true; $('#cBanner').hidden = true; $('#upNext').hidden = true; clearInterval(unT); trailerClose(true); $('#subs').hidden = true; clearInterval(subsT); clearInterval(brkT); delete $('#pip').dataset.brk; $('.pinp', app)?.remove();
+    tsOff(); multiOff(); $('#pip').hidden = true; $('#cBanner').hidden = true; $('#upNext').hidden = true; clearInterval(unT); trailerClose(true); filmEnd(); $('#subs').hidden = true; clearInterval(subsT); clearInterval(brkT); delete $('#pip').dataset.brk; $('.pinp', app)?.remove();
     $('#netPill').hidden = true; $('#wNote').hidden = true; $('.searchp', app)?.remove(); closeMenu(); quick(false); endCallout();
   };
 
@@ -2924,7 +3386,9 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
   // something that's there to see; it goes at the first click or key in the copy (once things move it would point at
   // the wrong place). The note stays until Got it, or ↺ Reset the demo, which puts the copy back as it started.
   let calloutOff = null;
-  function endCallout() { $('.tour-hole.sm', app)?.remove(); $('.tour-card.sm', app)?.remove(); if (calloutOff) calloutOff(); calloutOff = null; }
+  function endCallout() { $('.tour-hole.sm', app)?.remove(); $('.tour-card.sm', app)?.remove(); if (calloutOff) calloutOff(); calloutOff = null;
+    if (film && !app.contains(document.activeElement)) filmFocus(); // Got it over a film: its keys work straight away
+  }
   const visible = el => !!el && el !== app && el.isConnected && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   // side 'right': beside the spotlight first, where there's room (choosing Multiview's channels: below would cover the
   // guide's ON SCREEN marks).
@@ -3531,6 +3995,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     if (p === '/api/seek') { // PLAN 184: the phone's timeline, across the programme on now while live TV is paused
       const c = S.playing != null ? CH.find(x => x.id === S.playing) : null, at = +b.at;
       if (!Number.isFinite(at)) throw phErr(400, 'Where to? A share of the timeline, 0 to 1');
+      if (film) { filmSeek(Math.max(0, Math.min(1, at)) * FILM_LEN, `Jumped to ${hms(Math.max(0, Math.min(1, at)) * FILM_LEN)}`); return { ok: true }; } // a film (0.62.0)
       if (!c || $('#tsBar').hidden) throw phErr(409, 'Nothing here moves along a timeline');
       const now = Date.now(), x = progAt(c.id, now), to = x.start + Math.max(0, Math.min(1, at)) * (x.stop - x.start);
       ts.behind = Math.max(0, Math.min(1800, Math.round((now - to) / 1000))); tsRender();
@@ -3617,7 +4082,13 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
   function phState() {
     const now = Date.now(), c = S.playing != null ? CH.find(x => x.id === S.playing) : null;
     let playing = { kind: 'none' }, score = null;
-    if (c) {
+    if (film) { // a film (0.62.0), as GlassTV tells the phone about one: its time, what's left and a timeline to drag
+      const f = filmOf(film.i), t = TITLES.movies[film.i], left = Math.max(1, Math.round((FILM_LEN - f.pos) / 60));
+      playing = { kind: 'movie', eyebrow: 'MOVIE', title: t[0], time: `${hms(f.pos)} / ${hms(FILM_LEN)}`,
+        ends: `Ends ${fmt(now + (FILM_LEN - f.pos) * 1000)} · ${left >= 60 ? `${Math.floor(left / 60)} h ${left % 60} min` : left + ' min'} left`,
+        progress: f.pos / FILM_LEN, paused: !film.playing, canPause: true, behind: 0, behindLive: false, recording: false,
+        description: `A made-up film for this guide, ${t[1]}.`, channel: null, next: null, seek: { seconds: FILM_LEN, clock: 0, at: f.pos / FILM_LEN } };
+    } else if (c) {
       const x = progAt(c.id, now), l = progs[c.id], nx = l[l.indexOf(x) + 1], mins = Math.max(1, Math.round((x.stop - now) / 60000));
       const shifted = !$('#tsBar').hidden;
       playing = { kind: 'live', eyebrow: `LIVE · ${c.n}  ${c.name}${c.cu ? ` · ↺ ${c.cu} DAYS CATCH-UP` : ''}`, title: x.title,
@@ -3635,7 +4106,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
         score = { league: g.lg.charAt(0) + g.lg.slice(1).toLowerCase(), line: S.spoilers ? 'Score hidden' : `${ab(g.a)} ${g.sa} · ${ab(g.h)} ${g.sh} · ${g.status}`, hidden: S.spoilers };
       }
     }
-    return { name: 'DESKTOP', accent: getComputedStyle(app).getPropertyValue('--acc').trim() || '#c8f55a', screen: S.watching ? 'watch' : 'guide',
+    return { name: 'DESKTOP', accent: getComputedStyle(app).getPropertyValue('--acc').trim() || '#c8f55a', screen: S.watching || film ? 'watch' : 'guide',
       volume: +$('#vol').value, playing, score, hints: phHints(), menu: phMenu(), text: phText(),
       pip: !$('#pip').hidden && !$('#pip').dataset.brk, multiview: !$('#multi').hidden, look: phLook() };
   }
@@ -3690,6 +4161,11 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     if ($('.menu', app)) { add(['select'], 'Choose'); add(['back'], 'Close'); return h; }
     if ($('.searchp', app)) { add(['back'], 'Close search'); return h; }
     if ($('#drawer').classList.contains('open')) { add(['back', 'quick'], 'Close'); return h; }
+    if (film) { // a film playing (0.62.0): the film bar's buttons
+      add(['select', 'pause'], film.playing ? 'Pause' : 'Play'); add(['back'], 'Its page'); add(['prev', 'next'], 'Bookmarks');
+      add(['rewind', 'forward'], '−1 min · +1 min'); add(['details'], 'Info · bookmark'); add(['lastchannel'], 'Furthest point'); add(['tracks'], 'Audio');
+      return h;
+    }
     if (!$('#multi').hidden) { add(['select'], 'Watch it alone'); add(['back', 'multiview'], 'Close Multiview'); return h; }
     const brk = $('#pip').dataset.brk;
     if (S.watching) {
@@ -3737,6 +4213,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
       if (pin) { pin.remove(); toast('Kids mode stays on'); }
       else if (m) closeMenu(); else if (sp) sp.remove(); else if (drawer) quick(false);
       else if (window.GTVPickBack?.()) { /* back to Multiview's pictures */ }
+      else if (film) filmLeave();
       else if (multi) { multiOff(); renderHints(); }
       else if (S.watching) watch(false);
       return;
@@ -3751,6 +4228,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
       if (k === 'select') { (bs[Math.max(0, phMenuAt)])?.click(); return; }
     }
     if (pin || sp) return; // the phone types into them
+    if (film && !drawer && filmPhKey(k)) return; // a film playing (0.62.0)
     if (S.kids && ['multiview', 'pip', 'record', 'adbreak', 'quick', 'favourites', 'lastchannel'].includes(k)) { toast('Put away in kids mode'); return; }
     if (multi && (arrow || k === 'select')) {
       if (k === 'select') { const id = multiChans[multiSnd]; multiOff(); tune(id); watch(true); return; }
@@ -4002,7 +4480,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
   smtcDraw();
 
   // Updates (0.46.0).
-  $('#updCheck').onclick = () => toast('Asked GitHub · 0.62.0 is the newest');
+  $('#updCheck').onclick = () => toast('Asked GitHub · 0.62.1 is the newest');
   $('#updSample').onclick = () => { $('#updCard').hidden = !$('#updCard').hidden; };
 
   // The timeline (0.47.0): a click on it jumps there, in the live buffer as in a film.
@@ -4111,6 +4589,8 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
       callout($('.menu', app), 'Playback speed', 'Films, episodes, recordings and catch-up at 0.75× to 2×, voices at their own pitch: in Audio and subtitles (X while watching, or Options on the phone remote). Live TV always plays at normal speed.');
     },
     timeline: () => { ensurePlaying(5); tsOn(); ts.paused = false; ts.behind = 300; tsRender(); callout('#tsBar', 'A timeline you can touch', 'Tap, click or drag the info bar\'s timeline to jump anywhere: in a film, a recording, catch-up, or live TV as far back as its buffer goes. Settings → Audio and playback sets how far the keys skip.'); },
+    // 0.62.0: The Long Way North from where it stopped, behind its furthest point, with the strip of stills up.
+    markers: () => { showSec('movies'); renderShelf('movies', 'Continue watching', 0); filmPlay(0, 3024); callout('#film .film-strip', 'The furthest point and bookmarks', 'You went back to see a scene again: the furthest point you\'ve watched to waits first on the strip, and Backspace (R3) goes on to it. K bookmarks a moment, with a still; Q and E (LB and RB) step through them. X, a right-click or a long press on a bookmark moves, renames or removes it.'); },
     recgame: () => { showSec('live'); openCat('sports'); const g = $$('#games .game').find(x => /Your recording/.test(x.textContent)) || $$('#games .game').find(x => /final/i.test(x.textContent)); callout(g || '#games', 'Your recording of a game', 'A finished game you recorded says so on its card, and its box score plays your recording, full screen. Click the card.'); },
     mediakeys: () => { ensurePlaying(1); showSec('settings'); setPage('controls'); smtcDraw(); callout('#mediaDemo', 'Media keys', 'A keyboard\'s or headset\'s play / pause, next and previous work GlassTV with another window in front, and Windows\' media controls show what\'s on with its picture. Try the buttons.'); },
     keepnewest: () => {
@@ -4834,6 +5314,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
   function resetDemo() {
     xtClose(true); stourLeave(true); noteClose();
     clearExtras();
+    filmReset();
     if (S.tour >= 0) endTour();
     $('#phone').hidden = true; $('#pairCard')?.remove();
     if (S.kids) kidsSet(false);
@@ -4883,6 +5364,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     more: { name: 'Getting more out of it', level: 2, head: 'Pause, record and watch more at once', next: 'power', steps: [
       ['timeshift', 'Pause live TV', 'Pause anything live and carry on when you\'re back, up to 30 minutes behind. Back to live catches up.', 'Click −10 s twice, then Back to live.'],
       ['timeline', 'Jump anywhere', 'The info bar\'s timeline takes a tap, a click or a drag: anywhere in a film, a recording or catch-up, or as far back as live TV\'s buffer goes.', 'Click the left half of the timeline.'],
+      ['markers', 'The furthest point and bookmarks', 'Go back to see a scene again and the furthest point you\'ve watched to waits on the strip, one press away. K bookmarks a moment you love, with a still of it.', 'Click the Furthest point card, then press Q to step back through the bookmarks.'],
       ['catchup', 'Catch-up and Start over', 'Missed it? Channels marked ↺ keep the last few days. Go back in the guide and play it from the start.', 'Click an earlier programme on a channel with ↺.'],
       ['record', 'Record', 'One programme, or every episode of a series. Recordings carry on with GlassTV closed.', 'Choose Record every episode.'],
       ['setforget', 'Set and forget', 'Say it once and every game your team plays is recorded, 30 minutes over for overtime, or you\'re reminded as it starts.', 'Choose Record every game.'],
@@ -5034,7 +5516,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
   // ---------- FAQ ----------
   const FAQ = [
     ['What is GlassTV?', 'A Windows app for watching your IPTV provider\'s live channels, films and series: a programme guide, catch-up, pause and rewind, recordings, search, sports and a mini player, on frosted glass over the picture. It works with a mouse, a keyboard, a touchscreen or an Xbox controller.', 'about what is it app'],
-    ['Is there a tour?', 'Five, at the top of this page, each run in the working copy a stop at a time with something to try. Three by level: New to GlassTV (the guide, favourites, search, full screen, films and series, Recently added, sports, 9 stops), Getting more out of it (pausing live TV and the timeline, catch-up, recording, Multiview, ad breaks, subtitles, even volume and Night, speed, Up next, 15 stops) and Power user (controllers, several providers and steadier streams, Trakt and your watchlist on live TV, channels your way, the VPN guard, Stream Deck and OBS, Hue lights, 15 stops). And two by topic: Your phone, the remote (pairing, its buttons in the TV\'s words, menus and typing, the guide, search and your teams, iPads and foldables, kids mode, TalkBack and VoiceOver, 14 stops) and Made for your home (the PIN and kids mode, accessibility and Narrator, colours, media keys, new versions, 7 stops). The 60-second look around just shows the layout. GlassTV has its own too, since 0.61: Settings → Help (or F1) tours Settings a setting at a time, and its express tour sets the basics in six questions.', 'tour walkthrough tutorial beginner new start learn basics advanced power user intermediate phone remote kids accessibility home help express settings f1'],
+    ['Is there a tour?', 'Five, at the top of this page, each run in the working copy a stop at a time with something to try. Three by level: New to GlassTV (the guide, favourites, search, full screen, films and series, Recently added, sports, 9 stops), Getting more out of it (pausing live TV and the timeline, the furthest point and bookmarks, catch-up, recording, Multiview, ad breaks, subtitles, even volume and Night, speed, Up next, 16 stops) and Power user (controllers, several providers and steadier streams, Trakt and your watchlist on live TV, channels your way, the VPN guard, Stream Deck and OBS, Hue lights, 15 stops). And two by topic: Your phone, the remote (pairing, its buttons in the TV\'s words, menus and typing, the guide, search and your teams, iPads and foldables, kids mode, TalkBack and VoiceOver, 14 stops) and Made for your home (the PIN and kids mode, accessibility and Narrator, colours, media keys, new versions, 7 stops). The 60-second look around just shows the layout. GlassTV has its own too, since 0.61: Settings → Help (or F1) tours Settings a setting at a time, and its express tour sets the basics in six questions.', 'tour walkthrough tutorial beginner new start learn basics advanced power user intermediate phone remote kids accessibility home help express settings f1'],
     ['Does GlassTV come with channels?', 'No. GlassTV is only the player and guide. Channels, films and series come from your own IPTV provider; GlassTV doesn\'t sell or include any.', 'channels free content subscription included'],
     ['Is GlassTV free?', 'Yes, and it always will be: no price, no ads, no subscription, and the Android, Android TV and iOS apps that are planned won\'t charge either. Why it\'s free, and what it isn\'t for, is on the [ethics page](https://glasstv.github.io/ethics.html).', 'free cost price money pay paid donate donation sell ethics piracy'],
     ['Is there a changelog?', 'Yes: every version since the first day, 15 November 2026, is on the [ethics page](https://glasstv.github.io/ethics.html#versions), with the day it was made, the commit it came from and what came with it. Releases have been on GitHub since 0.45.0, each with its notes and its installer\'s SHA-256, and Windows shows the commit an installed GlassTV was built from (GlassTV.exe → Properties → Details → Product version). The features list below marks each feature with the version it came in.', 'changelog change log history versions version release notes releases what\'s new commits git source code open source origin'],
@@ -5046,7 +5528,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     ['What do I need to run it?', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit. The program takes about 350 MB; the saved channel lists and guide can add a few hundred MB with a big provider. Nothing else needs installing: GlassTV carries its own .NET and Windows App SDK.', 'requirements system windows 10 11 space disk dotnet .net run need'],
     ['Windows says "Windows protected your PC". Is it safe?', 'The installer isn\'t signed with a paid code-signing certificate, so Microsoft Defender SmartScreen warns about any app it hasn\'t seen much. Choose More info, then Run anyway. Only do that for a copy from someone you trust. Microsoft explains [what SmartScreen is](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).', 'smartscreen warning protected safe virus signed defender run anyway blocked'],
     ['Do I need administrator rights?', 'No. Setup installs GlassTV for your Windows account only, in your own user folder, without asking for an administrator password.', 'admin administrator rights uac password install permission'],
-    ['How do I install it?', 'Download GlassTV-Setup-0.62.0.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
+    ['How do I install it?', 'Download GlassTV-Setup-0.62.1.exe from [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases), open it, get past SmartScreen (More info → Run anyway), and click Install. It takes under a minute and adds a Start menu shortcut. Tick "Put a shortcut on the desktop" if you want one.', 'install setup installer exe how shortcut'],
     ['How do I update?', 'From GlassTV itself, since 0.50.5 (getting to 0.50.5 is the last time through the Setup window). When a new version is out it says so once, then it\'s on top of Quick settings (M). Choose Update now: GlassTV downloads it, checks it against GitHub\'s fingerprint (SHA-256), installs it by itself and opens again on what you were watching, in about a minute, with no Setup window to click through. Since 0.58.1 it downloads only the files that changed since your version, usually a few megabytes; if they can\'t be checked or put in place, what was there is put back and the next try uses the whole installer. Or Update when I close GlassTV, and it installs as you leave. It never interrupts what you\'re watching: as you close GlassTV it offers it too (once a day at most). Your providers, settings, favourites, recordings and passwords stay. Settings → About still has Download the installer instead, and every version is on [GlassTV\'s GitHub page](https://github.com/GlassTV/glasstv.github.io/releases).', 'update upgrade new version newer notice download install automatic smaller small patch only what changed'],
     ['The picture has black bars or looks squashed. Can I fix it?', 'Quick settings → Picture, or Z, goes round As sent, 4:3, Fill 16:9 and Zoom. GlassTV remembers the shape for that channel, so set it once.', 'aspect ratio zoom stretch squashed black bars 4:3 16:9 crop picture shape'],
     ['Can I just listen?', 'Yes. Listen only (L, or Quick settings) turns the picture off and keeps the sound, with the channel\'s logo and what\'s on. On a laptop it saves the battery. L again, or Quick settings, brings the picture back.', 'listen only audio radio picture off sound battery'],
@@ -5121,6 +5603,9 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     ['Which of my providers is best?', 'Settings → Providers has a report card: each provider graded A to F on how it played for you on this PC over the last seven days. It counts what you asked for and what started, how long starting took, buffering for each hour watched, drops, moves to another provider, the times it turned GlassTV down (usually all its connections in use) and failed sign-ins, and shows its expiry, connections, and how many channels have catch-up or are 4K. Choose a provider to see the week\'s events behind its grade. Only what you watch is measured, so Try each provider now plays a few seconds of the same channel from each, one at a time, and says how fast each answered and sent it; a provider whose connections are all in use is passed over. The figures stay on this PC for four weeks and are sent nowhere; a private session counts them without the names of what played.', 'report card best provider compare reliable buffering grade steady which provider ranking'],
     ['Can the screen match a film\'s frame rate?', 'Yes, if you turn it on. Films are made at 24 or 23.976 frames a second, some shows and European channels at 25 or 50, American channels at 29.97 or 59.94. On a screen whose rate those don\'t divide, some frames show a refresh longer than others and pans judder: at 120 Hz, a 23.976 film holds one frame too long every 8 seconds, and 25 judders throughout. In Settings → Audio and playback → Picture, or Quick settings, choose Films and episodes or Live TV too: once a film starts, the screen goes to the fastest rate it offers that the picture divides exactly (119.88 Hz for a film on a 120 Hz screen, 50 Hz for 25), never faster than Windows has it set, and back again after playing and when GlassTV closes. The setting lists the rates your screen offers. The screen goes dark for a moment as it switches, and a film waits for it.', 'refresh rate 24p 23.976 frame rate judder hz 50 60 120 projector tv match switch'],
     ['What does Continue watching show for a show?', 'Where you are. Part-watched, it says the episode and the time left. Finished, it says the episode Play would start next, the same one the show\'s page offers: New when it aired or came to your provider this week, with its place in your queue if it\'s there. When your provider hasn\'t got it but you recorded it from live TV, the recording is next, and A plays it. A show you\'re caught up on says so and goes after the rest. A opens the page on the next episode.', 'continue watching next episode new caught up queue recorded'],
+    // 0.62.0
+    ['What is the furthest point?', 'The furthest you\'ve watched in a film or an episode, kept beside where you stopped, so going back to see a scene again never loses your way on. While you\'re a minute or more behind it, the bar runs a lighter fill on to a notch there, the line under the title gives its time, a film\'s strip of stills starts with it, and R3 or Backspace (or Furthest point in the programme info, Y) goes straight on to it. A film\'s page offers From the furthest point when it\'s 2 minutes or more past where you stopped, even if you stopped in the first minute. Playing on moves it; a jump ahead counts only once you\'ve played on 2 minutes from where you landed, so a look ahead doesn\'t. Started again after watching to the end, a film gets a new one.', 'furthest point farthest further where I was rewatch go back scene resume R3 backspace look ahead'],
+    ['How do I bookmark a scene?', 'Press K while a film, an episode or a recording plays (or Bookmark in Quick settings, or Bookmark this moment in the programme info). GlassTV marks the moment 3 seconds back, since you press just after it starts, keeps a still of the picture, and names it by the subtitle line on screen if there is one. In a film each bookmark is a ribbon on the bar and a still over the controls and on its page; LB and RB step through them with the chapters and the furthest point. An episode\'s or a recording\'s are in Quick settings. X on a bookmark, a right-click or a long press: play from it, move it 5 seconds earlier or later, rename it or remove it. Settings → Audio and playback → Bookmarks while a film plays: On the bar only keeps the stills off the picture.', 'bookmark mark scene favourite part highlight moment K still rename move remove ribbon strip LB RB quick settings'],
     ['Does the next episode play by itself?', 'Yes. As an episode\'s credits start, Up next shows the next one over them, and it plays 30 seconds later, or straight away with Play now; the one you leave counts as watched. GlassTV knows the credits have started from a chapter called Credits in the file, or from the picture: white names on black. When it can\'t tell (the credits roll over the picture, or subtitles are on and the file has no such chapter), the card comes in the last 30 seconds and the next one starts as the episode ends. Watch the credits lets them play, with 10 seconds at the end to stop. A downloaded next episode plays from the PC. After the last episode there is (specials don\'t count as next), GlassTV says whether the show has ended or you\'re caught up, then plays trailers for shows like it. Each can be turned off in Settings → Audio and playback.', 'next episode autoplay binge up next credits long credits when start caught up end of series'],
     ['Can I watch films offline?', 'Yes, films and episodes can be downloaded from Movies and Shows to watch without a connection, if your provider allows it.', 'download offline save movies episodes plane'],
     ['What if my connection drops?', 'GlassTV reconnects by itself and carries on, and tells you while it\'s trying. If a film or episode freezes while it still looks like it\'s playing, GlassTV notices after 20 seconds and picks it up again where it was; if it keeps stopping at the same spot, it says so after three tries.', 'connection drop buffering reconnect internet lost freeze frozen stuck stopped picture film movie episode'],
@@ -5141,7 +5626,8 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     'What if my connection drops?': 'reconnect', 'Can I use my phone as a remote?': 'remote', 'How do I install it?': 'install', 'Where is my password kept?': 'privacy',
     'Does GlassTV collect anything about me?': 'privacy', 'Which providers does it work with?': 'playlists', 'Does it work with an HDHomeRun tuner?': 'playlists', 'Does it work with a Stream Deck?': 'apps', 'Does it work with Philips Hue lights?': 'lights', 'What happens when a catch-up programme ends?': 'catchup',
     'Is there a kids mode?': 'kids', 'Does GlassTV work with Narrator, high contrast and bigger text?': 'access', 'Can I watch faster or slower?': 'speed',
-    'Do the media keys work?': 'mediakeys', 'How do I skip, or jump to a point?': 'timeline' };
+    'Do the media keys work?': 'mediakeys', 'How do I skip, or jump to a point?': 'timeline',
+    'What is the furthest point?': 'markers', 'How do I bookmark a scene?': 'markers' };
   const showBtn = q => QDEMO[q] ? `<button class="fx-show" type="button" data-demo="${QDEMO[q]}">▶ Show me</button>` : '';
   // The questions by topic (0.44.0): every question belongs to one; any not listed here goes under More, so a new
   // question always shows somewhere until it's given its topic.
@@ -5151,7 +5637,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     ['watch', 'Watching', ['Can subtitles come on when I mute?', 'Can I pause and rewind live TV?', 'How do I skip, or jump to a point?', 'What happens when a catch-up programme ends?', 'Can I record?', 'Can I watch faster or slower?', 'What if a channel won\'t play?', 'What if my connection drops?', 'Can I get subtitles?', 'Can I use more than one provider?', 'Which of my providers is best?', 'Can I watch in a small window while I work?']],
     ['guide', 'Guide and channels', ['How do I see what a later programme is about?', 'There are hundreds of categories. Can I tidy them?', 'What are Recent and Most watched?', 'Can I keep adult channels out of sight?', 'Is there a kids mode?', 'Can I add another guide (EPG)?', 'What is TMDB and do I need it?']],
     ['sports', 'Sports', ['How do I follow my teams?', 'Which sports and leagues are there?', 'Can I follow UFC, boxing, wrestling or racing?', 'What is Sports on now?', 'How does Sports know which channel shows my game?', 'Can I see the score while I watch?', 'Can I watch more than one game at once?', 'Does Sports show standings?', 'What does a finished game show?', 'What is set and forget?']],
-    ['vod', 'Films and series', ['Does the next episode play by itself?', 'Can it skip intros?', 'What does Continue watching show for a show?', 'Can I mark a whole show or a season watched?', 'Can I bring in my IMDb watchlist?', 'Can I see IMDb, Rotten Tomatoes and Metacritic ratings?', 'Can I sort Movies and Shows?', 'Can I see only one year, or one genre?', 'What are rated posters?', 'Can I see everything by a director or a studio?', 'Can I watch trailers?', 'How does it know there\'s a scene after the credits?', 'Can I watch films offline?', 'Does it work with Trakt?']],
+    ['vod', 'Films and series', ['Does the next episode play by itself?', 'Can it skip intros?', 'What does Continue watching show for a show?', 'What is the furthest point?', 'How do I bookmark a scene?', 'Can I mark a whole show or a season watched?', 'Can I bring in my IMDb watchlist?', 'Can I see IMDb, Rotten Tomatoes and Metacritic ratings?', 'Can I sort Movies and Shows?', 'Can I see only one year, or one genre?', 'What are rated posters?', 'Can I see everything by a director or a studio?', 'Can I watch trailers?', 'How does it know there\'s a scene after the credits?', 'Can I watch films offline?', 'Does it work with Trakt?']],
     ['setup', 'Your setup', ['Does it work with a controller?', 'Do the media keys work?', 'Does GlassTV work with Narrator, high contrast and bigger text?', 'Can I use it on a TV or projector?', 'Can the screen match a film\'s frame rate?', 'Can I use my phone as a remote?', 'Can I copy my setup to another device?', 'Can I change colours and fonts?', 'Can the see-through menus be easier to read?', 'Does it work with Philips Hue lights?', 'Does it work with a Stream Deck?']]
   ];
   const FAQ_BY_Q = new Map(FAQ.map(f => [f[0], f]));
@@ -5342,7 +5828,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
    version that added it ("since", when it's known). Each release adds or updates entries here; the counts, the New
    tags (the two newest versions) and New lately are worked out from them. */
 (function () {
-  const VERSION = "0.62.0";
+  const VERSION = "0.62.1";
   const AREAS = [
     { id: "watch", name: "Watching", line: "Live TV that behaves like a good TV box: pause it, rewind it, and watch several channels at once." },
     { id: "guide", name: "Guide and channels", line: "Hundreds of categories and thousands of channels, brought down to the ones you actually watch." },
@@ -5505,7 +5991,7 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
     ["watch", "Two subtitle languages at once", "A second language at the top of the picture, the subtitles you choose at the bottom: for learning a language, or for two people who read different ones. It comes from OpenSubtitles for films, episodes and recordings, sized like your subtitles, and X moves it earlier or later.", "Settings → Audio and playback, or X → Second language", "0.58.1"],
     // 0.62.0
     ["vod", "The furthest point", "GlassTV keeps the furthest you've watched in a film or an episode beside where you stopped, so going back for a scene never loses your way on. The bar runs a lighter fill on to it with a notch there, the line under the title gives its time, one press goes there, and a film's page offers From the furthest point.", "R3 or Backspace while watching · a film's page", "0.62"],
-    ["vod", "Bookmarks", "Mark a moment you love: it keeps a still of the picture, named by the subtitle line on screen or a name of your own. Each is a ribbon on the bar and a still over the controls and on the film's page; LB and RB step through them with the chapters, and each can move 5 seconds either way.", "K, or Quick settings (M) → Bookmarks · LB RB while watching", "0.62"],
+    ["vod", "Bookmarks with stills", "Mark a moment you love: it keeps a still of the picture, named by the subtitle line on screen or a name of your own. Each is a ribbon on the bar and a still over the controls and on the film's page; LB and RB step through them with the chapters, and each can move 5 seconds either way.", "K, or Quick settings (M) → Bookmarks · LB RB while watching", "0.62"],
     ["yours", "Kids mode gives back what it stopped", "As kids mode goes off, what it stopped is offered back for 10 seconds: the channel, the programme from the archive at its minute, or the film or episode where it was. Nothing switches by itself, so what the kids were watching plays on until you choose.", "Settings → Family", "0.62"],
     // 0.61.0
     ["yours", "Help, and a tour of Settings", "The tour lights one setting at a time and says what it does. Each still works as it always does, so you can change it there and then: Y puts back what you changed at that stop, and the last page lists every change with Put it back. The express tour asks six questions (how far you sit, the style, the colour, spelling, animations, how Settings opens) with a preview each. And X on any setting opens a note on what it does.", "Settings → Help, or F1", "0.61"],
@@ -5524,6 +6010,8 @@ main > .af-line { order: 0; display: flex; gap: 10px 18px; align-items: baseline
 
   // Show me (0.39.6): each feature, shown in the working copy at the top of the page (window.GTVShow, data-demo).
   const DEMO = {
+    // 0.62.0: both play The Long Way North behind its furthest point, with its bookmarks (the 0.50 one shows the same)
+    "The furthest point": "markers", "Bookmarks with stills": "markers", "Bookmarks": "markers",
     "Help, and a tour of Settings": "help", "Settings on tiles, with icons that move": "tiles",
     "Pause and rewind live TV": "timeshift", "Catch-up and Start over": "catchup", "Multiview": "multiview", "Multiview's buttons and layouts": "multilayout", "Choose Multiview's channels in the guide": "multipick", "Picture-in-picture": "pip", "Mini player": "mini",
     "One channel list across providers": "providers", "Reconnects by itself": "reconnect", "Sound and subtitles": "tracks", "A real TV guide": "guide",
