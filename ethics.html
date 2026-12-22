@@ -146,14 +146,14 @@ h2[id] { scroll-margin-top: 16px; }
     <h2 id="versions">Every version, from the first day</h2>
     <p>GlassTV's code isn't public, at least not yet. But it has been kept in Git, a record of every change and when it was made, from the very first day, and every version below comes from that record: the day it was made, the commit it came from, and what came with it. Releases have been on GitHub since 0.45.0; before that, each version was built and tried privately, which is why the downloads start there and the history doesn't.</p>
     <ul class="tally" aria-label="The record so far">
-      <li><b>102</b>versions</li>
-      <li><b>551</b>commits, up to 0.62.1</li>
+      <li><b>103</b>versions</li>
+      <li><b>578</b>commits, up to 0.62.2</li>
       <li><b>15 Nov 2026</b>the first one</li>
-      <li><b>42</b>releases on GitHub</li>
+      <li><b>43</b>releases on GitHub</li>
     </ul>
     <div class="logbar" id="logBar" hidden>
       <div class="seg" role="group" aria-label="Which versions">
-        <button type="button" data-show="all" aria-pressed="true">Everything <b>108</b></button>
+        <button type="button" data-show="all" aria-pressed="true">Everything <b>109</b></button>
         <button type="button" data-show="big" aria-pressed="false">The big ones <b id="bigCount"></b></button>
       </div>
       <input class="find" id="logFind" type="search" placeholder="Find in the log: a version, a feature" aria-label="Find in the log">
@@ -162,6 +162,7 @@ h2[id] { scroll-margin-top: 16px; }
       <table>
         <thead><tr><th scope="col">When</th><th scope="col">Version</th><th scope="col">What changed</th></tr></thead>
         <tbody id="logRows">
+          <tr id="d1221" class="small"><td><time datetime="2026-12-21">21 Dec</time></td><td>0.62.2</td><td>Ratings that say whose they are: a film's or show's page no longer puts the provider's star beside IMDb's score, and nor do posters with RatingPosterDB's scores or Search; Metacritic reads as a percent; Letterboxd is out of 5 again; versions don't repeat their category; episodes say the day they aired, from TMDB where the provider doesn't; the furthest point moves on after you jump to it; and GlassTV opens even while the last one is still closing.<span class="meta"><span class="mono">104d7a8</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.62.2">On GitHub</a></span></td></tr>
           <tr id="d1220" class="small"><td><time datetime="2026-12-20">20 Dec</time></td><td>0.62.1</td><td>Restart GlassTV now comes back every time: after a new typeface or colours, a restored backup or a copy from another device, the new GlassTV waits for the old one to close, where it had taken the old one for one still running and stepped aside, leaving none.<span class="meta"><span class="mono">01b953a</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.62.1">On GitHub</a></span></td></tr>
           <tr class="big same"><td><time datetime="2026-12-20">20 Dec</time></td><td>0.62.0</td><td>The furthest point: GlassTV keeps the furthest you've watched in a film or an episode beside where you stopped, drawn on the bar, one press away (R3 or Backspace), and offered on a film's page. Bookmarks: K marks a moment with a still, named by its subtitle line or by you, as a ribbon on the bar, a strip of stills over the controls and on the film's page, and LB and RB step through them. Kids mode offers back what it stopped as it goes off. Menus firm up to 85%, as the phone's do, and poster cards' facts stay whole.<span class="meta"><span class="mono">acda489</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.62.0">On GitHub</a></span></td></tr>
           <tr id="d1219" class="big"><td><time datetime="2026-12-19">19 Dec</time></td><td>0.61.0</td><td>Help in Settings (and F1): a tour that lights one setting at a time and says what it does, with what you changed put back at the stop or at the end; an express tour of six questions; a note on what any setting does. Settings opens on tiles, and the tabs and Settings carry the phone's line icons. See-through menus firm up over words or a bright scene. A damaged catalog is rebuilt by itself. And the walk's fixes: the highlight whole at Settings' edge, Down out of a one-row list, the channel's own number after a restart, the arrows on a slider from the keyboard.<span class="meta"><span class="mono">29a930b</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.61.0">On GitHub</a></span></td></tr>
@@ -275,7 +276,7 @@ h2[id] { scroll-margin-top: 16px; }
       <p class="none" id="logNone" hidden>Nothing in the log matches that.</p>
     </div>
     <div class="check">
-      <p><b>Check a copy you have.</b> Every installer on GitHub is built from one commit, and says which: right-click GlassTV.exe (in %LOCALAPPDATA%\Programs\GlassTV), then Properties → Details. Product version shows its version and the commit, as <span class="mono hash">0.62.1+01b953a5010be1df0c05d87da21b7ed8cb9205ea</span>: the first seven characters after the + are the code beside that version here. Each release on GitHub also lists its installer's SHA-256.</p>
+      <p><b>Check a copy you have.</b> Every installer on GitHub is built from one commit, and says which: right-click GlassTV.exe (in %LOCALAPPDATA%\Programs\GlassTV), then Properties → Details. Product version shows its version and the commit, as <span class="mono hash">0.62.2+104d7a84224f3bda6408fd0e31634af0cabe710f</span>: the first seven characters after the + are the code beside that version here. Each release on GitHub also lists its installer's SHA-256.</p>
       <p>The guide's features list marks each feature with the version it came in.</p>
     </div>
 
