@@ -154,14 +154,14 @@ h2[id] { scroll-margin-top: 16px; }
     <h2 id="versions">Every version, from the first day</h2>
     <p>GlassTV's code isn't public, at least not yet. But it has been kept in Git, a record of every change and when it was made, from the very first day, and every version below comes from that record: the day it was made, the commit it came from, and what came with it. Releases have been on GitHub since 0.45.0; before that, each version was built and tried privately, which is why the downloads start there and the history doesn't.</p>
     <ul class="tally" aria-label="The record so far">
-      <li><b>108</b>versions</li>
-      <li><b>851</b>commits, up to 0.64.2</li>
+      <li><b>109</b>versions</li>
+      <li><b>858</b>commits, up to 0.64.3</li>
       <li><b>15 Nov 2026</b>the first one</li>
-      <li><b>48</b>releases on GitHub</li>
+      <li><b>49</b>releases on GitHub</li>
     </ul>
     <div class="logbar" id="logBar" hidden>
       <div class="seg" role="group" aria-label="Which versions">
-        <button type="button" data-show="all" aria-pressed="true">Everything <b>114</b></button>
+        <button type="button" data-show="all" aria-pressed="true">Everything <b>115</b></button>
         <button type="button" data-show="big" aria-pressed="false">The big ones <b id="bigCount"></b></button>
       </div>
       <input class="find" id="logFind" type="search" placeholder="Find in the log: a version, a feature" aria-label="Find in the log">
@@ -170,7 +170,8 @@ h2[id] { scroll-margin-top: 16px; }
       <table>
         <thead><tr><th scope="col">When</th><th scope="col">Version</th><th scope="col">What changed</th></tr></thead>
         <tbody id="logRows">
-          <tr id="d1226" class="small"><td><time datetime="2026-12-26">26 Dec</time></td><td>0.64.2</td><td>Films and episodes stop less while you watch. GlassTV keeps more of a film, an episode or a catch-up programme ready while it plays, usually a minute or more, so a short gap from your provider passes without a stop. If the picture does stop for a moment, it goes on from where it stopped; it used to skip ahead a little.<span class="meta"><span class="mono">11bc135</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.64.2">On GitHub</a></span></td></tr>
+          <tr id="d1226" class="small"><td><time datetime="2026-12-26">26 Dec</time></td><td>0.64.3</td><td>Lines stay in sight while you scroll. Since 0.64.0 a row vanished as soon as part of it left the edge of a list, a menu or a page of Settings; now it fades as it goes. Info over a film, an episode or live TV shows the poster, the ratings and whose they are, the cast, who made it and the studios. Sound and more says when it’s still looking for subtitles, and when there are none. When what you’re watching ends is by the clock again, the bar says how far behind live you are to the second, and a recording says which episode it is.</td></tr>
+          <tr class="small same"><td><time datetime="2026-12-26">26 Dec</time></td><td>0.64.2</td><td>Films and episodes stop less while you watch. GlassTV keeps more of a film, an episode or a catch-up programme ready while it plays, usually a minute or more, so a short gap from your provider passes without a stop. If the picture does stop for a moment, it goes on from where it stopped; it used to skip ahead a little.<span class="meta"><span class="mono">11bc135</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.64.2">On GitHub</a></span></td></tr>
           <tr class="small same"><td><time datetime="2026-12-26">26 Dec</time></td><td>0.64.1</td><td>The mouse wheel moves the page, whatever it's over: it no longer pushes a row of posters sideways or changes a setting you scroll past. Rows get arrows to click instead. A film or show on live TV says if you also have it on demand, from any of your providers, and opens its page. RatingPosterDB's scores are on the posters in every row. Settings shows the whole picture beside it. Dates and lengths are written one way everywhere, names keep the spelling your provider gave them, and GlassTV's own colour is now cobalt blue. Uranium, in Settings under Glassworks, brings the green back.<span class="meta"><span class="mono">d0d4215</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.64.1">On GitHub</a></span></td></tr>
           <tr id="d1225" class="big"><td><time datetime="2026-12-25">25 Dec</time></td><td>0.64.0</td><td>Merry Christmas: a new look made of glass. What's playing shows through the pages, the menus and the bar, soft and dark, and the glass darkens by itself when the scene turns bright; every sheet has a lit edge all the way round, and headings are etched into it. The picture has the top right of Live TV, and a click on it fills the screen. Holding Y on the controller is a new shortcut that changes with what you're watching: it can start a programme over, set a reminder, record, or carry on from where you stopped, and the hints along the bottom of the screen say which. Cast and studios have their faces and logos on a film's and a show's page, and a film named after a year says when it was released. Sports: 14 more leagues, ten of them women's, ranked teams' numbers in a conference's table, and what your guide says of a followed show's next night. Glass can be switched off for a flat dark page.<span class="meta"><span class="mono">0e5fcfb</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.64.0">On GitHub</a></span></td></tr>
           <tr class="small same"><td><time datetime="2026-12-25">25 Dec</time></td><td>0.63.1</td><td>Two repairs. On headphones, live TV's sound no longer cuts in and out while a channel's cushion grows, nor a film's below normal speed: a filter in VLC was dropping part of 5.1 sound, and GlassTV now leaves it out. And GlassTV opens when Windows' high contrast is on.<span class="meta"><span class="mono">cc59b41</span> · <a class="gh" href="https://github.com/GlassTV/glasstv.github.io/releases/tag/v0.63.1">On GitHub</a></span></td></tr>
@@ -289,7 +290,7 @@ h2[id] { scroll-margin-top: 16px; }
       <p class="none" id="logNone" hidden>Nothing in the log matches that.</p>
     </div>
     <div class="check">
-      <p><b>Check a copy you have.</b> Every installer on GitHub is built from one commit, and says which: right-click GlassTV.exe (in %LOCALAPPDATA%\Programs\GlassTV), then Properties → Details. Product version shows its version and the commit, as <span class="mono hash">0.64.2+11bc135571040a4b9ceb0125b68ff58887c92844</span>: the first seven characters after the + are the code beside that version here. Each release on GitHub also lists its installer's SHA-256.</p>
+      <p><b>Check a copy you have.</b> Every installer on GitHub is built from one commit, and says which: right-click GlassTV.exe (in %LOCALAPPDATA%\Programs\GlassTV), then Properties → Details. Product version shows its version and the commit, as <span class="mono hash">0.64.3+fd1908848da1f7b7c2ae821ab97e51b1b778a102</span>: the first seven characters after the + are the code beside that version here. Each release on GitHub also lists its installer's SHA-256.</p>
       <p>The guide's features list marks each feature with the version it came in.</p>
     </div>
 
